@@ -1,0 +1,185 @@
+/* SolRP design tokens (v3 "Clean"). Every szn_ NUI uses these.
+ * Change values here, not in the screens. The full rules are in DESIGN.md.
+ *
+ * NUI constraints these tokens assume:
+ * - Sizes are rem and the root size follows viewport height, so a screen looks
+ *   the same at 720p, 1080p, 1440p and 4K. Do not hardcode px for layout.
+ *   Mockups in mockups/ are drawn in px at 1280x720: rem = mockup px / 10.67.
+ * - Do not use backdrop-filter on a page that is transparent over the game (the HUD,
+ *   any menu where the game shows through): CEF has nothing to sample there and is
+ *   reported to draw the area black. It is fine over our own picture (loading screen).
+ * - No network: fonts are bundled in fonts/ (the build copies them into the resource).
+ */
+
+@font-face { font-family: "Manrope"; src: url("fonts/Manrope-VF.woff2") format("woff2"); font-weight: 200 800; font-display: block; }
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/BarlowCondensed-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: block; }
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/BarlowCondensed-Bold.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/BarlowCondensed-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: block; }
+
+html {
+  /* 16px at 1080p, scales with resolution, never below a readable 12px. */
+  font-size: clamp(12px, 1.48vh, 32px);
+}
+
+:root {
+  /* Base: the picture or the game is the background. Almost everything on it is white. */
+  --color-bg: #0c0c10;
+  --color-ink: #0c0c10;                         /* text and icons on a white fill */
+  --color-text: #ffffff;
+  --color-text-soft: rgba(255, 255, 255, 0.78);
+  --color-text-muted: rgba(255, 255, 255, 0.56);
+
+  /* HUD: no panels. Only thin lines, outlines and one small notice plate. */
+  --color-track: rgba(255, 255, 255, 0.22);     /* empty part of lines and meters */
+  --color-outline: rgba(255, 255, 255, 0.55);   /* minimap frame */
+  --color-glass: rgba(255, 255, 255, 0.1);      /* outlined glass button */
+  --color-glass-line: rgba(255, 255, 255, 0.38);
+  --color-notice: rgba(12, 12, 16, 0.55);       /* notification plate over the game */
+
+  /* Menus: dark glass cards over the dimmed or blurred game. */
+  --color-card: rgba(16, 13, 22, 0.74);
+  --color-card-line: rgba(255, 255, 255, 0.13);
+  --color-tile: rgba(255, 255, 255, 0.06);      /* rows and stat tiles inside a card */
+  --color-tile-line: rgba(255, 255, 255, 0.07);
+  --sheen-card: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 40%);
+
+  /* The one highlight: a warm dusk gradient. Menus only, never in the HUD. */
+  --color-accent: #ff3d8b;                      /* solid fallback (glows, single-color uses) */
+  --gradient-accent: linear-gradient(90deg, #ff8a3d 0%, #ff3d8b 100%);
+  --glow-accent: 0 0.75rem 2.6rem rgba(255, 61, 139, 0.42);
+
+  /* Meaning colors: only when the color carries meaning, never as decoration. */
+  --color-cash: #8df0b6;     /* money in hand, positive amounts, "OK" states */
+  --color-danger: #ff6b6b;   /* low status (<25%), red line, errors, destructive actions */
+  --color-warn: #ffb347;     /* fuel low, timers running out */
+
+  /* One mockup pixel. For a size that has no token, write calc(N * var(--mpx)),
+   * where N is the px value in the mockup. Every rem size below is mockup px / 10.67. */
+  --mpx: calc(1rem / 10.67);
+
+  /* Typography */
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;  /* titles, numbers, labels, key caps; UPPERCASE */
+  --font-ui: "Manrope", "Segoe UI", system-ui, sans-serif;         /* sentences and data rows */
+  --text-label: 1.03125rem;  /* 11px mockup: UPPERCASE labels in the display font */
+  --text-xs: 1.03125rem;     /* 11px */
+  --text-sm: 1.125rem;       /* 12px */
+  --text-md: 1.21875rem;     /* 13px: default body */
+  --text-lg: 1.40625rem;     /* 15px */
+  --text-xl: 2.0625rem;      /* display 22px: street, small titles */
+  --text-2xl: 3.75rem;       /* display 40px: names, loading step */
+  --text-3xl: 7.125rem;      /* display 76px: speed */
+  --tracking-label: 0.16em;
+
+  /* Spacing (4px steps in mockup px) */
+  --space-1: 0.375rem;
+  --space-2: 0.75rem;
+  --space-3: 1.125rem;
+  --space-4: 1.5rem;
+  --space-5: 2.25rem;
+  --space-6: 3rem;
+  --space-7: 3.75rem;
+
+  /* Shape: small, quiet radii. */
+  --radius-key: 0.28125rem;  /* 3px: key caps */
+  --radius-s: 0.375rem;      /* 4px: HUD notice, glass buttons */
+  --radius-m: 0.9375rem;     /* 10px: minimap, tiles, menu buttons */
+  --radius-l: 1.5rem;        /* 16px: menu cards */
+  --radius-pill: 999px;
+
+  /* Text placed straight on the picture or the game always carries this shadow. */
+  --shadow-text: 0 1px 2px rgba(0, 0, 0, 0.7), 0 0.19rem 1.3rem rgba(0, 0, 0, 0.55);
+  --shadow-card: inset 0 0 0 1px var(--color-card-line), inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1.7rem 4.5rem rgba(0, 0, 0, 0.45);
+
+  /* Motion: animate transform and opacity only */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur: 220ms;
+}
+
+/* Shared text styles */
+.label   { font-family: var(--font-display); font-weight: 600; font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-text-soft); }
+.display { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; line-height: 0.95; }
+.num     { font-variant-numeric: tabular-nums; }
+.on-world { text-shadow: var(--shadow-text); }   /* anything that sits straight on the picture */
+.accent-text { background: var(--gradient-accent); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+
+/* Shared pieces */
+.key   { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: calc(24 * var(--mpx)); height: calc(22 * var(--mpx)); padding: 0 calc(6 * var(--mpx)); border-radius: var(--radius-key); background: var(--color-text); color: var(--color-ink); font-family: var(--font-display); font-weight: 800; font-size: calc(14 * var(--mpx)); letter-spacing: 0.04em; text-transform: uppercase; text-shadow: none; }
+.glass { background: var(--color-glass); box-shadow: inset 0 0 0 1px var(--color-glass-line); border-radius: var(--radius-s); }
+.card  { background: var(--sheen-card), var(--color-card); border-radius: var(--radius-l); box-shadow: var(--shadow-card); }
+.tile  { background: var(--color-tile); border-radius: var(--radius-m); box-shadow: inset 0 0 0 1px var(--color-tile-line); }
+
+/* --- Phone (szn_phone) ---
+ * The phone is the one place where more color is allowed: app icons are told apart by color.
+ * It is a screen inside the screen, so it has its own surfaces. */
+:root {
+  --phone-body: linear-gradient(145deg, #3a3a44, #101016 30%, #101016 70%, #2a2a33);
+  --phone-screen: #0c0b11;
+  --phone-surface: rgba(255, 255, 255, 0.06);
+  --phone-surface-strong: rgba(255, 255, 255, 0.12);
+  --phone-glass: rgba(30, 28, 40, 0.55);
+  --phone-sheet: rgba(20, 18, 28, 0.92);
+  --phone-bubble: #26252d;
+  --phone-line: rgba(255, 255, 255, 0.08);
+  --phone-tint: #ff6a70;                /* links and the active tab inside apps */
+  --phone-badge: #ff453a;               /* unread badges, hang up */
+  --phone-on: #34c759;                  /* switches, answer */
+  --phone-focus: #ffd60a;               /* active camera mode */
+  --phone-map: #14131b;
+  --phone-map-road: #262531;
+  --phone-map-park: #1b2a22;
+  --phone-map-me: #4d8dff;
+  --app-brand: linear-gradient(160deg, #ff8a3d, #ff3d8b);
+  --app-green: linear-gradient(160deg, #4be08a, #1fa85c);
+  --app-grey: linear-gradient(160deg, #9a9aa6, #5c5c68);
+  --app-blue: linear-gradient(160deg, #4d8dff, #1f3f8a);
+  --app-orange: linear-gradient(160deg, #ffc15a, #ff7a1a);
+  --app-dark: linear-gradient(160deg, #4a4a56, #1c1c22);
+  --app-teal: linear-gradient(160deg, #5fe0d2, #2b8fd6);
+  --app-purple: linear-gradient(160deg, #b08aff, #6a3de8);
+  --app-red: linear-gradient(160deg, #ff7a86, #c2185b);
+  --app-yellow: linear-gradient(160deg, #ffe08a, #f0a020);
+  --app-sky: linear-gradient(160deg, #7fd4ff, #2f7be0);
+  --app-steel: linear-gradient(160deg, #7c7c88, #3c3c46);
+  --gradient-card: linear-gradient(135deg, #ff8a3d, #ff3d8b 60%, #8a3dff);
+  --gradient-id: linear-gradient(135deg, #2f4a7a, #1b2540 60%, #3a2a5a);
+  --gradient-art: linear-gradient(135deg, #ff8a3d, #ff3d8b 55%, #5a2bd6);
+  --gradient-bill: linear-gradient(135deg, #2a2833, #17161d);
+  --phone-island: #000;
+  --phone-wall-veil: linear-gradient(180deg, rgba(8, 6, 14, 0.35), rgba(8, 6, 14, 0.05) 40%, rgba(8, 6, 14, 0.55));
+  --phone-call-veil: rgba(8, 6, 14, 0.78);
+  --phone-camera-veil: linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 18%, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, 0.85) 80%);
+  --phone-dock: rgba(255, 255, 255, 0.16);
+  --phone-soft-line: rgba(255, 255, 255, 0.18);
+  --phone-grab: rgba(255, 255, 255, 0.3);
+  --phone-home-bar: rgba(255, 255, 255, 0.75);
+  --phone-edge: 0 0 0 1px rgba(255, 255, 255, 0.18), inset 0 0 0 1.5px rgba(0, 0, 0, 0.6), 0 30px 70px rgba(0, 0, 0, 0.65);
+  --phone-icon-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 3px 8px rgba(0, 0, 0, 0.3);
+  --phone-card-glow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 12px 28px rgba(255, 61, 139, 0.3);
+  --phone-label-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* --- Full-screen menus (design/menu.px.css) --- */
+:root {
+  --menu-shade: linear-gradient(90deg, rgba(8, 6, 12, 0.72) 0%, rgba(8, 6, 12, 0) 34%, rgba(8, 6, 12, 0) 66%, rgba(8, 6, 12, 0.72) 100%), linear-gradient(180deg, rgba(8, 6, 12, 0.5) 0%, rgba(8, 6, 12, 0) 22%, rgba(8, 6, 12, 0) 70%, rgba(8, 6, 12, 0.75) 100%);
+  --menu-veil: rgba(8, 6, 12, 0.55);
+  --color-button-ghost: rgba(16, 13, 22, 0.6);
+  --color-selected: rgba(255, 255, 255, 0.1);
+  /* Hair colors offered by the character creator: data, not decoration. */
+  --hair-1: #17130f; --hair-2: #3a2a1c; --hair-3: #6b4a2b; --hair-4: #a57a45;
+  --hair-5: #d9b56e; --hair-6: #8a8f98; --hair-7: #7a2f2f; --hair-8: #2f4a7a;
+  /* Logo (design/logo/solrp-s.svg): the folded ribbon "S". The one place the accent appears outside menus. */
+  --logo-from: #ff8a3d; --logo-to: #ff3d8b;
+  --logo-fold-1: #a83d16; --logo-fold-2: #e2553f; --logo-fold-3: #a51d55;
+  /* In-game menus (resources/[szn]/szn_menus). */
+  --menu-veil-light: rgba(8, 6, 12, 0.4);
+  --color-chip: rgba(255, 255, 255, 0.09);
+  --death-veil: radial-gradient(ellipse at center, rgba(60, 8, 14, 0.25) 0%, rgba(20, 2, 6, 0.8) 100%);
+  /* Car paints offered by the dealership: data, not decoration. */
+  --paint-1: #15161a; --paint-2: #e8e8ea; --paint-3: #8a8f98; --paint-4: #a3272b;
+  --paint-5: #1f3f8a; --paint-6: #d98a1f; --paint-7: #1f6b4a;
+}
+
+/* Stops of the logo's two gradients, for inline SVG. */
+.logo-a1 { stop-color: var(--logo-from); } .logo-a2 { stop-color: var(--logo-to); }
+.logo-b1 { stop-color: var(--logo-fold-1); } .logo-b2 { stop-color: var(--logo-fold-2); } .logo-b3 { stop-color: var(--logo-fold-3); }

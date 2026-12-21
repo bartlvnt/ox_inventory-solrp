@@ -1,0 +1,49 @@
+// Copies the SolRP design system (tokens and fonts) into this fork.
+// The source of truth is design/ in the SolRP server repo; the copy is committed so the fork
+// builds on its own. Run it after a token or font change:
+//   node scripts/sync-design.mjs [path/to/rp-szerver/design]
+// Without an argument it looks for the server repo next to this one (../../rp-szerver/design).
+// Also copies, for the browser preview only (web/dev/, never committed): the street picture
+// and the mockup item pictures.
+import { copyFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const web = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const source = path.resolve(process.argv[2] ?? path.join(web, "../../rp-szerver/design"));
+const target = path.join(web, "src/solrp/design");
+
+if (!existsSync(path.join(source, "tokens.css"))) {
+  console.error(`No tokens.css in ${source}. Pass the design folder as the first argument.`);
+  process.exit(1);
+}
+
+const fonts = [
+  "Manrope-VF.woff2",
+  "BarlowCondensed-SemiBold.woff2",
+  "BarlowCondensed-Bold.woff2",
+  "BarlowCondensed-ExtraBold.woff2",
+  // OFL: the license text travels with every copy of the fonts.
+  "OFL-Manrope.txt",
+  "OFL-Barlow.txt",
+];
+
+mkdirSync(path.join(target, "fonts"), { recursive: true });
+copyFileSync(path.join(source, "tokens.css"), path.join(target, "tokens.css"));
+for (const font of fonts) copyFileSync(path.join(source, "fonts", font), path.join(target, "fonts", font));
+
+const dev = path.join(web, "dev");
+const preview = path.join(source, "mockups/img/street.jpg");
+if (existsSync(preview)) {
+  mkdirSync(dev, { recursive: true });
+  copyFileSync(preview, path.join(dev, "preview.jpg"));
+}
+const items = path.join(source, "items");
+if (existsSync(items)) {
+  mkdirSync(path.join(dev, "items"), { recursive: true });
+  for (const file of readdirSync(items)) {
+    if (file.endsWith(".png")) copyFileSync(path.join(items, file), path.join(dev, "items", file));
+  }
+}
+
+console.log(`Design synced from ${source}`);

@@ -1,0 +1,48 @@
+# ox_inventory – SolRP felület
+
+Az [overextended/ox_inventory](https://github.com/overextended/ox_inventory) v2.48.3 kiadása, a SolRP kinézetével. **Csak a `web/` mappa változott.** A Lua és a leltár logikája (húzás, súly, a szervernek küldött üzenetek) az eredeti. A kinézet a SolRP szerver repójának `design/` mappáját követi (`DESIGN.md`, `tokens.css`, `mockups/leltar.html`).
+
+## Mi változott
+
+Elemenként haladunk. Ami nincs a táblázatban, az még a gyári kinézet.
+
+| Hely | Változás |
+|---|---|
+| `src/solrp/design/` | A SolRP tokenek és betűk másolata. Ne kézzel szerkeszd, hanem a `scripts/sync-design.mjs` futtatásával frissítsd. |
+| `vite.config.ts` | A betűk a CSS-be ágyazva, mert a kiadás `fxmanifest.lua`-ja csak a `build/assets/*.js` és `*.css` fájlokat szolgálja ki. |
+| `src/main.tsx`, `src/App.tsx`, `src/solrp/demo.ts` | A tokenek betöltése. Böngészőben helyi háttérkép és magyar próbaadatok, a gyári angol minta és az internetről letöltött háttér helyett. |
+| **1. Fő tárgylista:** `components/inventory/InventoryGrid.tsx`, `InventorySlot.tsx`, `InventoryHeader.tsx`, `components/utils/WeightBar.tsx`, `src/index.scss` | Sötét üvegkártya, fejlécben a cím és a súly („12,4 / 30 kg”), alatta a súly vonalmérője (90%-tól piros). 6 oszlopos rács, 4 sor látszik, a többi görgethető, a széle elhalványul. A tárgyhely csempe: kép, jobb felül a darabszám (készpénznél „$12 450”), alul a név, tartós tárgynál vékony vonal (25% alatt piros). Ráhúzáskor és húzás célhelyeként fehér keretet kap. A gyorssáv helyei (1–5) bal felül billentyűsapkát kapnak. A lap bal felső sarkában „Saját leltár”, a karakter neve és szerver-azonosítója, jobb felül „Esc Bezárás”. A saját leltár kártyacíme mindig „Zsebek”. A tárgy súlya kikerült a csempéről. |
+
+## Fejlesztés böngészőben (Mac)
+
+```sh
+cd web
+npx bun@1 install --frozen-lockfile
+node scripts/sync-design.mjs ../../rp-szerver/design   # tokenek, betűk, helyi háttér és mockup-tárgyképek
+npx vite --port 5193
+```
+
+Próbák:
+- http://127.0.0.1:5193/?demo=leltar: zsebek és csomagtartó a mockup tárgyaival;
+- `?demo=leltar-tele`: majdnem tele zseb, piros súlycsík.
+
+A `web/dev/` mappa (háttér, a mockup tárgyképei, képernyőképek a `dev/kepek/`-ben) csak helyben van, nem kerül a repóba és a buildbe.
+
+## Telepítés a szerverre
+
+1. A szerveren a hivatalos `ox_inventory` v2.48.3 kiadás fut (ellenőrzés: az `fxmanifest.lua` `version` sora).
+2. Build: `cd web && npx bun@1 install --frozen-lockfile && npx bun@1 run build`. Az eredmény a `web/build/` mappában lesz.
+3. A szerveren az `ox_inventory/web/build/` tartalmát cseréld le erre (Windowson: `robocopy web\build <ox_inventory>\web\build /MIR`). A `web/images/` mappához nem nyúlunk.
+4. A teljes szerver újraindítása. Ha nem jó, a hivatalos zip `web/build/` mappája visszaállítja a gyári felületet.
+
+## Upstream frissítés átvétele
+
+```sh
+git fetch upstream --tags
+git checkout solrp
+git rebase --onto vX.Y.Z v2.48.3 solrp   # vX.Y.Z: az új hivatalos kiadás
+```
+
+- Ütközés akkor lehet, ha az új kiadás ugyanazt a felületfájlt módosította, mint mi. Ilyenkor a gyári változást kézzel átvesszük.
+- Utána ellenőrizd, hogy a NUI-üzenetek alakja (`client.lua`, `modules/` → `src/typings/`) nem változott-e.
+- Írd át ebben a README-ben az alapverziót, és a szerver `CLAUDE.md`-jében az ox_inventory verzióját.

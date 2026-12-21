@@ -20,3 +20,6 @@
 
 npm-debug.log*
 .pnpm-debug.log
+
+# SolRP: browser preview files (background, mockup item pictures, screenshots)
+/dev

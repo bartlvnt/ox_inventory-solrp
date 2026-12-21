@@ -10,6 +10,9 @@ export default defineConfig({
     outDir: 'build',
     target: 'esnext',
     emptyOutDir: true,
+    // SolRP: the fonts are inlined into the CSS, because the release fxmanifest serves only
+    // web/build/assets/*.js and *.css (and web/images/*.png).
+    assetsInlineLimit: 64 * 1024,
     rolldownOptions: {
       output: {
         assetFileNames: 'assets/[name][extname]',

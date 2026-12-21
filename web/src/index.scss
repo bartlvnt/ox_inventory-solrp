@@ -1,23 +1,26 @@
+// SolRP: colours, fonts and sizes come from solrp/design/tokens.css (design/DESIGN.md).
+// Sizes are mockup pixels: calc(N * var(--mpx)). The stock $variables below are kept only for
+// the parts not restyled yet (they are replaced element by element).
 $mainColor: #22232c;
 $textColor: #c1c2c5;
-$mainFont: Roboto;
+$mainFont: var(--font-ui);
 
 $secondaryColor: rgba(12, 12, 12, 0.4);
 $secondaryColorHighlight: #33343f;
 $secondaryColorLight: rgba(0, 0, 0, 0.5);
 $secondaryColorDark: rgba(12, 12, 12, 0.8);
 
-$gridCols: 5;
-$gridRows: 5;
-$gridSize: 10.2vh;
-$gridGap: 2px;
-$containerSize: calc(#{$gridRows} * #{$gridSize + 0.22vh} + #{$gridRows} * #{$gridGap});
+// Grid: 6 columns of 70 px tiles with 8 px gaps fill the 460 px inside of a 500 px card;
+// 4 rows are visible, the rest scrolls (design/mockups/leltar.html).
+$gridCols: 6;
+$gridRows: 4;
+$gridSize: calc(70 * var(--mpx));
+$gridGap: calc(8 * var(--mpx));
 
 body {
   margin: 0;
-  font-family:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans',
-    'Helvetica Neue', sans-serif;
+  font-family: var(--font-ui);
+  color: var(--color-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   height: 100vh;
@@ -54,7 +57,7 @@ input[type='number']::-webkit-outer-spin-button {
 .app-wrapper {
   height: 100%;
   width: 100%;
-  color: white;
+  color: var(--color-text);
 }
 
 .context-menu-list {
@@ -102,9 +105,10 @@ button:active {
   transform: translateY(3px);
 }
 
+// The tile under the cursor while dragging: the item picture alone.
 .item-drag-preview {
-  width: 7.7vh;
-  height: 7.7vh;
+  width: $gridSize;
+  height: $gridSize;
   z-index: 1;
   position: fixed;
   pointer-events: none;
@@ -112,8 +116,8 @@ button:active {
   left: 0;
   background-repeat: no-repeat;
   background-position: center;
-  background-size: 7vh;
-  image-rendering: -webkit-optimize-contrast;
+  background-size: 62%;
+  filter: drop-shadow(0 calc(6 * var(--mpx)) calc(12 * var(--mpx)) rgba(0, 0, 0, 0.55));
   will-change: transform;
   backface-visibility: hidden;
 }
@@ -127,14 +131,57 @@ body.inv-dragging {
   }
 }
 
+// The screen: the game is dimmed (no blur: DESIGN.md forbids backdrop-filter over the game),
+// the two cards and the controls between them centred, the page header in the corners.
 .inventory-wrapper {
   display: flex;
   flex-direction: row;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   height: 100%;
+  padding-top: calc(118 * var(--mpx));
+  box-sizing: border-box;
+  gap: calc(24 * var(--mpx));
+  background: var(--menu-veil-light);
+}
 
-  gap: 20px;
+.inventory-page-header {
+  position: absolute;
+  left: calc(56 * var(--mpx));
+  top: calc(40 * var(--mpx));
+}
+.inventory-page-title {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: calc(34 * var(--mpx));
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-shadow: var(--shadow-text);
+}
+.inventory-page-title .accent-text {
+  text-shadow: none;
+}
+.inventory-page-subtitle,
+.inventory-page-close {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-soft);
+  text-shadow: var(--shadow-text);
+}
+.inventory-page-subtitle {
+  margin-top: calc(6 * var(--mpx));
+}
+.inventory-page-close {
+  position: absolute;
+  right: calc(56 * var(--mpx));
+  top: calc(52 * var(--mpx));
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--mpx));
 }
 
 .inventory-control {
@@ -265,132 +312,173 @@ body.inv-dragging {
   color: grey !important;
 }
 
-// Dialog is used fro useful controls window
-
-// inventory grids
+// inventory cards (design/mockups/leltar.html): a dark glass card, title and weight on one
+// line, a muted hint, the weight meter, the grid of tiles.
 .inventory-grid-wrapper {
+  width: calc(500 * var(--mpx));
+  padding: calc(20 * var(--mpx));
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: calc($gridGap * 2);
+  background: var(--sheen-card), var(--color-card);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-card);
 }
 .inventory-grid-header-wrapper {
   display: flex;
-  flex-direction: row;
   justify-content: space-between;
-  p {
-    font-size: 16px;
-  }
+  align-items: baseline;
+  gap: calc(12 * var(--mpx));
+}
+.inventory-grid-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: calc(24 * var(--mpx));
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.inventory-grid-weight {
+  flex: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+.inventory-grid-subtitle {
+  margin-top: calc(6 * var(--mpx));
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
 }
 
 .inventory-grid-container {
   display: grid;
-  height: $containerSize;
+  height: calc(#{$gridRows} * #{$gridSize} + #{$gridRows - 1} * #{$gridGap});
+  margin-top: calc(14 * var(--mpx));
   grid-template-columns: repeat($gridCols, $gridSize);
-  grid-auto-rows: $gridSize + 0.22vh;
+  grid-auto-rows: $gridSize;
   gap: $gridGap;
   overflow-y: scroll;
 }
+// More rows above or below: fade that edge instead of cutting a row in half.
+.fade-bottom {
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 40 * var(--mpx)), transparent);
+}
+.fade-top {
+  -webkit-mask-image: linear-gradient(0deg, #000 calc(100% - 28 * var(--mpx)), transparent);
+}
+.fade-both {
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent,
+    #000 calc(28 * var(--mpx)),
+    #000 calc(100% - 40 * var(--mpx)),
+    transparent
+  );
+}
 
-// inventory slots
+// inventory slots: a tile, the picture a bit above the middle, count top-right, name below.
 .inventory-slot {
-  background-color: $secondaryColor;
-  background-repeat: no-repeat;
-  background-position: center;
-  border-radius: 2.5%;
-  image-rendering: -webkit-optimize-contrast;
   position: relative;
-  background-size: 7vh;
-  color: $textColor;
-  border-color: rgba(0, 0, 0, 0.2);
-  border-style: inset;
-  border-width: 1px;
-}
+  box-sizing: border-box;
+  background-color: var(--color-tile);
+  background-repeat: no-repeat;
+  background-position: 50% 32%;
+  background-size: 54%;
+  border-radius: var(--radius-m);
+  box-shadow: inset 0 0 0 1px var(--color-tile-line);
+  color: var(--color-text);
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
 
-.inventory-slot-label-box {
-  background-color: $mainColor;
-  color: $textColor;
-  text-align: center;
-  border-bottom-left-radius: 0.25vh;
-  border-bottom-right-radius: 0.25vh;
-  border-top-color: rgba(0, 0, 0, 0.2);
-  border-top-style: inset;
-  border-top-width: 1px;
-}
-
-.inventory-slot-label-text {
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  padding: 2px 3px;
-  font-weight: 400;
-  font-family: $mainFont;
-  font-size: 12px;
-}
-
-.inventory-slot-number {
-  background-color: white;
-  color: black;
-  height: 12px;
-  border-top-left-radius: 0.25vh;
-  border-bottom-right-radius: 0.25vh;
-  padding: 3px;
-  font-size: 12px;
-  font-family: $mainFont;
+  &.filled:hover,
+  &.over {
+    background-color: var(--color-selected);
+    box-shadow: inset 0 0 0 1.5px var(--color-text);
+  }
+  &.locked {
+    filter: brightness(80%) grayscale(100%);
+  }
 }
 
 .item-slot-wrapper {
+  position: absolute;
+  inset: 0;
+}
+
+// Slots 1-5 of the player are the hotbar: their key in the top-left corner.
+.inventory-slot-number {
+  position: absolute;
+  z-index: 1;
+  left: calc(5 * var(--mpx));
+  top: calc(5 * var(--mpx));
+  min-width: calc(16 * var(--mpx));
+  height: calc(16 * var(--mpx));
+  padding: 0 calc(4 * var(--mpx));
+  font-size: calc(11 * var(--mpx));
+}
+
+.item-slot-count {
+  position: absolute;
+  right: calc(7 * var(--mpx));
+  top: calc(5 * var(--mpx));
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: calc(13 * var(--mpx));
+  font-variant-numeric: tabular-nums;
+  text-shadow: var(--shadow-text);
+}
+
+.item-slot-bottom {
+  position: absolute;
+  left: calc(7 * var(--mpx));
+  right: calc(7 * var(--mpx));
+  bottom: calc(6 * var(--mpx));
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
-  p {
-    font-size: 12px;
-  }
+  gap: calc(4 * var(--mpx));
 }
 
-.item-slot-header-wrapper {
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-end;
+.inventory-slot-label-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-size: calc(10 * var(--mpx));
+  font-weight: 600;
+  color: var(--color-text-soft);
 }
 
-.item-hotslot-header-wrapper {
-  @extend .item-slot-header-wrapper;
-  justify-content: space-between !important;
-}
-
-.item-slot-info-wrapper {
-  display: flex;
-  flex-direction: row;
-  align-self: flex-end;
-  padding: 3px;
-  gap: 3px;
-  p {
-    font-size: 12px;
-  }
-}
-
-.item-slot-currency-wrapper {
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-end;
-  align-items: center;
-  padding-right: 3px;
-  p {
-    font-size: 14px;
-    text-shadow: 0.1vh 0.1vh 0 rgba(0, 0, 0, 0.7);
-  }
-}
-
+// Shop prices (the second panel restyles them further).
+.item-slot-currency-wrapper,
 .item-slot-price-wrapper {
+  position: absolute;
+  right: calc(7 * var(--mpx));
+  top: calc(5 * var(--mpx));
   display: flex;
-  flex-direction: row;
-  justify-content: flex-end;
-  padding-right: 3px;
+  align-items: center;
+  gap: calc(3 * var(--mpx));
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-shadow: var(--shadow-text);
   p {
-    font-size: 14px;
-    text-shadow: 0.1vh 0.1vh 0 rgba(0, 0, 0, 0.7);
+    font-family: inherit;
+    font-size: calc(13 * var(--mpx));
+  }
+  img {
+    width: calc(14 * var(--mpx));
+  }
+}
+.item-slot-price-wrapper {
+  color: var(--color-cash);
+  &.dirty {
+    color: var(--color-danger);
   }
 }
 
@@ -513,18 +601,30 @@ body.inv-dragging {
   width: $gridSize;
 }
 
+// The HUD line meter: weight under the card title, durability inside a slot.
+.weight-bar,
 .durability-bar {
-  background: rgba(0, 0, 0, 0.5);
-  height: 3px;
+  position: relative;
   overflow: hidden;
+  border-radius: calc(3 * var(--mpx));
+  background: var(--color-track);
+  .meter-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--color-text);
+    transform-origin: left center;
+    transition: transform 0.3s var(--ease);
+  }
+  &.warn .meter-fill {
+    background: var(--color-danger);
+  }
 }
-
 .weight-bar {
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px inset rgba(0, 0, 0, 0.1);
-  height: 0.8vh;
-  border-radius: 5%;
-  overflow: hidden;
+  height: calc(3 * var(--mpx));
+  margin-top: calc(10 * var(--mpx));
+}
+.durability-bar {
+  height: calc(2 * var(--mpx));
 }
 
 .transition-fade-enter {

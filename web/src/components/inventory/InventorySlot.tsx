@@ -8,13 +8,13 @@ import { onBuy } from '../../dnd/onBuy';
 import { Items } from '../../store/items';
 import { canCraftItem, canPurchaseItem, getItemUrl, isSlotWithItem } from '../../helpers';
 import { onUse } from '../../dnd/onUse';
-import { Locale } from '../../store/locale';
 import { onCraft } from '../../dnd/onCraft';
 import useNuiEvent from '../../hooks/useNuiEvent';
 import { ItemsPayload } from '../../reducers/refreshSlots';
 import { closeTooltip, openTooltip } from '../../store/tooltip';
 import { openContextMenu } from '../../store/contextMenu';
 import { useMergeRefs } from '@floating-ui/react';
+import { formatCount, formatMoney, isMoneyItem } from '../../solrp/format';
 
 interface SlotProps {
   inventoryId: Inventory['id'];
@@ -122,22 +122,25 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
 
   const refs = useMergeRefs([connectRef, ref]);
 
+  const locked =
+    !canPurchaseItem(item, { type: inventoryType, groups: inventoryGroups }) || !canCraftItem(item, inventoryType);
+  const hotkey = inventoryType === 'player' && item.slot <= 5;
+
+  // SolRP slot (design/mockups/leltar.html ".it"): a tile with the item picture, the count in
+  // the top-right corner, the name along the bottom; under the mouse or as a drop target the
+  // tile gets the white outline. The item weight moved to the tooltip.
   return (
     <div
       ref={refs}
       onContextMenu={handleContext}
       onClick={handleClick}
-      className="inventory-slot"
+      className={`inventory-slot ${isOver ? 'over' : ''} ${isSlotWithItem(item) ? 'filled' : ''} ${locked ? 'locked' : ''}`}
       style={{
-        filter:
-          !canPurchaseItem(item, { type: inventoryType, groups: inventoryGroups }) || !canCraftItem(item, inventoryType)
-            ? 'brightness(80%) grayscale(100%)'
-            : undefined,
         opacity: isDragging ? 0.4 : 1.0,
         backgroundImage: item?.name ? `url(${getItemUrl(item as SlotWithItem)})` : 'none',
-        border: isOver ? '1px dashed rgba(255,255,255,0.4)' : '',
       }}
     >
+      {hotkey && <span className="key inventory-slot-number">{item.slot}</span>}
       {isSlotWithItem(item) && (
         <div
           className="item-slot-wrapper"
@@ -154,69 +157,31 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
             }
           }}
         >
-          <div
-            className={
-              inventoryType === 'player' && item.slot <= 5 ? 'item-hotslot-header-wrapper' : 'item-slot-header-wrapper'
-            }
-          >
-            {inventoryType === 'player' && item.slot <= 5 && <div className="inventory-slot-number">{item.slot}</div>}
-            <div className="item-slot-info-wrapper">
-              <p>
-                {item.weight > 0
-                  ? item.weight >= 1000
-                    ? `${(item.weight / 1000).toLocaleString('en-us', {
-                        minimumFractionDigits: 2,
-                      })}kg `
-                    : `${item.weight.toLocaleString('en-us', {
-                        minimumFractionDigits: 0,
-                      })}g `
-                  : ''}
-              </p>
-              <p>{item.count ? item.count.toLocaleString('en-us') + `x` : ''}</p>
-            </div>
-          </div>
-          <div>
+          {inventoryType !== 'shop' && item.count > 0 && (
+            <span className="item-slot-count">
+              {isMoneyItem(item.name) ? formatMoney(item.count) : formatCount(item.count)}
+            </span>
+          )}
+          {inventoryType === 'shop' && item?.price !== undefined && item.price > 0 && (
+            <>
+              {item?.currency !== 'money' && item.currency !== 'black_money' && item.currency ? (
+                <div className="item-slot-currency-wrapper">
+                  <img src={getItemUrl(item.currency)} alt="" />
+                  <p>{formatCount(item.price)}</p>
+                </div>
+              ) : (
+                <div className={`item-slot-price-wrapper ${item.currency === 'black_money' ? 'dirty' : ''}`}>
+                  <p>{formatMoney(item.price)}</p>
+                </div>
+              )}
+            </>
+          )}
+          <div className="item-slot-bottom">
             {inventoryType !== 'shop' && item?.durability !== undefined && (
               <WeightBar percent={item.durability} durability />
             )}
-            {inventoryType === 'shop' && item?.price !== undefined && (
-              <>
-                {item?.currency !== 'money' && item.currency !== 'black_money' && item.price > 0 && item.currency ? (
-                  <div className="item-slot-currency-wrapper">
-                    <img
-                      src={getItemUrl(item.currency)}
-                      alt="item-image"
-                      style={{
-                        imageRendering: '-webkit-optimize-contrast',
-                        height: 'auto',
-                        width: '2vh',
-                        backfaceVisibility: 'hidden',
-                        transform: 'translateZ(0)',
-                      }}
-                    />
-                    <p>{item.price.toLocaleString('en-us')}</p>
-                  </div>
-                ) : (
-                  <>
-                    {item.price > 0 && (
-                      <div
-                        className="item-slot-price-wrapper"
-                        style={{ color: item.currency === 'money' || !item.currency ? '#2ECC71' : '#E74C3C' }}
-                      >
-                        <p>
-                          {Locale.$ || '$'}
-                          {item.price.toLocaleString('en-us')}
-                        </p>
-                      </div>
-                    )}
-                  </>
-                )}
-              </>
-            )}
-            <div className="inventory-slot-label-box">
-              <div className="inventory-slot-label-text">
-                {item.metadata?.label ? item.metadata.label : Items[item.name]?.label || item.name}
-              </div>
+            <div className="inventory-slot-label-text">
+              {item.metadata?.label ? item.metadata.label : Items[item.name]?.label || item.name}
             </div>
           </div>
         </div>
