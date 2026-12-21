@@ -123,10 +123,20 @@ html {
 .tile  { background: var(--color-tile); border-radius: var(--radius-m); box-shadow: inset 0 0 0 1px var(--color-tile-line); }
 
 /* --- Phone (szn_phone) ---
- * A device, not a brand yet: it gets its own brand later (reports/Változatos UI az RP szerveren.md, step 8).
+ * A device with its own language: the phone always runs as Lumio OS (brands/lumio.css, DESIGN.md 7.5),
+ * which sets the --phone-*, --app-* and --glass-* tokens inside it. These are only the shared defaults.
  * The phone is the one place where more color is allowed: app icons are told apart by color.
- * It is a screen inside the screen, so it has its own surfaces. */
+ * It is a screen inside the screen, so it has its own surfaces, text colors and reading font. */
 :root {
+  --phone-font: var(--font-ui);
+  --phone-title-font: var(--phone-font);
+  --phone-text: var(--color-text);
+  --phone-text-soft: var(--color-text-soft);
+  --phone-text-muted: var(--color-text-muted);
+  --phone-ink: var(--color-ink);
+  --phone-cash: var(--color-cash);
+  --phone-danger: var(--color-danger);
+  --phone-warn: var(--color-warn);
   --phone-body: linear-gradient(145deg, #3a3a44, #101016 30%, #101016 70%, #2a2a33);
   --phone-screen: #0c0b11;
   --phone-surface: rgba(255, 255, 255, 0.06);
@@ -136,9 +146,9 @@ html {
   --phone-bubble: #26252d;
   --phone-line: rgba(255, 255, 255, 0.08);
   --phone-tint: #ff6a70;                /* links and the active tab inside apps */
-  --phone-badge: #ff453a;               /* unread badges, hang up */
-  --phone-on: #34c759;                  /* switches, answer */
-  --phone-focus: #ffd60a;               /* active camera mode */
+  --phone-badge: #f2384a;               /* unread badges, hang up */
+  --phone-on: #1fae60;                  /* switches, answer */
+  --phone-focus: #ffc93a;               /* active camera mode */
   --phone-map: #14131b;
   --phone-map-road: #262531;
   --phone-map-park: #1b2a22;
@@ -147,6 +157,7 @@ html {
   --app-green: linear-gradient(160deg, #4be08a, #1fa85c);
   --app-grey: linear-gradient(160deg, #9a9aa6, #5c5c68);
   --app-blue: linear-gradient(160deg, #4d8dff, #1f3f8a);
+  --app-leaf: linear-gradient(160deg, #2f6e55, #0f2a22);
   --app-orange: linear-gradient(160deg, #ffc15a, #ff7a1a);
   --app-dark: linear-gradient(160deg, #4a4a56, #1c1c22);
   --app-teal: linear-gradient(160deg, #5fe0d2, #2b8fd6);
@@ -159,7 +170,7 @@ html {
   --gradient-id: linear-gradient(135deg, #2f4a7a, #1b2540 60%, #3a2a5a);
   --gradient-art: linear-gradient(135deg, #ff8a3d, #ff3d8b 55%, #5a2bd6);
   --gradient-bill: linear-gradient(135deg, #2a2833, #17161d);
-  --phone-island: #000;
+  --phone-capsule: #000;
   --phone-wall-veil: linear-gradient(180deg, rgba(8, 6, 14, 0.35), rgba(8, 6, 14, 0.05) 40%, rgba(8, 6, 14, 0.55));
   --phone-call-veil: rgba(8, 6, 14, 0.78);
   --phone-camera-veil: linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 18%, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, 0.85) 80%);
