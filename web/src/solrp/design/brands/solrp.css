@@ -37,7 +37,7 @@
   --logo-fold-1: #a83d16; --logo-fold-2: #e2553f; --logo-fold-3: #a51d55;
 
   /* Material: dark glass cards over the dimmed or blurred game. */
-  --color-card: rgba(16, 13, 22, 0.74);
+  --color-card: rgba(16, 13, 22, 0.9);          /* 0.74 was too see-through in front of snow (Shadow test 1, point 15) */
   --color-card-line: rgba(255, 255, 255, 0.13);
   --color-tile: rgba(255, 255, 255, 0.06);      /* rows and stat tiles inside a card */
   --color-tile-line: rgba(255, 255, 255, 0.07);
