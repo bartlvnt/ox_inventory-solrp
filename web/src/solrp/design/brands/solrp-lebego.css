@@ -39,6 +39,9 @@
   /* Lines, switches, sliders: thin and round. */
   --leb-bar: calc(5 * var(--lpx));
   --leb-track: rgba(255, 255, 255, 0.22);
+  /* HUD meters and their icons in front of snow or sand: a dark contour + soft shadow. */
+  --leb-bar-shadow: 0 0 0 calc(1 * var(--lpx)) rgba(0, 0, 0, 0.55), 0 calc(1 * var(--lpx)) calc(6 * var(--lpx)) rgba(0, 0, 0, 0.6);
+  --leb-bar-icon-shadow: drop-shadow(0 0 calc(1 * var(--lpx)) rgba(0, 0, 0, 0.9)) drop-shadow(0 calc(1 * var(--lpx)) calc(3 * var(--lpx)) rgba(0, 0, 0, 0.6));
   --leb-key-dim: rgba(255, 255, 255, 0.25);     /* key cap of a secondary action */
   --leb-key-off: rgba(14, 12, 17, 0.6);         /* key cap of a row that is not selected */
 
