@@ -1,22 +1,27 @@
 import { flip, FloatingPortal, offset, shift, useFloating, useTransitionStyles } from '@floating-ui/react';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useAppSelector } from '../../store';
 import SlotTooltip from '../inventory/SlotTooltip';
 
 const Tooltip: React.FC = () => {
   const hoverData = useAppSelector((state) => state.tooltip);
 
+  // SolRP: open towards the screen edge the cursor is nearer to, so the card never covers the
+  // middle column (amount and buttons) between the two inventories.
+  const [side, setSide] = useState<'left' | 'right'>('right');
+
   const { refs, context, floatingStyles } = useFloating({
-    middleware: [flip(), shift(), offset({ mainAxis: 10, crossAxis: 10 })],
+    middleware: [flip(), shift({ padding: 12 }), offset({ mainAxis: 16, crossAxis: 8 })],
     open: hoverData.open,
-    placement: 'right-start',
+    placement: side === 'left' ? 'left-start' : 'right-start',
   });
 
   const { isMounted, styles } = useTransitionStyles(context, {
-    duration: 200,
+    duration: 120,
   });
 
   const handleMouseMove = ({ clientX, clientY }: MouseEvent | React.MouseEvent<unknown, MouseEvent>) => {
+    setSide(clientX < window.innerWidth / 2 ? 'left' : 'right');
     refs.setPositionReference({
       getBoundingClientRect() {
         return {

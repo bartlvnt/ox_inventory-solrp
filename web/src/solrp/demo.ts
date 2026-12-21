@@ -26,15 +26,15 @@ const ITEMS: Record<string, ItemData> = {
   car_key: item('car_key', 'Kocsikulcs', { count: 1, stack: false }),
   water: item('water', 'Víz', { count: 3, description: 'Fél literes ásványvíz.' }),
   sandwich: item('sandwich', 'Szendvics', { count: 2 }),
-  bandage: item('bandage', 'Kötszer', { count: 5 }),
-  radio: item('radio', 'Rádió', { count: 1, stack: false }),
+  bandage: item('bandage', 'Kötszer', { count: 5, description: 'Kisebb sebek ellátására. Elállítja a vérzést.' }),
+  radio: item('radio', 'Rádió', { count: 1, stack: false, description: 'Kézi adó-vevő a csapatnak.' }),
   toolbox: item('toolbox', 'Szerszámok', { count: 1, stack: false }),
-  lockpick: item('lockpick', 'Zárfeltörő', { count: 2 }),
+  lockpick: item('lockpick', 'Zárfeltörő', { count: 2, description: 'Egyszerű zárakhoz. Használat közben **kopik**.' }),
   jerrycan: item('jerrycan', 'Benzinkanna', { count: 1, stack: false }),
   invoice: item('invoice', 'Számla', { count: 4 }),
   money: item('money', 'Készpénz', { usable: false, image: 'dev/items/cash.png' }),
   car_parts: item('car_parts', 'Alkatrész'),
-  first_aid: item('first_aid', 'Elsősegély'),
+  first_aid: item('first_aid', 'Elsősegély', { description: 'Komolyabb sérülésekhez.' }),
   motor_oil: item('motor_oil', 'Motorolaj'),
   car_jack: item('car_jack', 'Emelő', { stack: false }),
 };
@@ -61,7 +61,7 @@ const player: Inventory = {
     { slot: 4, name: 'water', count: 3, weight: 1500 },
     { slot: 5, name: 'sandwich', count: 2, weight: 400 },
     { slot: 6, name: 'bandage', count: 5, weight: 575 },
-    { slot: 7, name: 'radio', count: 1, weight: 400, metadata: { durability: 76 } },
+    { slot: 7, name: 'radio', count: 1, weight: 400, metadata: { durability: 76, serial: 'RD-40417' } },
     { slot: 8, name: 'toolbox', count: 1, weight: 3000 },
     { slot: 9, name: 'lockpick', count: 2, weight: 320, metadata: { durability: 18 } },
     { slot: 10, name: 'jerrycan', count: 1, weight: 5935 },
@@ -150,7 +150,7 @@ const crafting: Inventory = {
   items: [
     { slot: 1, name: 'lockpick', weight: 160, ingredients: { car_parts: 2 } } as never,
     { slot: 2, name: 'first_aid', weight: 1000, ingredients: { bandage: 3, water: 1 } } as never,
-    { slot: 3, name: 'car_jack', weight: 1000, ingredients: { car_parts: 20 } } as never,
+    { slot: 3, name: 'car_jack', weight: 1000, duration: 8000, ingredients: { car_parts: 20, lockpick: 0.5 } } as never,
   ],
 };
 

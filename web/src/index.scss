@@ -93,14 +93,6 @@ input[type='number']::-webkit-outer-spin-button {
   }
 }
 
-.tooltip-description {
-  padding-top: 5px;
-}
-
-.tooltip-markdown > p {
-  margin: 0;
-}
-
 button:active {
   transform: translateY(3px);
 }
@@ -522,62 +514,142 @@ body.inv-dragging {
   }
 }
 
+// SolRP item details: a dark glass card, darker than the inventory cards so it reads over them
+// (two card layers, no backdrop blur).
 .tooltip-wrapper {
   pointer-events: none;
+  z-index: 10;
   display: flex;
-  background-color: $mainColor;
-  width: 200px;
-  padding: 8px;
   flex-direction: column;
-  min-width: 200px;
-  color: $textColor;
-  font-family: $mainFont;
-  border-radius: 4px;
-  border-color: rgba(0, 0, 0, 0.2);
-  border-style: inset;
-  border-width: 1px;
-  p {
-    font-size: 12px;
-    font-weight: 400;
-  }
+  gap: calc(10 * var(--mpx));
+  width: calc(230 * var(--mpx));
+  padding: calc(14 * var(--mpx)) calc(16 * var(--mpx));
+  border-radius: var(--radius-m);
+  background: var(--sheen-card), linear-gradient(var(--color-card), var(--color-card)), var(--color-card);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
 }
 
 .tooltip-header-wrapper {
   display: flex;
-  flex-direction: row;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
+  gap: calc(10 * var(--mpx));
+}
+
+.tooltip-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-xl);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.tooltip-tag {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.tooltip-sub {
+  margin-top: calc(-6 * var(--mpx));
+  color: var(--color-text-muted);
+}
+
+.tooltip-description {
+  color: var(--color-text-soft);
+  line-height: 1.45;
   p {
-    font-size: 15px;
-    font-weight: 400;
+    margin: 0;
   }
 }
 
-.tooltip-crafting-duration {
+// A block of rows under a thin line.
+.tooltip-section {
   display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  svg {
-    padding-right: 3px;
+  flex-direction: column;
+  gap: calc(6 * var(--mpx));
+  padding-top: calc(10 * var(--mpx));
+  border-top: 1px solid var(--color-card-line);
+}
+
+.tooltip-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: calc(12 * var(--mpx));
+}
+
+.tooltip-row-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.tooltip-row-value {
+  text-align: right;
+  font-weight: 600;
+  &.cash {
+    color: var(--color-cash);
   }
-  p {
-    font-size: 14px;
+  &.danger {
+    color: var(--color-danger);
   }
 }
 
-.tooltip-ingredients {
-  padding-top: 5px;
+.tooltip-meter {
+  height: calc(3 * var(--mpx));
+  background: var(--color-track);
+  overflow: hidden;
+  i {
+    display: block;
+    height: 100%;
+    background: var(--color-text);
+    transform-origin: left;
+  }
+  &.warn i {
+    background: var(--color-danger);
+  }
 }
 
+.tooltip-warning {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+// Crafting: one row per ingredient, the missing ones red.
 .tooltip-ingredient {
   display: flex;
-  flex-direction: row;
   align-items: center;
+  gap: calc(8 * var(--mpx));
   img {
-    width: 28px;
-    height: 28px;
-    padding-right: 5px;
+    width: calc(26 * var(--mpx));
+    height: calc(26 * var(--mpx));
+    object-fit: contain;
+  }
+  .tooltip-ingredient-name {
+    flex: 1;
+  }
+  .tooltip-ingredient-count {
+    font-weight: 600;
+  }
+  &.missing {
+    .tooltip-ingredient-name,
+    .tooltip-ingredient-count {
+      color: var(--color-danger);
+    }
+    img {
+      opacity: 0.6;
+    }
   }
 }
 
