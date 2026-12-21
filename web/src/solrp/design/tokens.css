@@ -41,6 +41,7 @@ html {
   --color-card-line: rgba(255, 255, 255, 0.13);
   --color-tile: rgba(255, 255, 255, 0.06);      /* rows and stat tiles inside a card */
   --color-tile-line: rgba(255, 255, 255, 0.07);
+  --glow-item: radial-gradient(circle closest-side, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.16) 45%, rgba(255, 255, 255, 0)); /* soft light behind an item picture, so dark items stand out */
   --sheen-card: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 40%);
 
   /* The one highlight: a warm dusk gradient. Menus only, never in the HUD. */

@@ -35,7 +35,8 @@ const InventoryHotbar: React.FC = () => {
           <div
             className={`hotbar-item-slot ${isSlotWithItem(item) ? 'filled' : ''}`}
             style={{
-              backgroundImage: item?.name ? `url(${getItemUrl(item as SlotWithItem)})` : 'none',
+              // SolRP: the picture over a soft light (--glow-item), so dark items stand out from the tile.
+        backgroundImage: item?.name ? `url(${getItemUrl(item as SlotWithItem)}), var(--glow-item)` : 'none',
             }}
             key={`hotbar-${item.slot}`}
           >

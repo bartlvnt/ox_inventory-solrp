@@ -407,8 +407,13 @@ body.inv-dragging {
   box-sizing: border-box;
   background-color: var(--color-tile);
   background-repeat: no-repeat;
-  background-position: 50% 32%;
-  background-size: 54%;
+  // Two layers when filled: the picture, then the light behind it (a circle under the picture).
+  background-position:
+    50% 32%,
+    50% 30%;
+  background-size:
+    54%,
+    96% 96%;
   border-radius: var(--radius-m);
   box-shadow: inset 0 0 0 1px var(--color-tile-line);
   color: var(--color-text);
@@ -674,8 +679,12 @@ body.inv-dragging {
   height: calc(64 * var(--mpx));
   background-color: var(--color-card);
   box-shadow: inset 0 0 0 1px var(--color-card-line);
-  background-size: 50%;
-  background-position: 50% 30%;
+  background-size:
+    50%,
+    96% 96%;
+  background-position:
+    50% 30%,
+    50% 30%;
   .item-slot-count {
     font-size: calc(12 * var(--mpx));
   }

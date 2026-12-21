@@ -139,7 +139,8 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
       className={`inventory-slot ${isOver ? 'over' : ''} ${isSlotWithItem(item) ? 'filled' : ''} ${locked ? 'locked' : ''}`}
       style={{
         opacity: isDragging ? 0.4 : 1.0,
-        backgroundImage: item?.name ? `url(${getItemUrl(item as SlotWithItem)})` : 'none',
+        // SolRP: the picture over a soft light (--glow-item), so dark items stand out from the tile.
+        backgroundImage: item?.name ? `url(${getItemUrl(item as SlotWithItem)}), var(--glow-item)` : 'none',
       }}
     >
       {hotkey && <span className="key inventory-slot-number">{item.slot}</span>}
