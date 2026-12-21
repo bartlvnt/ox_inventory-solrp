@@ -10,6 +10,7 @@ import DragPreview from './components/utils/DragPreview';
 import { fetchNui } from './utils/fetchNui';
 import { useDragDropManager } from 'react-dnd';
 import KeyPress from './components/utils/KeyPress';
+import { withHungarianLabel } from './solrp/labels';
 
 // SolRP: the stock English sample data is replaced by solrp/demo.ts (loaded in main.tsx).
 
@@ -24,7 +25,8 @@ const App: React.FC = () => {
     imagepath: string;
   }>('init', ({ locale, items, leftInventory, imagepath }) => {
     for (const name in locale) Locale[name] = locale[name];
-    for (const name in items) Items[name] = items[name];
+    // SolRP: Hungarian names for the stock items (solrp/labels.ts).
+    for (const name in items) Items[name] = withHungarianLabel(name, items[name]);
 
     setImagePath(imagepath);
     dispatch(setupInventory({ leftInventory }));
