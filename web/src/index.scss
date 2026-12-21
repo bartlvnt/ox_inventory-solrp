@@ -773,39 +773,57 @@ body.inv-dragging {
 
 // item notifications
 
+// SolRP item notices: small notice plates stacked at the bottom centre, just above where the
+// hotbar sits (the minimap owns the bottom left). Over the game, so the notice plate colour.
 .item-notification-container {
-  display: flex;
-  overflow-x: scroll;
-  flex-wrap: nowrap;
-  gap: 2px;
   position: absolute;
-  bottom: 20vh;
   left: 50%;
-  width: 100%;
-  margin-left: calc(50% - calc($gridSize/2));
-  transform: translate(-50%);
+  bottom: calc(124 * var(--mpx));
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(6 * var(--mpx));
+  pointer-events: none;
 }
 
-.item-notification-action-box {
-  width: 100%;
-  color: $textColor;
-  background-color: $secondaryColor;
+.item-notification {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--mpx));
+  padding: calc(6 * var(--mpx)) calc(14 * var(--mpx)) calc(6 * var(--mpx)) calc(6 * var(--mpx));
+  border-radius: var(--radius-s);
+  background: var(--color-notice);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.item-notification-picture {
+  width: calc(32 * var(--mpx));
+  height: calc(32 * var(--mpx));
+  background-repeat: no-repeat;
+  background-position: center, center;
+  background-size: 80%, 100% 100%;
+}
+
+.item-notification-text {
+  display: flex;
+  align-items: baseline;
+  gap: calc(8 * var(--mpx));
+}
+
+.item-notification-action {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  text-align: center;
-  border-top-left-radius: 0.25vh;
-  border-top-right-radius: 0.25vh;
-  font-family: $mainFont;
-  p {
-    font-size: 11px;
-    padding: 2px;
-    font-weight: 600;
-  }
+  color: var(--color-text-soft);
 }
 
-.item-notification-item-box {
-  @extend .inventory-slot;
-  height: $gridSize;
-  width: $gridSize;
+.item-notification-item {
+  font-size: var(--text-md);
+  font-weight: 600;
 }
 
 // The HUD line meter: weight under the card title, durability inside a slot.

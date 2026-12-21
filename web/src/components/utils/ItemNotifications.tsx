@@ -12,6 +12,7 @@ import Fade from './transitions/Fade';
 interface ItemNotificationProps {
   item: SlotWithItem;
   text: string;
+  count?: number;
 }
 
 export const ItemNotificationsContext = React.createContext<{
@@ -24,27 +25,36 @@ export const useItemNotifications = () => {
   return itemNotificationsContext;
 };
 
+// SolRP: Lua sends a locale key; these are the Hungarian words for the plate (the Lua locale
+// has "Törölve" for a removed item, which reads as deleted).
+const ACTION_TEXT: Record<string, string> = {
+  used: 'Használva',
+  ui_added: 'Bekerült',
+  ui_removed: 'Kikerült',
+  ui_holstered: 'Elrakva',
+  ui_equipped: 'Előveve',
+};
+
+// SolRP item notice (DESIGN.md HUD: the one small notice plate): the item picture over its soft
+// light, the action as a label, then "1× Víz".
 const ItemNotification = React.forwardRef(
   (props: { item: ItemNotificationProps; style?: React.CSSProperties }, ref: React.ForwardedRef<HTMLDivElement>) => {
     const slotItem = props.item.item;
     const itemUrl = getItemUrl(slotItem);
+    const label = slotItem.metadata?.label || Items[slotItem.name]?.label || slotItem.name;
 
     return (
-      <div
-        className="item-notification-item-box"
-        style={{
-          backgroundImage: itemUrl ? `url(${itemUrl})` : 'none',
-          ...props.style,
-        }}
-        ref={ref}
-      >
-        <div className="item-slot-wrapper">
-          <div className="item-notification-action-box">
-            <p>{props.item.text}</p>
-          </div>
-          <div className="inventory-slot-label-box">
-            <div className="inventory-slot-label-text">{slotItem.metadata?.label || Items[slotItem.name]?.label}</div>
-          </div>
+      <div className="item-notification" style={props.style} ref={ref}>
+        <div
+          className="item-notification-picture"
+          style={{ backgroundImage: itemUrl ? `url(${itemUrl}), var(--glow-item)` : 'var(--glow-item)' }}
+        />
+        <div className="item-notification-text">
+          <span className="item-notification-action">{props.item.text}</span>
+          <span className="item-notification-item">
+            {props.item.count ? `${props.item.count.toLocaleString('hu-HU')}× ` : ''}
+            {label}
+          </span>
         </div>
       </div>
     );
@@ -71,7 +81,7 @@ export const ItemNotificationsProvider = ({ children }: { children: React.ReactN
   };
 
   useNuiEvent<[item: SlotWithItem, text: string, count?: number]>('itemNotify', ([item, text, count]) => {
-    add({ item: item, text: count ? `${Locale[text]} ${count}x` : `${Locale[text]}` });
+    add({ item: item, text: ACTION_TEXT[text] || Locale[text] || text, count });
   });
 
   return (

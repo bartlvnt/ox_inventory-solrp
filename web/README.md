@@ -16,6 +16,7 @@ Elemenként haladunk. Ami nincs a táblázatban, az még a gyári kinézet.
 | **3. Tárgy részletei:** `components/inventory/SlotTooltip.tsx`, `components/utils/Tooltip.tsx`, `src/solrp/craft.ts` | Sötét üvegkártya (két kártyaréteg, hogy a leltár fölött is olvasható legyen): név, súly (a halomé, darabszámmal), leírás, állapot vonalmérővel (25% alatt piros), sorozatszám és a többi metaadat magyar címkével. Munkapadon minden alapanyag kép, név és „van / kell” sorral; ami hiányzik, piros, fent „N hiányzik”. A számolás a gyári `canCraftItem` tükre (`solrp/craft.ts`). Boltban készlet, ár (piszkos pénz levendulával, `--color-dirty`), és „Ehhez magasabb rang kell”, ha a rang miatt zárolt. A kártya mindig a képernyő közelebbi széle felé nyílik, így nem takarja a középső oszlopot. |
 | **4. Gyorstárgysor:** `components/inventory/InventoryHotbar.tsx`, `src/index.scss` | A játék fölött (TAB, 3 mp-ig) középen lent öt 64-es csempe, 40 px-re az aljától, a mockup szerint: billentyűsapka, kép, darabszám (csak 1-nél több), név, tartósságcsík. A csempe a kártya sötét üvege, mert nincs mögötte leltárkártya. Halványulva csúszik be és ki. A súly kikerült róla. A tárgykép mögött halvány fény (`--glow-item`), a leltár csempéin is, hogy a sötét tárgyak ne olvadjanak bele. |
 | **5. Mennyiség- és helyi menü:** `InventoryControl.tsx`, `UsefulControls.tsx`, `InventoryContext.tsx`, `components/utils/menu/Menu.tsx`, `src/index.scss` | Középső oszlop a mockup szerint (120 px, a rácsok tetejével egy vonalban): „Mennyiség” mező magyar ezres tagolással (10 000), alatta „0 = az egész halom”, és három szellemgomb: Használat, Átadás (ezekre húzható a tárgy, ráhúzáskor fehér keret), Bezárás. Helyi menü (jobb klikk): kis sötét üvegkártya, a sor ráhúzáskor fehéres; a beágyazott menü nyila vonalas ikon. Jobb alsó sarokban kerek üveggomb vonalas „i” ikonnal; a „Hasznos billentyűk” kártya billentyűsapkákkal, magyar gombnevekkel (Jobb klikk, Alt + Bal klikk …), az emoji nélkül. |
+| **Tárgyértesítések:** `components/utils/ItemNotifications.tsx`, `src/index.scss` | A játék fölött, középen a gyorssáv helye fölött kis értesítő-lapkák (`--color-notice`): tárgykép a halvány fénnyel, a művelet címkeként (Bekerült, Kikerült, Használva, Elrakva, Előveve), utána „1× Víz”. A magyar igék a felületen vannak, mert a Lua oldali fordítás („Törölve”, „Adva”) félrevezető. |
 
 ## Fejlesztés böngészőben (Mac)
 
@@ -29,6 +30,7 @@ npx vite --port 5193
 Próbák:
 - http://127.0.0.1:5193/?demo=leltar: zsebek és csomagtartó a mockup tárgyaival;
 - `?demo=leltar-tele`: majdnem tele zseb, piros súlycsík;
+- tárgyértesítések: `?demo=ertesites`;
 - gyorstárgysor: `?demo=gyorssav` (1,5 mp múlva jelenik meg, 3 mp-ig látszik);
 - második panel: `?demo=csomagtarto`, `kesztyutarto`, `fold`, `fold-targyakkal`, `raktar`, `bolt`, `munkapad`, `kutatas`.
 

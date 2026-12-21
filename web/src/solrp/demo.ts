@@ -189,6 +189,14 @@ const hotbarPlayer: Inventory = {
 };
 
 const demos: Record<string, () => void> = {
+  // Item notices over the game, as Lua sends them: [slot item, locale key, count?].
+  ertesites: () => {
+    send('init', { locale: LOCALE, items: ITEMS, leftInventory: player, imagepath: 'dev/items' });
+    const notify = (item: object, key: string, count?: number) => send('itemNotify', [item, key, count]);
+    setTimeout(() => notify({ name: 'water', slot: 4, count: 2, weight: 1000 }, 'used', 1), 400);
+    setTimeout(() => notify({ name: 'phone', slot: 1, count: 1, weight: 190 }, 'ui_added', 1), 700);
+    setTimeout(() => notify({ name: 'lockpick', slot: 9, count: 1, weight: 160 }, 'ui_removed', 1), 1000);
+  },
   gyorssav: () => {
     send('init', { locale: LOCALE, items: ITEMS, leftInventory: hotbarPlayer, imagepath: 'dev/items' });
     setTimeout(() => send('toggleHotbar', {}), 1200);
