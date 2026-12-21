@@ -60,37 +60,54 @@ input[type='number']::-webkit-outer-spin-button {
   color: var(--color-text);
 }
 
+// SolRP context menu (right click): a small dark glass card, rows that light up white on
+// hover like the ox_lib context menu. Two card layers so it reads over the inventory.
 .context-menu-list {
-  min-width: 200px;
-  background-color: $mainColor;
-  color: $textColor;
-  padding: 4px;
-  border-color: rgba(0, 0, 0, 0.2);
-  border-style: inset;
-  border-width: 1px;
-  border-radius: 4px;
-  outline: none;
+  min-width: calc(170 * var(--mpx));
+  padding: calc(5 * var(--mpx));
   display: flex;
   flex-direction: column;
+  gap: calc(2 * var(--mpx));
+  background: var(--sheen-card), linear-gradient(var(--color-card), var(--color-card)), var(--color-card);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-card);
+  outline: none;
+  z-index: 20;
 }
 
 .context-menu-item {
-  padding: 8px;
-  border-radius: 4px;
-  background-color: transparent;
-  outline: none;
-  border: none;
-  color: $textColor;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  &:active {
-    transform: none;
+  gap: calc(10 * var(--mpx));
+  padding: calc(6 * var(--mpx)) calc(10 * var(--mpx));
+  border: none;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--color-text-soft);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: left;
+  outline: none;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  &:hover,
+  &:focus,
+  &[data-open] {
+    background: var(--color-selected);
+    color: var(--color-text);
   }
-  &:hover {
-    background-color: $secondaryColorHighlight;
-    cursor: pointer;
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
   }
+}
+
+.context-menu-chevron {
+  width: calc(14 * var(--mpx));
+  height: calc(14 * var(--mpx));
+  color: var(--color-text-muted);
 }
 
 button:active {
@@ -176,132 +193,188 @@ body.inv-dragging {
   gap: calc(8 * var(--mpx));
 }
 
+// SolRP middle column (leltar.html): 120 px wide, its top level with the top of the grids.
 .inventory-control {
   display: flex;
+  flex-direction: column;
+  width: calc(120 * var(--mpx));
+  margin-top: calc(92 * var(--mpx));
+}
 
-  .inventory-control-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    justify-content: center;
-    align-items: center;
-  }
+.inventory-control-label {
+  margin-bottom: calc(6 * var(--mpx));
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
 
-  .inventory-control-input {
-    transition: 200ms;
-    padding: 16px 8px;
-    border-radius: 2.5%;
-    font-family: $mainFont;
-    font-size: 16px;
-    text-align: center;
-    outline: none;
-    border: none;
-    color: #fff;
-    background-color: $secondaryColor;
-    &:focus-within {
-      background-color: $secondaryColorDark;
-    }
+// The amount: a field like the ox_lib input (card glass, thin line, white line on focus).
+.inventory-control-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(38 * var(--mpx));
+  padding: 0 calc(10 * var(--mpx));
+  border: none;
+  border-radius: var(--radius-m);
+  background: var(--color-card);
+  box-shadow: inset 0 0 0 1px var(--color-card-line);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  text-align: center;
+  outline: none;
+  transition: box-shadow var(--dur-fast) var(--ease);
+  &:focus {
+    box-shadow: inset 0 0 0 calc(1.5 * var(--mpx)) var(--color-text);
   }
+}
 
-  .inventory-control-button {
-    font-size: 14px;
-    color: #fff;
-    background-color: $secondaryColor;
-    transition: 200ms;
-    padding: 12px 8px;
-    border-radius: 2.5%;
-    border: none;
-    text-transform: uppercase;
-    font-family: $mainFont;
-    width: 100%;
-    font-weight: 500;
-    &:hover {
-      background-color: $secondaryColorDark;
-    }
+.inventory-control-hint {
+  margin: calc(5 * var(--mpx)) 0 calc(4 * var(--mpx));
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+// Ghost buttons (shared.css .btn.ghost.sm.wide); an item dragged over them lights them up.
+.inventory-control-button {
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(34 * var(--mpx));
+  margin-top: calc(8 * var(--mpx));
+  border: none;
+  border-radius: var(--radius-m);
+  background: var(--color-button-ghost);
+  box-shadow: inset 0 0 0 1px var(--color-card-line);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+  &:hover {
+    background: var(--color-selected);
+    box-shadow: inset 0 0 0 calc(1.5 * var(--mpx)) var(--color-text);
   }
+}
+
+// The help button, bottom right: a round glass button with a line icon.
+.useful-controls-button {
+  position: absolute;
+  right: calc(56 * var(--mpx));
+  bottom: calc(40 * var(--mpx));
+  display: grid;
+  place-items: center;
+  width: calc(38 * var(--mpx));
+  height: calc(38 * var(--mpx));
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--color-glass);
+  box-shadow: inset 0 0 0 1px var(--color-glass-line);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease);
+  svg {
+    width: calc(20 * var(--mpx));
+    height: calc(20 * var(--mpx));
+  }
+  &:hover {
+    background: var(--color-selected);
+  }
+}
+
+// The help card: centred over a darker veil.
+.useful-controls-dialog-overlay {
+  background: var(--menu-veil);
+  z-index: 30;
 }
 
 .useful-controls-dialog {
-  background-color: $mainColor;
   position: absolute;
-  top: 50%;
   left: 50%;
+  top: 50%;
   transform: translate(-50%, -50%);
-  color: $textColor;
-  width: 450px;
+  width: calc(420 * var(--mpx));
+  padding: calc(22 * var(--mpx)) calc(24 * var(--mpx));
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  padding: 16px;
-  border-radius: 4px;
-  gap: 16px;
-}
-
-.useful-controls-dialog-overlay {
-  background-color: rgba(0, 0, 0, 0.5);
+  gap: calc(16 * var(--mpx));
+  background: var(--sheen-card), var(--color-card);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text);
+  outline: none;
 }
 
 .useful-controls-dialog-title {
   display: flex;
-  width: 100%;
   justify-content: space-between;
-  align-items: center;
-  font-size: 18px;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-xl);
+  text-transform: uppercase;
 }
 
 .useful-controls-dialog-close {
-  width: 25px;
-  height: 25px;
-  padding: 6px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 4px;
-  fill: $textColor;
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  cursor: pointer;
   &:hover {
-    background-color: $secondaryColorHighlight;
-    cursor: pointer;
+    color: var(--color-text);
   }
 }
 
 .useful-controls-content-wrapper {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: calc(10 * var(--mpx));
 }
 
-.divider {
-  width: 100%;
-  height: 1px;
-  background-color: rgba(255, 255, 255, 0.12);
-}
-
-.useful-controls-button {
-  position: absolute !important;
-  bottom: 25px;
-  right: 25px;
-  transition: 200ms !important;
-  border: none;
-  color: white;
-  width: 52px;
-  height: 52px;
+.useful-controls-row {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  fill: white;
-  border-radius: 5% !important;
-  background-color: $secondaryColor !important;
-  &:hover {
-    background-color: $secondaryColorDark !important;
-    cursor: pointer;
-  }
+  gap: calc(14 * var(--mpx));
 }
 
-.useful-controls-exit-button {
-  position: absolute !important;
-  right: 8px;
-  top: 8px;
-  border-radius: 2.5% !important;
-  color: grey !important;
+.useful-controls-keys {
+  display: flex;
+  align-items: center;
+  gap: calc(5 * var(--mpx));
+  flex-shrink: 0;
+}
+
+.useful-controls-keys .key {
+  height: calc(18 * var(--mpx));
+  padding: 0 calc(6 * var(--mpx));
+  font-size: calc(10 * var(--mpx));
+}
+
+.useful-controls-plus {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.useful-controls-text {
+  text-align: right;
+  font-size: var(--text-sm);
+  color: var(--color-text-soft);
 }
 
 // inventory cards (design/mockups/leltar.html): a dark glass card, title and weight on one

@@ -9,7 +9,8 @@ import { fetchNui } from '../../utils/fetchNui';
 import { Locale } from '../../store/locale';
 import UsefulControls from './UsefulControls';
 
-const formatAmount = (n: number) => (n > 0 ? n.toLocaleString('en-US') : '0');
+// SolRP: Hungarian grouping (10 000; the separator is a no-break space).
+const formatAmount = (n: number) => (n > 0 ? n.toLocaleString('hu-HU') : '0');
 const digitsOnly = (s: string) => s.replace(/\D/g, '');
 const countDigitsBefore = (s: string, index: number) => digitsOnly(s.substring(0, index)).length;
 
@@ -54,10 +55,12 @@ const InventoryControl: React.FC = () => {
 
     if (pos !== el.selectionEnd) return;
 
-    if (event.key === 'Backspace' && el.value[pos - 1] === ',') {
+    // Deleting next to a thousands separator deletes the digit beyond it.
+    const isSeparator = (ch?: string) => ch !== undefined && !/\d/.test(ch);
+    if (event.key === 'Backspace' && isSeparator(el.value[pos - 1])) {
       event.preventDefault();
       commitValue(el.value.slice(0, pos - 2) + el.value.slice(pos), pos - 2);
-    } else if (event.key === 'Delete' && el.value[pos] === ',') {
+    } else if (event.key === 'Delete' && isSeparator(el.value[pos])) {
       event.preventDefault();
       commitValue(el.value.slice(0, pos) + el.value.slice(pos + 2), pos);
     }
@@ -77,45 +80,44 @@ const InventoryControl: React.FC = () => {
     cursorRef.current = null;
   }, [value]);
 
+  // SolRP middle column (design/mockups/leltar.html): the amount field and three ghost buttons,
+  // level with the top of the grids. Drag an item onto Használat / Átadás, as before.
   return (
     <>
       <UsefulControls infoVisible={infoVisible} setInfoVisible={setInfoVisible} />
       <div className="inventory-control">
-        <div className="inventory-control-wrapper">
-          <input
-            className="inventory-control-input"
-            type="text"
-            ref={inputRef}
-            value={value}
-            onChange={handleChange}
-            onKeyDown={handleKeyDown}
-            min={0}
-          />
-          <button
-            className="inventory-control-button"
-            ref={(el) => {
-              use(el);
-            }}
-          >
-            {Locale.ui_use || 'Use'}
-          </button>
-          <button
-            className="inventory-control-button"
-            ref={(el) => {
-              give(el);
-            }}
-          >
-            {Locale.ui_give || 'Give'}
-          </button>
-          <button className="inventory-control-button" onClick={() => fetchNui('exit')}>
-            {Locale.ui_close || 'Close'}
-          </button>
-        </div>
+        <label className="inventory-control-label" htmlFor="inventory-amount">
+          Mennyiség
+        </label>
+        <input
+          id="inventory-amount"
+          className="inventory-control-input num"
+          type="text"
+          inputMode="numeric"
+          ref={inputRef}
+          value={value}
+          onChange={handleChange}
+          onKeyDown={handleKeyDown}
+          min={0}
+        />
+        <span className="inventory-control-hint">0 = az egész halom</span>
+        <button className="inventory-control-button" ref={(el) => void use(el)}>
+          Használat
+        </button>
+        <button className="inventory-control-button" ref={(el) => void give(el)}>
+          {Locale.ui_give || 'Átadás'}
+        </button>
+        <button className="inventory-control-button" onClick={() => fetchNui('exit')}>
+          {Locale.ui_close || 'Bezárás'}
+        </button>
       </div>
 
-      <button className="useful-controls-button" onClick={() => setInfoVisible(true)}>
-        <svg xmlns="http://www.w3.org/2000/svg" height="2em" viewBox="0 0 524 524">
-          <path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z" />
+      <button className="useful-controls-button" onClick={() => setInfoVisible(true)} aria-label="Billentyűk">
+        {/* line icon on the 24 grid, in the text colour (DESIGN.md: icons) */}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5.5" />
+          <path d="M12 7.6v.1" strokeWidth="2.4" />
         </svg>
       </button>
     </>
