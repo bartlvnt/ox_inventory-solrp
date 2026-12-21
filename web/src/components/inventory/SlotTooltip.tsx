@@ -12,7 +12,7 @@ import { ingredientStatus } from '../../solrp/craft';
 // every ingredient with what the player holds, missing ones in red; a locked shop item says why.
 // Same data as the stock tooltip; only the layout and the Hungarian texts are ours.
 
-const Row: React.FC<{ label: string; children: React.ReactNode; tone?: 'danger' | 'cash' }> = ({
+const Row: React.FC<{ label: string; children: React.ReactNode; tone?: 'danger' | 'cash' | 'dirty' }> = ({
   label,
   children,
   tone,
@@ -110,11 +110,11 @@ const SlotTooltip: React.ForwardRefRenderFunction<
             item.count !== undefined && <Row label="Készlet">{formatCount(item.count)} db</Row>
           )}
           {item.price !== undefined && item.price > 0 && (
-            <Row label="Ár" tone={item.currency === 'black_money' ? 'danger' : 'cash'}>
+            <Row label="Ár" tone={item.currency === 'black_money' ? 'dirty' : 'cash'}>
               {!item.currency || item.currency === 'money' || item.currency === 'black_money'
                 ? formatMoney(item.price)
                 : `${formatCount(item.price)} ${Items[item.currency]?.label || item.currency}`}
-              {item.currency === 'black_money' && ' feketepénz'}
+              {item.currency === 'black_money' && ' piszkos pénz'}
             </Row>
           )}
           {shopLocked && <div className="tooltip-warning">Ehhez magasabb rang kell</div>}
