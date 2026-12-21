@@ -1,0 +1,56 @@
+/* SolRP design tokens, brand layer: "solrp", the default brand (v3 "Clean").
+ * Loaded by ../tokens.css. The fixed base (spacing, type scale, focus, status and money colors,
+ * reading font, interaction rules, motion) lives there and never changes between brands.
+ *
+ * A brand may set ONLY these (DESIGN.md 7.):
+ *   accent      --color-accent, --gradient-accent, --glow-accent
+ *   on-accent   --color-on-accent  (text and icons on the accent; always set together with it)
+ *   display     --font-display     (max. one family, 1-2 weights; must have ő and ű)
+ *   logo        --logo-*           (stops of the inline SVG mark; the drawing is design/logo/)
+ *   material    --color-card, --color-card-line, --color-tile, --color-tile-line, --sheen-card,
+ *               --shadow-card, --color-button-ghost, --blur-panel
+ *   shape       --radius-key, --radius-s, --radius-m, --radius-l
+ *
+ * Selector: ":root" makes this the default with no attribute set; [data-brand="solrp"] lets a
+ * part of a page inside another brand switch back. Another brand is a new file in this folder
+ * with only [data-brand="<name>"]. Tokens built from these (e.g. --shadow-card from
+ * --color-card-line) must be set in the brand block too: var() resolves where it is declared.
+ */
+
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/BarlowCondensed-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: block; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/BarlowCondensed-Bold.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/BarlowCondensed-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: block; }
+
+:root,
+[data-brand="solrp"] {
+  /* Accent: a warm dusk gradient. Menus only, never in the HUD. */
+  --color-accent: #ff3d8b;                      /* solid fallback (glows, single-color uses) */
+  --gradient-accent: linear-gradient(90deg, #ff8a3d 0%, #ff3d8b 100%);
+  --glow-accent: 0 0.75rem 2.6rem rgba(255, 61, 139, 0.42);
+  --color-on-accent: #ffffff;                   /* text and icons on the accent */
+
+  /* Display font: titles, numbers, labels, key caps; UPPERCASE. */
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+
+  /* Logo (design/logo/solrp-s.svg): the folded ribbon "S". The one place the accent appears outside menus. */
+  --logo-from: #ff8a3d; --logo-to: #ff3d8b;
+  --logo-fold-1: #a83d16; --logo-fold-2: #e2553f; --logo-fold-3: #a51d55;
+
+  /* Material: dark glass cards over the dimmed or blurred game. */
+  --color-card: rgba(16, 13, 22, 0.74);
+  --color-card-line: rgba(255, 255, 255, 0.13);
+  --color-tile: rgba(255, 255, 255, 0.06);      /* rows and stat tiles inside a card */
+  --color-tile-line: rgba(255, 255, 255, 0.07);
+  --sheen-card: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 40%);
+  --shadow-card: inset 0 0 0 1px var(--color-card-line), inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1.7rem 4.5rem rgba(0, 0, 0, 0.45);
+  --color-button-ghost: rgba(16, 13, 22, 0.6);
+  /* Blur behind a card: only over our own picture (loading screen, phone), never over the game
+     (tokens.css header). SolRP cards are glass without blur. */
+  --blur-panel: none;
+
+  /* Shape: small, quiet radii. */
+  --radius-key: 0.28125rem;  /* 3px: key caps */
+  --radius-s: 0.375rem;      /* 4px: HUD notice, glass buttons */
+  --radius-m: 0.9375rem;     /* 10px: minimap, tiles, menu buttons */
+  --radius-l: 1.5rem;        /* 16px: menu cards */
+}

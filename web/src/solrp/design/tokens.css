@@ -1,5 +1,13 @@
-/* SolRP design tokens (v3 "Clean"). Every szn_ NUI uses these.
+/* SolRP design tokens (v3 "Clean"). Every szn_ NUI and the three ox forks use these.
  * Change values here, not in the screens. The full rules are in DESIGN.md.
+ *
+ * Two layers (DESIGN.md 7.):
+ * - This file: the FIXED BASE. Spacing, type scale, reading font, text and status/money colors,
+ *   focus and the other interaction rules, motion. The same on every screen and every brand.
+ * - brands/<name>.css: the BRAND LAYER, swappable with [data-brand="<name>"] on any element:
+ *   accent + on-accent, display font, logo, panel material and blur, radius. The default brand,
+ *   brands/solrp.css, is imported below and applies with no attribute set.
+ * Copies for the resources without a bundler and for the forks: node design/sync-design.mjs
  *
  * NUI constraints these tokens assume:
  * - Sizes are rem and the root size follows viewport height, so a screen looks
@@ -11,10 +19,11 @@
  * - No network: fonts are bundled in fonts/ (the build copies them into the resource).
  */
 
+/* The default brand. Other brands are loaded after this file by the screens that use them. */
+@import url("brands/solrp.css");
+
+/* Reading font: fixed for every brand. */
 @font-face { font-family: "Manrope"; src: url("fonts/Manrope-VF.woff2") format("woff2"); font-weight: 200 800; font-display: block; }
-@font-face { font-family: "Barlow Condensed"; src: url("fonts/BarlowCondensed-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: block; }
-@font-face { font-family: "Barlow Condensed"; src: url("fonts/BarlowCondensed-Bold.woff2") format("woff2"); font-weight: 700; font-display: block; }
-@font-face { font-family: "Barlow Condensed"; src: url("fonts/BarlowCondensed-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: block; }
 
 html {
   /* 16px at 1080p, scales with resolution, never below a readable 12px. */
@@ -22,6 +31,8 @@ html {
 }
 
 :root {
+  /* ===== FIXED BASE: never set these in a brand ===== */
+
   /* Base: the picture or the game is the background. Almost everything on it is white. */
   --color-bg: #0c0c10;
   --color-ink: #0c0c10;                         /* text and icons on a white fill */
@@ -36,22 +47,13 @@ html {
   --color-glass-line: rgba(255, 255, 255, 0.38);
   --color-notice: rgba(12, 12, 16, 0.55);       /* notification plate over the game */
 
-  /* Menus: dark glass cards over the dimmed or blurred game. */
-  --color-card: rgba(16, 13, 22, 0.74);
-  --color-card-line: rgba(255, 255, 255, 0.13);
-  --color-tile: rgba(255, 255, 255, 0.06);      /* rows and stat tiles inside a card */
-  --color-tile-line: rgba(255, 255, 255, 0.07);
+  /* Menus: the card, tile and accent are the brand's (brands/). */
   --glow-item: radial-gradient(circle closest-side, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.16) 45%, rgba(255, 255, 255, 0)); /* soft light behind an item picture, so dark items stand out */
-  --sheen-card: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 40%);
-
-  /* The one highlight: a warm dusk gradient. Menus only, never in the HUD. */
-  --color-accent: #ff3d8b;                      /* solid fallback (glows, single-color uses) */
-  --gradient-accent: linear-gradient(90deg, #ff8a3d 0%, #ff3d8b 100%);
-  --glow-accent: 0 0.75rem 2.6rem rgba(255, 61, 139, 0.42);
 
   /* Meaning colors: only when the color carries meaning, never as decoration. */
   --color-cash: #8df0b6;     /* money in hand, positive amounts, "OK" states */
   --color-danger: #ff6b6b;   /* low status (<25%), red line, errors, destructive actions */
+  --color-danger-on-world: #ff9494; /* error text straight on the game (chat): lighter, reads on bright scenes */
   --color-warn: #ffb347;     /* fuel low, timers running out */
   --color-dirty: #c4a8ff;    /* dirty money (black_money): illegal, but not an error */
 
@@ -59,9 +61,8 @@ html {
    * where N is the px value in the mockup. Every rem size below is mockup px / 10.67. */
   --mpx: calc(1rem / 10.67);
 
-  /* Typography */
-  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;  /* titles, numbers, labels, key caps; UPPERCASE */
-  --font-ui: "Manrope", "Segoe UI", system-ui, sans-serif;         /* sentences and data rows */
+  /* Typography. The display font (--font-display) is the brand's. */
+  --font-ui: "Manrope", "Segoe UI", system-ui, sans-serif;         /* reading font: sentences and data rows */
   --text-label: 1.03125rem;  /* 11px mockup: UPPERCASE labels in the display font */
   --text-xs: 1.03125rem;     /* 11px */
   --text-sm: 1.125rem;       /* 12px */
@@ -81,16 +82,26 @@ html {
   --space-6: 3rem;
   --space-7: 3.75rem;
 
-  /* Shape: small, quiet radii. */
-  --radius-key: 0.28125rem;  /* 3px: key caps */
-  --radius-s: 0.375rem;      /* 4px: HUD notice, glass buttons */
-  --radius-m: 0.9375rem;     /* 10px: minimap, tiles, menu buttons */
-  --radius-l: 1.5rem;        /* 16px: menu cards */
+  /* Shape: the radii are the brand's; a pill stays a pill. */
   --radius-pill: 999px;
 
   /* Text placed straight on the picture or the game always carries this shadow. */
   --shadow-text: 0 1px 2px rgba(0, 0, 0, 0.7), 0 0.19rem 1.3rem rgba(0, 0, 0, 0.55);
-  --shadow-card: inset 0 0 0 1px var(--color-card-line), inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1.7rem 4.5rem rgba(0, 0, 0, 0.45);
+  /* Dark contour, like GTA's own on-screen text: for longer text on the game (chat) that must read
+     in front of bright sky, palms and white walls. 8 hard 1px offsets + the soft shadow. */
+  --shadow-text-strong:
+    -0.07rem -0.07rem 0 rgba(0, 0, 0, 0.9), 0.07rem -0.07rem 0 rgba(0, 0, 0, 0.9),
+    -0.07rem 0.07rem 0 rgba(0, 0, 0, 0.9), 0.07rem 0.07rem 0 rgba(0, 0, 0, 0.9),
+    0 -0.09rem 0 rgba(0, 0, 0, 0.9), 0 0.09rem 0 rgba(0, 0, 0, 0.9),
+    -0.09rem 0 0 rgba(0, 0, 0, 0.9), 0.09rem 0 0 rgba(0, 0, 0, 0.9),
+    0 0.12rem 0.6rem rgba(0, 0, 0, 0.6);
+
+  /* Interaction (DESIGN.md 7., the interaction contract): the same on every brand.
+     Focus = a white inner line; the selected row = white 10%. */
+  --color-focus: #ffffff;
+  --focus-ring: inset 0 0 0 calc(1.5 * var(--mpx)) var(--color-focus);   /* fields, search */
+  --focus-ring-thumb: 0 0 0 calc(3 * var(--mpx)) var(--color-glass-line);   /* slider thumb */
+  --color-selected: rgba(255, 255, 255, 0.1);
 
   /* Motion: animate transform and opacity only */
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -112,6 +123,7 @@ html {
 .tile  { background: var(--color-tile); border-radius: var(--radius-m); box-shadow: inset 0 0 0 1px var(--color-tile-line); }
 
 /* --- Phone (szn_phone) ---
+ * A device, not a brand yet: it gets its own brand later (reports/Változatos UI az RP szerveren.md, step 8).
  * The phone is the one place where more color is allowed: app icons are told apart by color.
  * It is a screen inside the screen, so it has its own surfaces. */
 :root {
@@ -165,14 +177,9 @@ html {
 :root {
   --menu-shade: linear-gradient(90deg, rgba(8, 6, 12, 0.72) 0%, rgba(8, 6, 12, 0) 34%, rgba(8, 6, 12, 0) 66%, rgba(8, 6, 12, 0.72) 100%), linear-gradient(180deg, rgba(8, 6, 12, 0.5) 0%, rgba(8, 6, 12, 0) 22%, rgba(8, 6, 12, 0) 70%, rgba(8, 6, 12, 0.75) 100%);
   --menu-veil: rgba(8, 6, 12, 0.55);
-  --color-button-ghost: rgba(16, 13, 22, 0.6);
-  --color-selected: rgba(255, 255, 255, 0.1);
   /* Hair colors offered by the character creator: data, not decoration. */
   --hair-1: #17130f; --hair-2: #3a2a1c; --hair-3: #6b4a2b; --hair-4: #a57a45;
   --hair-5: #d9b56e; --hair-6: #8a8f98; --hair-7: #7a2f2f; --hair-8: #2f4a7a;
-  /* Logo (design/logo/solrp-s.svg): the folded ribbon "S". The one place the accent appears outside menus. */
-  --logo-from: #ff8a3d; --logo-to: #ff3d8b;
-  --logo-fold-1: #a83d16; --logo-fold-2: #e2553f; --logo-fold-3: #a51d55;
   /* In-game menus (resources/[szn]/szn_menus). */
   --menu-veil-light: rgba(8, 6, 12, 0.4);
   --color-chip: rgba(255, 255, 255, 0.09);
@@ -182,6 +189,6 @@ html {
   --paint-5: #1f3f8a; --paint-6: #d98a1f; --paint-7: #1f6b4a;
 }
 
-/* Stops of the logo's two gradients, for inline SVG. */
+/* Stops of the logo's two gradients, for inline SVG. The colors are the brand's (--logo-*). */
 .logo-a1 { stop-color: var(--logo-from); } .logo-a2 { stop-color: var(--logo-to); }
 .logo-b1 { stop-color: var(--logo-fold-1); } .logo-b2 { stop-color: var(--logo-fold-2); } .logo-b3 { stop-color: var(--logo-fold-3); }

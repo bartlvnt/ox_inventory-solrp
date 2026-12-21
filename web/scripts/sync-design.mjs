@@ -1,4 +1,4 @@
-// Copies the SolRP design system (tokens and fonts) into this fork.
+// Copies the SolRP design system (tokens.css = fixed base, brands/ = brand layer, fonts) into this fork.
 // The source of truth is design/ in the SolRP server repo; the copy is committed so the fork
 // builds on its own. Run it after a token or font change:
 //   node scripts/sync-design.mjs [path/to/rp-szerver/design]
@@ -30,6 +30,11 @@ const fonts = [
 
 mkdirSync(path.join(target, "fonts"), { recursive: true });
 copyFileSync(path.join(source, "tokens.css"), path.join(target, "tokens.css"));
+// The brand layer: tokens.css imports brands/solrp.css (the default brand).
+mkdirSync(path.join(target, "brands"), { recursive: true });
+for (const brand of readdirSync(path.join(source, "brands")).filter((f) => f.endsWith(".css"))) {
+  copyFileSync(path.join(source, "brands", brand), path.join(target, "brands", brand));
+}
 for (const font of fonts) copyFileSync(path.join(source, "fonts", font), path.join(target, "fonts", font));
 
 const dev = path.join(web, "dev");
