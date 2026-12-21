@@ -5,7 +5,7 @@ import { selectRightInventory } from '../../store/inventory';
 const RightInventory: React.FC = () => {
   const rightInventory = useAppSelector(selectRightInventory);
 
-  return <InventoryGrid inventory={rightInventory} />;
+  return <InventoryGrid side="right" inventory={rightInventory} />;
 };
 
 export default RightInventory;

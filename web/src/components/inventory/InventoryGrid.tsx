@@ -1,25 +1,19 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Inventory, InventoryType } from '../../typings';
+import { Inventory } from '../../typings';
 import WeightBar from '../utils/WeightBar';
 import InventorySlot from './InventorySlot';
 import { getTotalWeight } from '../../helpers';
 import { useAppSelector } from '../../store';
 import { useIntersection } from '../../hooks/useIntersection';
-import { AccentTitle } from '../../solrp/Title';
+import { panelText } from '../../solrp/panels';
 import { formatKg } from '../../solrp/format';
 import { useOverflowFade } from '../../solrp/useOverflowFade';
 
 const PAGE_SIZE = 30;
 
-// SolRP: the card titles. The player's own inventory is "Zsebek" (its label is the character
-// name, which the page header shows); every other inventory keeps the label Lua sends.
-const cardTitle = (inventory: Inventory) =>
-  inventory.type === InventoryType.PLAYER ? 'Zsebek' : inventory.label || '';
-
-const cardSubtitle = (inventory: Inventory) =>
-  inventory.type === InventoryType.PLAYER ? 'Húzd át a tárgyat a másik oldalra' : '';
-
-const InventoryGrid: React.FC<{ inventory: Inventory }> = ({ inventory }) => {
+// SolRP: `side` tells the player's own card (left) from the other one (right); the titles are
+// in solrp/panels.ts.
+const InventoryGrid: React.FC<{ inventory: Inventory; side: 'left' | 'right' }> = ({ inventory, side }) => {
   const weight = useMemo(
     () => (inventory.maxWeight !== undefined ? Math.floor(getTotalWeight(inventory.items) * 1000) / 1000 : 0),
     [inventory.maxWeight, inventory.items]
@@ -36,20 +30,33 @@ const InventoryGrid: React.FC<{ inventory: Inventory }> = ({ inventory }) => {
     }
   }, [entry]);
 
-  const subtitle = cardSubtitle(inventory);
+  const text = panelText(inventory, side);
 
   return (
     <section className="inventory-grid-wrapper" style={{ pointerEvents: isBusy ? 'none' : 'auto' }}>
       <div className="inventory-grid-header-wrapper">
-        <AccentTitle text={cardTitle(inventory)} className="inventory-grid-title" />
+        <span className="inventory-grid-title">
+          {text.title}
+          {text.accent && <span className="accent-text">{text.accent}</span>}
+        </span>
         {!!inventory.maxWeight && (
           <span className="inventory-grid-weight">
             {formatKg(weight)} / {formatKg(inventory.maxWeight)} kg
           </span>
         )}
       </div>
-      {subtitle && <div className="inventory-grid-subtitle">{subtitle}</div>}
-      <WeightBar percent={inventory.maxWeight ? (weight / inventory.maxWeight) * 100 : 0} />
+      {/* Always one line, so the two cards keep the same height. */}
+      <div className="inventory-grid-subtitle">
+        {text.subtitle}
+        {text.subtitle && text.plate && ' · '}
+        {text.plate && <span className="plate">{text.plate}</span>}
+        {!text.subtitle && !text.plate && '\u00a0'}
+      </div>
+      {inventory.maxWeight ? (
+        <WeightBar percent={(weight / inventory.maxWeight) * 100} />
+      ) : (
+        <div className="weight-bar-spacer" />
+      )}
       <div className={`inventory-grid-container ${fade}`} ref={containerRef}>
         {inventory.items.slice(0, (page + 1) * PAGE_SIZE).map((item, index) => (
           <InventorySlot

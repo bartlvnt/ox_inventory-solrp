@@ -12,6 +12,7 @@ Elemenként haladunk. Ami nincs a táblázatban, az még a gyári kinézet.
 | `vite.config.ts` | A betűk a CSS-be ágyazva, mert a kiadás `fxmanifest.lua`-ja csak a `build/assets/*.js` és `*.css` fájlokat szolgálja ki. |
 | `src/main.tsx`, `src/App.tsx`, `src/solrp/demo.ts` | A tokenek betöltése. Böngészőben helyi háttérkép és magyar próbaadatok, a gyári angol minta és az internetről letöltött háttér helyett. |
 | **1. Fő tárgylista:** `components/inventory/InventoryGrid.tsx`, `InventorySlot.tsx`, `InventoryHeader.tsx`, `components/utils/WeightBar.tsx`, `src/index.scss` | Sötét üvegkártya, fejlécben a cím és a súly („12,4 / 30 kg”), alatta a súly vonalmérője (90%-tól piros). 6 oszlopos rács, 4 sor látszik, a többi görgethető, a széle elhalványul. A tárgyhely csempe: kép, jobb felül a darabszám (készpénznél „$12 450”), alul a név, tartós tárgynál vékony vonal (25% alatt piros). Ráhúzáskor és húzás célhelyeként fehér keretet kap. A gyorssáv helyei (1–5) bal felül billentyűsapkát kapnak. A lap bal felső sarkában „Saját leltár”, a karakter neve és szerver-azonosítója, jobb felül „Esc Bezárás”. A saját leltár kártyacíme mindig „Zsebek”. A tárgy súlya kikerült a csempéről. |
+| **2. Második panel:** `src/solrp/panels.ts`, `InventoryGrid.tsx` (`side`), `InventorySlot.tsx` | A jobb oldali kártya címe a típusból jön: Csomagtartó / Kesztyűtartó (alcím „Jármű” és rendszám-címke), A földön (új és meglévő), Kuka, Bizonyítéktár, raktár (a neve, utolsó szava színátmenetes), bolt, munkapad, átkutatott játékos (a neve, „Átkutatás”). Súlykorlát nélküli panelnél (bolt, munkapad) a vonal helye üres marad, így a két kártya egy magasságban kezdődik. Boltban az elfogyott tárgy „Elfogyott” feliratot kap az ár helyett. A billentyűsapka csak a saját zsebeken látszik. |
 
 ## Fejlesztés böngészőben (Mac)
 
@@ -24,7 +25,8 @@ npx vite --port 5193
 
 Próbák:
 - http://127.0.0.1:5193/?demo=leltar: zsebek és csomagtartó a mockup tárgyaival;
-- `?demo=leltar-tele`: majdnem tele zseb, piros súlycsík.
+- `?demo=leltar-tele`: majdnem tele zseb, piros súlycsík;
+- második panel: `?demo=csomagtarto`, `kesztyutarto`, `fold`, `fold-targyakkal`, `raktar`, `bolt`, `munkapad`, `kutatas`.
 
 A `web/dev/` mappa (háttér, a mockup tárgyképei, képernyőképek a `dev/kepek/`-ben) csak helyben van, nem kerül a repóba és a buildbe.
 

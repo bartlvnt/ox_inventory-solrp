@@ -351,9 +351,36 @@ body.inv-dragging {
   font-variant-numeric: tabular-nums;
 }
 .inventory-grid-subtitle {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--mpx));
+  height: calc(16 * var(--mpx));
   margin-top: calc(6 * var(--mpx));
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   font-size: var(--text-sm);
   color: var(--color-text-muted);
+}
+// A licence plate as a chip (shared.css .plate): white with dark condensed text.
+.plate {
+  display: inline-grid;
+  place-items: center;
+  height: calc(16 * var(--mpx));
+  padding: 0 calc(7 * var(--mpx));
+  border-radius: var(--radius-key);
+  background: var(--color-text);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: calc(11 * var(--mpx));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+// Inventories without a weight limit (shops, crafting) keep the meter's place empty.
+.weight-bar-spacer {
+  height: calc(3 * var(--mpx));
+  margin-top: calc(10 * var(--mpx));
 }
 
 .inventory-grid-container {
@@ -455,7 +482,20 @@ body.inv-dragging {
   color: var(--color-text-soft);
 }
 
-// Shop prices (the second panel restyles them further).
+// Shop: out of stock instead of the price.
+.item-slot-soldout {
+  position: absolute;
+  right: calc(7 * var(--mpx));
+  top: calc(6 * var(--mpx));
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(10 * var(--mpx));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+// Shop prices: cash green, dirty money red, other currencies with the currency item's picture.
 .item-slot-currency-wrapper,
 .item-slot-price-wrapper {
   position: absolute;

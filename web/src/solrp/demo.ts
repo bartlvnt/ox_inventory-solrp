@@ -19,18 +19,19 @@ const item = (name: string, label: string, extra: Partial<ItemData> = {}): ItemD
   ...extra,
 });
 
+// `count` is how many the player holds in total (Lua keeps it up to date); crafting checks it.
 const ITEMS: Record<string, ItemData> = {
-  phone: item('phone', 'Telefon', { stack: false }),
-  id_card: item('id_card', 'Személyi', { stack: false }),
-  car_key: item('car_key', 'Kocsikulcs', { stack: false }),
-  water: item('water', 'Víz', { description: 'Fél literes ásványvíz.' }),
-  sandwich: item('sandwich', 'Szendvics'),
-  bandage: item('bandage', 'Kötszer'),
-  radio: item('radio', 'Rádió', { stack: false }),
-  toolbox: item('toolbox', 'Szerszámok', { stack: false }),
-  lockpick: item('lockpick', 'Zárfeltörő'),
-  jerrycan: item('jerrycan', 'Benzinkanna', { stack: false }),
-  invoice: item('invoice', 'Számla'),
+  phone: item('phone', 'Telefon', { count: 1, stack: false }),
+  id_card: item('id_card', 'Személyi', { count: 1, stack: false }),
+  car_key: item('car_key', 'Kocsikulcs', { count: 1, stack: false }),
+  water: item('water', 'Víz', { count: 3, description: 'Fél literes ásványvíz.' }),
+  sandwich: item('sandwich', 'Szendvics', { count: 2 }),
+  bandage: item('bandage', 'Kötszer', { count: 5 }),
+  radio: item('radio', 'Rádió', { count: 1, stack: false }),
+  toolbox: item('toolbox', 'Szerszámok', { count: 1, stack: false }),
+  lockpick: item('lockpick', 'Zárfeltörő', { count: 2 }),
+  jerrycan: item('jerrycan', 'Benzinkanna', { count: 1, stack: false }),
+  invoice: item('invoice', 'Számla', { count: 4 }),
   money: item('money', 'Készpénz', { usable: false, image: 'dev/items/cash.png' }),
   car_parts: item('car_parts', 'Alkatrész'),
   first_aid: item('first_aid', 'Elsősegély'),
@@ -73,7 +74,7 @@ const trunk: Inventory = {
   id: 'trunkSOL481',
   type: 'trunk',
   slots: 40,
-  label: 'Csomagtartó',
+  label: 'SOL 481',
   maxWeight: 60000,
   items: [
     { slot: 1, name: 'car_parts', count: 12, weight: 12000 },
@@ -83,7 +84,106 @@ const trunk: Inventory = {
   ],
 };
 
+// The second panel in every form ox_inventory opens it.
+const glovebox: Inventory = {
+  id: 'gloveSOL481',
+  type: 'glovebox',
+  slots: 5,
+  label: 'SOL 481',
+  maxWeight: 10000,
+  items: [
+    { slot: 1, name: 'invoice', count: 2, weight: 10 },
+    { slot: 2, name: 'first_aid', count: 1, weight: 1000 },
+  ],
+};
+
+const newdrop: Inventory = { id: 'newdrop', type: 'newdrop', slots: 30, maxWeight: 100000, items: [] };
+
+const drop: Inventory = {
+  id: 'drop-8812',
+  type: 'drop',
+  slots: 30,
+  label: 'drop-8812',
+  maxWeight: 100000,
+  items: [
+    { slot: 1, name: 'water', count: 1, weight: 500 },
+    { slot: 2, name: 'jerrycan', count: 1, weight: 5000, metadata: { durability: 40 } },
+  ],
+};
+
+const stash: Inventory = {
+  id: 'mirrorpark_storage',
+  type: 'stash',
+  slots: 80,
+  label: 'Mirror Park Műhely',
+  maxWeight: 400000,
+  items: [
+    { slot: 1, name: 'car_parts', count: 48, weight: 48000 },
+    { slot: 2, name: 'motor_oil', count: 20, weight: 20000 },
+    { slot: 3, name: 'car_jack', count: 2, weight: 2000 },
+    { slot: 4, name: 'toolbox', count: 3, weight: 9000 },
+    { slot: 5, name: 'first_aid', count: 6, weight: 6000 },
+  ],
+};
+
+const shop: Inventory = {
+  id: 'shop-24-7',
+  type: 'shop',
+  slots: 6,
+  label: 'Éjjel-nappali bolt',
+  groups: { mechanic: 0 },
+  items: [
+    { slot: 1, name: 'water', count: 0, weight: 500, price: 4 } as never,
+    { slot: 2, name: 'sandwich', weight: 200, price: 9 } as never,
+    { slot: 3, name: 'bandage', weight: 115, price: 25 } as never,
+    { slot: 4, name: 'phone', weight: 190, price: 850 } as never,
+    { slot: 5, name: 'lockpick', weight: 160, price: 120, currency: 'black_money' } as never,
+    { slot: 6, name: 'car_jack', weight: 1000, price: 300, grade: 2 } as never,
+  ],
+};
+
+const crafting: Inventory = {
+  id: 'bench-1',
+  type: 'crafting',
+  slots: 3,
+  label: 'Szerelő munkapad',
+  items: [
+    { slot: 1, name: 'lockpick', weight: 160, ingredients: { car_parts: 2 } } as never,
+    { slot: 2, name: 'first_aid', weight: 1000, ingredients: { bandage: 3, water: 1 } } as never,
+    { slot: 3, name: 'car_jack', weight: 1000, ingredients: { car_parts: 20 } } as never,
+  ],
+};
+
+const otherPlayer: Inventory = {
+  id: '31',
+  type: 'player',
+  slots: 50,
+  label: 'Elena Vasquez',
+  maxWeight: 30000,
+  items: [
+    { slot: 1, name: 'phone', count: 1, weight: 190 },
+    { slot: 2, name: 'money', count: 320, weight: 0 },
+    { slot: 3, name: 'id_card', count: 1, weight: 10 },
+  ],
+};
+
+const withRight = (right: Inventory, left: Inventory = player) => () => {
+  send('init', { locale: LOCALE, items: ITEMS, leftInventory: left, imagepath: 'dev/items' });
+  send('setupInventory', { leftInventory: left, rightInventory: right });
+};
+
+// The player's group, for the shop's rank-locked item (mechanic grade 1 < required 2).
+const mechanic: Inventory = { ...player, groups: { mechanic: 1 } };
+
 const demos: Record<string, () => void> = {
+  csomagtarto: withRight(trunk),
+  kesztyutarto: withRight(glovebox),
+  fold: withRight(newdrop),
+  'fold-targyakkal': withRight(drop),
+  raktar: withRight(stash),
+  bolt: withRight(shop, mechanic),
+  munkapad: withRight(crafting),
+  kutatas: withRight(otherPlayer),
   // Almost full pockets: the weight line turns red at 90%.
   'leltar-tele': () => {
     const full = { ...player, maxWeight: 13000 };

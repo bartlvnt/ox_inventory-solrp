@@ -1,7 +1,7 @@
 import React, { useCallback, useRef } from 'react';
 import { DragSource, Inventory, InventoryType, Slot, SlotWithItem } from '../../typings';
 import { useDrag, useDragDropManager, useDrop } from 'react-dnd';
-import { useAppDispatch } from '../../store';
+import { useAppDispatch, useAppSelector } from '../../store';
 import WeightBar from '../utils/WeightBar';
 import { onDrop } from '../../dnd/onDrop';
 import { onBuy } from '../../dnd/onBuy';
@@ -124,7 +124,9 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
 
   const locked =
     !canPurchaseItem(item, { type: inventoryType, groups: inventoryGroups }) || !canCraftItem(item, inventoryType);
-  const hotkey = inventoryType === 'player' && item.slot <= 5;
+  // Hotbar slots 1-5 belong to the player's own inventory only, not to a searched player.
+  const ownId = useAppSelector((state) => state.inventory.leftInventory.id);
+  const hotkey = inventoryType === 'player' && inventoryId === ownId && item.slot <= 5;
 
   // SolRP slot (design/mockups/leltar.html ".it"): a tile with the item picture, the count in
   // the top-right corner, the name along the bottom; under the mouse or as a drop target the
@@ -162,7 +164,8 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
               {isMoneyItem(item.name) ? formatMoney(item.count) : formatCount(item.count)}
             </span>
           )}
-          {inventoryType === 'shop' && item?.price !== undefined && item.price > 0 && (
+          {inventoryType === 'shop' && item.count === 0 && <span className="item-slot-soldout">Elfogyott</span>}
+          {inventoryType === 'shop' && item.count !== 0 && item?.price !== undefined && item.price > 0 && (
             <>
               {item?.currency !== 'money' && item.currency !== 'black_money' && item.currency ? (
                 <div className="item-slot-currency-wrapper">
