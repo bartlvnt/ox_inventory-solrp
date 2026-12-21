@@ -175,7 +175,24 @@ const withRight = (right: Inventory, left: Inventory = player) => () => {
 // The player's group, for the shop's rank-locked item (mechanic grade 1 < required 2).
 const mechanic: Inventory = { ...player, groups: { mechanic: 1 } };
 
+// The hotbar over the game (inventory closed), as the mockup fills it: phone, radio, bandage,
+// water, an empty slot 5. Lua toggles it with TAB; it hides itself after 3 s.
+const hotbarPlayer: Inventory = {
+  ...player,
+  items: [
+    { slot: 1, name: 'phone', count: 1, weight: 190 },
+    { slot: 2, name: 'radio', count: 1, weight: 400, metadata: { durability: 76 } },
+    { slot: 3, name: 'bandage', count: 5, weight: 575 },
+    { slot: 4, name: 'water', count: 3, weight: 1500 },
+    { slot: 6, name: 'lockpick', count: 2, weight: 320, metadata: { durability: 18 } },
+  ],
+};
+
 const demos: Record<string, () => void> = {
+  gyorssav: () => {
+    send('init', { locale: LOCALE, items: ITEMS, leftInventory: hotbarPlayer, imagepath: 'dev/items' });
+    setTimeout(() => send('toggleHotbar', {}), 1200);
+  },
   csomagtarto: withRight(trunk),
   kesztyutarto: withRight(glovebox),
   fold: withRight(newdrop),

@@ -14,6 +14,7 @@ Elemenként haladunk. Ami nincs a táblázatban, az még a gyári kinézet.
 | **1. Fő tárgylista:** `components/inventory/InventoryGrid.tsx`, `InventorySlot.tsx`, `InventoryHeader.tsx`, `components/utils/WeightBar.tsx`, `src/index.scss` | Sötét üvegkártya, fejlécben a cím és a súly („12,4 / 30 kg”), alatta a súly vonalmérője (90%-tól piros). 6 oszlopos rács, 4 sor látszik, a többi görgethető, a széle elhalványul. A tárgyhely csempe: kép, jobb felül a darabszám (készpénznél „$12 450”), alul a név, tartós tárgynál vékony vonal (25% alatt piros). Ráhúzáskor és húzás célhelyeként fehér keretet kap. A gyorssáv helyei (1–5) bal felül billentyűsapkát kapnak. A lap bal felső sarkában „Saját leltár”, a karakter neve és szerver-azonosítója, jobb felül „Esc Bezárás”. A saját leltár kártyacíme mindig „Zsebek”. A tárgy súlya kikerült a csempéről. |
 | **2. Második panel:** `src/solrp/panels.ts`, `InventoryGrid.tsx` (`side`), `InventorySlot.tsx` | A jobb oldali kártya címe a típusból jön: Csomagtartó / Kesztyűtartó (alcím „Jármű” és rendszám-címke), A földön (új és meglévő), Kuka, Bizonyítéktár, raktár (a neve, utolsó szava színátmenetes), bolt, munkapad, átkutatott játékos (a neve, „Átkutatás”). Súlykorlát nélküli panelnél (bolt, munkapad) a vonal helye üres marad, így a két kártya egy magasságban kezdődik. Boltban az elfogyott tárgy „Elfogyott” feliratot kap az ár helyett. A billentyűsapka csak a saját zsebeken látszik. |
 | **3. Tárgy részletei:** `components/inventory/SlotTooltip.tsx`, `components/utils/Tooltip.tsx`, `src/solrp/craft.ts` | Sötét üvegkártya (két kártyaréteg, hogy a leltár fölött is olvasható legyen): név, súly (a halomé, darabszámmal), leírás, állapot vonalmérővel (25% alatt piros), sorozatszám és a többi metaadat magyar címkével. Munkapadon minden alapanyag kép, név és „van / kell” sorral; ami hiányzik, piros, fent „N hiányzik”. A számolás a gyári `canCraftItem` tükre (`solrp/craft.ts`). Boltban készlet, ár (piszkos pénz levendulával, `--color-dirty`), és „Ehhez magasabb rang kell”, ha a rang miatt zárolt. A kártya mindig a képernyő közelebbi széle felé nyílik, így nem takarja a középső oszlopot. |
+| **4. Gyorstárgysor:** `components/inventory/InventoryHotbar.tsx`, `src/index.scss` | A játék fölött (TAB, 3 mp-ig) középen lent öt 64-es csempe, 40 px-re az aljától, a mockup szerint: billentyűsapka, kép, darabszám (csak 1-nél több), név, tartósságcsík. A csempe a kártya sötét üvege, mert nincs mögötte leltárkártya. Halványulva csúszik be és ki. A súly kikerült róla. |
 
 ## Fejlesztés böngészőben (Mac)
 
@@ -27,6 +28,7 @@ npx vite --port 5193
 Próbák:
 - http://127.0.0.1:5193/?demo=leltar: zsebek és csomagtartó a mockup tárgyaival;
 - `?demo=leltar-tele`: majdnem tele zseb, piros súlycsík;
+- gyorstárgysor: `?demo=gyorssav` (1,5 mp múlva jelenik meg, 3 mp-ig látszik);
 - második panel: `?demo=csomagtarto`, `kesztyutarto`, `fold`, `fold-targyakkal`, `raktar`, `bolt`, `munkapad`, `kutatas`.
 
 A `web/dev/` mappa (háttér, a mockup tárgyképei, képernyőképek a `dev/kepek/`-ben) csak helyben van, nem kerül a repóba és a buildbe.

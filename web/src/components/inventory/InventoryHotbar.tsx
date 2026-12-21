@@ -7,6 +7,7 @@ import { useAppSelector } from '../../store';
 import { selectLeftInventory } from '../../store/inventory';
 import { SlotWithItem } from '../../typings';
 import SlideUp from '../utils/transitions/SlideUp';
+import { formatCount, formatMoney, isMoneyItem } from '../../solrp/format';
 
 const InventoryHotbar: React.FC = () => {
   const [hotbarVisible, setHotbarVisible] = useState(false);
@@ -24,45 +25,35 @@ const InventoryHotbar: React.FC = () => {
     }
   });
 
+  // SolRP hotbar (design/mockups/leltar.html, bottom centre): five tiles with the key cap in the
+  // corner, the item picture, the count and the name. It shows over the game for a few seconds,
+  // so the tiles get the dark card glass instead of the light in-card tile.
   return (
     <SlideUp in={hotbarVisible}>
       <div className="hotbar-container">
         {items.map((item) => (
           <div
-            className="hotbar-item-slot"
+            className={`hotbar-item-slot ${isSlotWithItem(item) ? 'filled' : ''}`}
             style={{
               backgroundImage: item?.name ? `url(${getItemUrl(item as SlotWithItem)})` : 'none',
             }}
             key={`hotbar-${item.slot}`}
           >
+            <span className="key inventory-slot-number">{item.slot}</span>
             {isSlotWithItem(item) && (
-              <div className="item-slot-wrapper">
-                <div className="hotbar-slot-header-wrapper">
-                  <div className="inventory-slot-number">{item.slot}</div>
-                  <div className="item-slot-info-wrapper">
-                    <p>
-                      {item.weight > 0
-                        ? item.weight >= 1000
-                          ? `${(item.weight / 1000).toLocaleString('en-us', {
-                              minimumFractionDigits: 2,
-                            })}kg `
-                          : `${item.weight.toLocaleString('en-us', {
-                              minimumFractionDigits: 0,
-                            })}g `
-                        : ''}
-                    </p>
-                    <p>{item.count ? item.count.toLocaleString('en-us') + `x` : ''}</p>
+              <>
+                {(item.count > 1 || isMoneyItem(item.name)) && (
+                  <span className="item-slot-count num">
+                    {isMoneyItem(item.name) ? formatMoney(item.count) : formatCount(item.count)}
+                  </span>
+                )}
+                <div className="item-slot-bottom">
+                  {item.durability !== undefined && <WeightBar percent={item.durability} durability />}
+                  <div className="inventory-slot-label-text">
+                    {item.metadata?.label ? item.metadata.label : Items[item.name]?.label || item.name}
                   </div>
                 </div>
-                <div>
-                  {item?.durability !== undefined && <WeightBar percent={item.durability} durability />}
-                  <div className="inventory-slot-label-box">
-                    <div className="inventory-slot-label-text">
-                      {item.metadata?.label ? item.metadata.label : Items[item.name]?.label || item.name}
-                    </div>
-                  </div>
-                </div>
-              </div>
+              </>
             )}
           </div>
         ))}
