@@ -69,3 +69,8 @@ git rebase --onto vX.Y.Z v2.48.3 solrp   # vX.Y.Z: az új hivatalos kiadás
 A szerver tárgylistája (`data/items.lua`, a Qbox-receptből) nincs ebben a forkban, mert csak a `web/build` kerül fel. Ezért a felület név szerint magyarra fordítja a gyakori Qbox-tárgyakat (`src/solrp/labels.ts`): `money` → Készpénz, `phone` → Telefon, `id_card` → Személyi igazolvány, `black_money` → Piszkos pénz, és így tovább. Ez csak a kijelzésre hat: a tárgy, a mennyiség és a használat a szerveré marad. Amit a lista nem ismer, az a szerver címkéjével jelenik meg.
 
 **Végleges megoldás a Shadow-n:** ugyanezeket a címkéket a szerver `ox_inventory/data/items.lua`-jába is be kell írni (a `label = '...'` sorokba), mert az ox_lib értesítései és a szerveroldali üzenetek onnan veszik a nevet.
+
+## Shadow-teszt 1., 17. pont: egymásra csúszó feliratok
+
+- **Bal fent** („Identification card” a „Saját leltár” címen): ez a tárgy-tooltip volt. A helyét csak az egérmozgás állította be, így ha a leltár egy álló kurzor alatt nyílt, a (0, 0) pontban jelent meg. Most a `mouseover` is beállítja, és amíg nincs ismert egérpozíció, a tooltip nem jelenik meg (`components/utils/Tooltip.tsx`). Mindkét stílusban érvényes.
+- **Jobb fent** (a pénz az „ESC Bezárás” és a „Bank” sor fölött): ez a HUD volt, amely átlátszott a leltáron. A szn_hud mostantól elrejtőzik, amíg egy felületnek kurzora van (14. pont).

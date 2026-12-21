@@ -9,6 +9,10 @@ const Tooltip: React.FC = () => {
   // SolRP: open towards the screen edge the cursor is nearer to, so the card never covers the
   // middle column (amount and buttons) between the two inventories.
   const [side, setSide] = useState<'left' | 'right'>('right');
+  // SolRP (Shadow test 1, point 17): the position comes from the pointer. Until the page has seen
+  // the pointer once, the tooltip stays hidden; otherwise it opened at the top left corner (0, 0)
+  // over the title when the inventory opened under a resting cursor.
+  const [hasPointer, setHasPointer] = useState(false);
 
   const { refs, context, floatingStyles } = useFloating({
     middleware: [flip(), shift({ padding: 12 }), offset({ mainAxis: 16, crossAxis: 8 })],
@@ -21,6 +25,7 @@ const Tooltip: React.FC = () => {
   });
 
   const handleMouseMove = ({ clientX, clientY }: MouseEvent | React.MouseEvent<unknown, MouseEvent>) => {
+    setHasPointer(true);
     setSide(clientX < window.innerWidth / 2 ? 'left' : 'right');
     refs.setPositionReference({
       getBoundingClientRect() {
@@ -40,15 +45,18 @@ const Tooltip: React.FC = () => {
 
   useEffect(() => {
     window.addEventListener('mousemove', handleMouseMove);
+    // mouseover also fires when a slot appears under a resting cursor.
+    window.addEventListener('mouseover', handleMouseMove);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mouseover', handleMouseMove);
     };
   }, []);
 
   return (
     <>
-      {isMounted && hoverData.item && hoverData.inventoryType && (
+      {isMounted && hasPointer && hoverData.item && hoverData.inventoryType && (
         <FloatingPortal>
           <SlotTooltip
             ref={refs.setFloating}
