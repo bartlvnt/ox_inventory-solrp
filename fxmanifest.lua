@@ -30,8 +30,8 @@ server_scripts {
 
 client_scripts {
     'init.lua',
-    -- SolRP: the player's interface style (SolRP / Lebegő) for the page, from szn_sound.
-    '@szn_sound/client/style_bridge.lua',
+    -- SolRP: the player's interface style (SolRP / Lebegő) for the page (a copy of szn_sound's bridge).
+    'solrp/style_bridge.lua',
 }
 
 ui_page 'web/build/index.html'
