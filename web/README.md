@@ -18,6 +18,15 @@ Elemenként haladunk. Ami nincs a táblázatban, az még a gyári kinézet.
 | **5. Mennyiség- és helyi menü:** `InventoryControl.tsx`, `UsefulControls.tsx`, `InventoryContext.tsx`, `components/utils/menu/Menu.tsx`, `src/index.scss` | Középső oszlop a mockup szerint (120 px, a rácsok tetejével egy vonalban): „Mennyiség” mező magyar ezres tagolással (10 000), alatta „0 = az egész halom”, és három szellemgomb: Használat, Átadás (ezekre húzható a tárgy, ráhúzáskor fehér keret), Bezárás. Helyi menü (jobb klikk): kis sötét üvegkártya, a sor ráhúzáskor fehéres; a beágyazott menü nyila vonalas ikon. Jobb alsó sarokban kerek üveggomb vonalas „i” ikonnal; a „Hasznos billentyűk” kártya billentyűsapkákkal, magyar gombnevekkel (Jobb klikk, Alt + Bal klikk …), az emoji nélkül. |
 | **Tárgyértesítések:** `components/utils/ItemNotifications.tsx`, `src/index.scss` | A játék fölött, középen a gyorssáv helye fölött kis értesítő-lapkák (`--color-notice`): tárgykép a halvány fénnyel, a művelet címkeként (Bekerült, Kikerült, Használva, Elrakva, Előveve), utána „1× Víz”. A magyar igék a felületen vannak, mert a Lua oldali fordítás („Törölve”, „Adva”) félrevezető. |
 
+## Két stílus: SolRP és Lebegő
+
+A játékos választja a szerveren (`/stilus` vagy a „Hang” oldal, szn_sound); a leltár azonnal követi (`src/solrp/design/theme/theme.ts`, a szerver repójából másolva). Mindkét elrendezés megmarad, a stílus dönt (`components/inventory/index.tsx`).
+
+- **SolRP:** a két kártya és a középső oszlop, ahogy eddig.
+- **Lebegő** (`src/solrp/lebego/`, DESIGN.md 8.): nincs kártya és csempe. Középen, lágy sötét köd előtt: a fül-ikonsor (csak kijelzés), a címke (név · ID), a nagy cím, a szöveges fülek (Zsebek / a másik leltár), a súlycsík, a tárgyképek háttér nélkül, árnyékkal. A kiválasztott (egér alatti vagy kattintott) tárgy mögött kör alakú narancs–pink izzás, alatta rövid vonal; lent a sora (kép, név, adatok) és a műveletek gombjellel: **E** használ, **G** átad, **F** áttesz a másik leltárba, **Esc** bezár. Egy tárgyat a másik fülre húzva is át lehet tenni. A Ctrl+kattintás és a húzás a régi módon működik.
+- Böngészőben: `?demo=csomagtarto&theme=lebego`.
+- A manifestben `client_script '@szn_sound/client/style_bridge.lua'`: ezért a szn_sound az ox_inventory ELŐTT induljon.
+
 ## Fejlesztés böngészőben (Mac)
 
 ```sh
@@ -40,7 +49,7 @@ A `web/dev/` mappa (háttér, a mockup tárgyképei, képernyőképek a `dev/kep
 
 1. A szerveren a hivatalos `ox_inventory` v2.48.3 kiadás fut (ellenőrzés: az `fxmanifest.lua` `version` sora).
 2. Build: `cd web && npx bun@1 install --frozen-lockfile && npx bun@1 run build`. Az eredmény a `web/build/` mappában lesz.
-3. A szerveren az `ox_inventory/web/build/` tartalmát cseréld le erre (Windowson: `robocopy web\build <ox_inventory>\web\build /MIR`). A `web/images/` mappához nem nyúlunk.
+3. A szerveren az `ox_inventory/web/build/` tartalmát cseréld le erre (Windowson: `robocopy web\build <ox_inventory>\web\build /MIR`). A `web/images/` mappához nem nyúlunk. Az `fxmanifest.lua`-t is másold át (stílus-bridge), és a `server.cfg`-ben a szn_sound az ox_inventory előtt induljon.
 4. A teljes szerver újraindítása. Ha nem jó, a hivatalos zip `web/build/` mappája visszaállítja a gyári felületet.
 
 ## Upstream frissítés átvétele

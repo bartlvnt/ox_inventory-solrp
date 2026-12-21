@@ -1,0 +1,55 @@
+/* SolRP design tokens, theme "Lebegő" of the SolRP brand (DESIGN.md 8.). Loaded by ../tokens.css.
+ * The player's second interface style (/stilus, the "Hang" page). The COLORS AND FONTS DO NOT
+ * CHANGE (the brand's orange-pink gradient, money green, Barlow Condensed + Manrope): only the form.
+ * No panels, boxes, cards or tiles: text and item pictures float over the game, readable thanks to
+ * a soft dark fog behind them (a radial gradient, never a blur) and a shadow on every text.
+ * Applies only with BOTH attributes on an element: [data-brand="solrp"][data-theme="lebego"]
+ * (design/theme/theme.ts sets them). Branded surfaces never get the attribute.
+ * Sizes from the reference (design/mockups/markak/lebego-kozepre.html, a 1600x900 canvas):
+ * calc(N * var(--lpx)).
+ */
+
+[data-brand="solrp"][data-theme="lebego"] {
+  /* One Lebegő reference pixel (1600x900 canvas) = 0.8 of a 1280x720 mockup pixel. */
+  --lpx: calc(var(--mpx) * 0.8);
+
+  /* Fog: the only thing behind floating text. Dark in the middle (~90%), clear at the edges. */
+  --leb-fog-center: radial-gradient(ellipse 48% 62% at 50% 50%, rgba(8, 6, 12, 0.9) 0%, rgba(8, 6, 12, 0.75) 50%, rgba(8, 6, 12, 0.25) 85%, rgba(8, 6, 12, 0.1) 100%);
+  --leb-fog-left: radial-gradient(ellipse 72% 95% at 0% 45%, rgba(8, 6, 12, 0.93) 0%, rgba(8, 6, 12, 0.82) 48%, rgba(8, 6, 12, 0.35) 78%, rgba(8, 6, 12, 0) 100%);
+  --leb-fog-moment: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(8, 6, 12, 0.85) 0%, rgba(8, 6, 12, 0.4) 70%, rgba(8, 6, 12, 0.15) 100%);
+  --leb-fog-spot: radial-gradient(closest-side, rgba(8, 6, 12, 0.72) 0%, rgba(8, 6, 12, 0.45) 55%, rgba(8, 6, 12, 0) 100%);
+  --leb-fog-corner: radial-gradient(ellipse 100% 100% at 100% 0%, rgba(8, 6, 12, 0.6) 0%, rgba(8, 6, 12, 0) 70%);
+
+  /* Every text carries a shadow. */
+  --leb-shadow: 0 calc(1 * var(--lpx)) calc(2 * var(--lpx)) rgba(0, 0, 0, 0.65), 0 0 calc(14 * var(--lpx)) rgba(0, 0, 0, 0.45);
+  --leb-shadow-strong: 0 calc(1 * var(--lpx)) calc(2 * var(--lpx)) rgba(0, 0, 0, 0.75), 0 0 calc(18 * var(--lpx)) rgba(0, 0, 0, 0.55);
+  --leb-icon-shadow: drop-shadow(0 calc(1 * var(--lpx)) calc(2 * var(--lpx)) rgba(0, 0, 0, 0.65));   /* small icons */
+  --leb-drop: drop-shadow(0 calc(12 * var(--lpx)) calc(12 * var(--lpx)) rgba(0, 0, 0, 0.7));   /* item pictures */
+
+  /* The selected thing: white, a short glowing orange-pink line, a round glow behind an item. */
+  --leb-dim: rgba(255, 255, 255, 0.6);          /* rows that are not selected */
+  --leb-line: calc(2 * var(--lpx));
+  --leb-line-glow: 0 0 calc(10 * var(--lpx)) rgba(255, 61, 139, 0.75);
+  --leb-mark: calc(24 * var(--lpx));            /* the short line before the selected row */
+  --leb-halo: radial-gradient(circle, rgba(255, 110, 90, 0.55), rgba(255, 61, 139, 0.15) 50%, transparent 70%);
+  --leb-icon-glow: drop-shadow(0 0 calc(10 * var(--lpx)) rgba(255, 61, 139, 0.6));
+  --leb-cash-glow: 0 0 calc(50 * var(--lpx)) rgba(141, 240, 182, 0.35), 0 calc(6 * var(--lpx)) calc(20 * var(--lpx)) rgba(0, 0, 0, 0.6);
+  --leb-hair: rgba(255, 255, 255, 0.25);        /* the hairline in a big moment */
+
+  /* Lines, switches, sliders: thin and round. */
+  --leb-bar: calc(5 * var(--lpx));
+  --leb-track: rgba(255, 255, 255, 0.22);
+  --leb-key-dim: rgba(255, 255, 255, 0.25);     /* key cap of a secondary action */
+  --leb-key-off: rgba(14, 12, 17, 0.6);         /* key cap of a row that is not selected */
+
+  /* "Sötét lap a szöveg mögött" (comfort option): off = nothing behind the text. */
+  --leb-sheet: transparent;
+  --leb-sheet-pad: 0;
+}
+
+/* The comfort option: a faint dark sheet behind floating text groups. */
+[data-backdrop] [data-brand="solrp"][data-theme="lebego"],
+[data-backdrop][data-brand="solrp"][data-theme="lebego"] {
+  --leb-sheet: rgba(8, 6, 12, 0.55);
+  --leb-sheet-pad: calc(10 * var(--lpx));
+}

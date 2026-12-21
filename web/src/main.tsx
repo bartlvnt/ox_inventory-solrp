@@ -7,8 +7,13 @@ import { store } from './store';
 import App from './App';
 import './solrp/design/tokens.css';
 import './index.scss';
+import './solrp/lebego/lebego.scss';
+import { bindRoot } from './solrp/design/theme/theme';
 import { ItemNotificationsProvider } from './components/utils/ItemNotifications';
 import { isEnvBrowser } from './utils/misc';
+
+// SolRP: the player's interface style (SolRP / Lebegő) and comfort options on <html>.
+bindRoot();
 
 const root = document.getElementById('root');
 

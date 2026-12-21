@@ -15,6 +15,7 @@ import { closeTooltip, openTooltip } from '../../store/tooltip';
 import { openContextMenu } from '../../store/contextMenu';
 import { useMergeRefs } from '@floating-ui/react';
 import { formatCount, formatMoney, isMoneyItem } from '../../solrp/format';
+import { selection, useIsSelected } from '../../solrp/selection';
 
 interface SlotProps {
   inventoryId: Inventory['id'];
@@ -112,6 +113,7 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
 
   const handleClick = (event: React.MouseEvent<HTMLDivElement>) => {
     dispatch(closeTooltip());
+    select();
     if (timerRef.current) clearTimeout(timerRef.current);
     if (event.ctrlKey && isSlotWithItem(item) && inventoryType !== 'shop' && inventoryType !== 'crafting') {
       onDrop({ item: item, inventory: inventoryType });
@@ -121,6 +123,9 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
   };
 
   const refs = useMergeRefs([connectRef, ref]);
+  // SolRP "Lebegő": the pointed or clicked item gets the glow and the row at the bottom.
+  const selected = useIsSelected(inventoryType, item.slot);
+  const select = () => isSlotWithItem(item) && selection.set({ inventory: inventoryType, slot: item.slot });
 
   const locked =
     !canPurchaseItem(item, { type: inventoryType, groups: inventoryGroups }) || !canCraftItem(item, inventoryType);
@@ -136,11 +141,13 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
       ref={refs}
       onContextMenu={handleContext}
       onClick={handleClick}
-      className={`inventory-slot ${isOver ? 'over' : ''} ${isSlotWithItem(item) ? 'filled' : ''} ${locked ? 'locked' : ''}`}
+      className={`inventory-slot ${isOver ? 'over' : ''} ${isSlotWithItem(item) ? 'filled' : ''} ${locked ? 'locked' : ''} ${selected ? 'selected' : ''}`}
       style={{
         opacity: isDragging ? 0.4 : 1.0,
         // SolRP: the picture over a soft light (--glow-item), so dark items stand out from the tile.
         backgroundImage: item?.name ? `url(${getItemUrl(item as SlotWithItem)}), var(--glow-item)` : 'none',
+        // SolRP "Lebegő" draws the picture itself (over the selection glow), from this variable.
+        ['--leb-item' as string]: item?.name ? `url(${getItemUrl(item as SlotWithItem)})` : 'none',
       }}
     >
       {hotkey && <span className="key inventory-slot-number">{item.slot}</span>}
@@ -148,6 +155,7 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
         <div
           className="item-slot-wrapper"
           onMouseEnter={() => {
+            select();
             timerRef.current = window.setTimeout(() => {
               dispatch(openTooltip({ item, inventoryType }));
             }, 500) as unknown as number;

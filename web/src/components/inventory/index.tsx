@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
+import { ui } from '../../solrp/design/theme/theme';
+import LebegoInventory, { clearLebegoSelection } from '../../solrp/lebego/LebegoInventory';
 import useNuiEvent from '../../hooks/useNuiEvent';
 import InventoryControl from './InventoryControl';
 import InventoryHotbar from './InventoryHotbar';
@@ -22,6 +24,7 @@ const Inventory: React.FC = () => {
   useNuiEvent<boolean>('setInventoryVisible', setInventoryVisible);
   useNuiEvent<false>('closeInventory', () => {
     setInventoryVisible(false);
+    clearLebegoSelection();
     dispatch(closeContextMenu());
     dispatch(closeTooltip());
   });
@@ -41,17 +44,28 @@ const Inventory: React.FC = () => {
     dispatch(setAdditionalMetadata(data));
   });
 
+  // SolRP: the player's interface style picks the layout (DESIGN.md 8.): the plain two cards,
+  // or "Lebegő", centred with no cards. Both stay; the style decides.
+  const lebego = useSyncExternalStore(ui.subscribe, ui.get).style === 'lebego';
+
   return (
     <>
       <Fade in={inventoryVisible}>
-        <div className="inventory-wrapper">
-          <InventoryHeader />
-          <LeftInventory />
-          <InventoryControl />
-          <RightInventory />
-          <Tooltip />
-          <InventoryContext />
-        </div>
+        {lebego ? (
+          <div className="inventory-wrapper leb-wrapper">
+            <LebegoInventory />
+            <InventoryContext />
+          </div>
+        ) : (
+          <div className="inventory-wrapper">
+            <InventoryHeader />
+            <LeftInventory />
+            <InventoryControl />
+            <RightInventory />
+            <Tooltip />
+            <InventoryContext />
+          </div>
+        )}
       </Fade>
       <InventoryHotbar />
     </>

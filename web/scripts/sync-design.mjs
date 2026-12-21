@@ -38,6 +38,9 @@ for (const brand of imported) {
   copyFileSync(path.join(source, "brands", brand), path.join(target, "brands", brand));
 }
 for (const font of fonts) copyFileSync(path.join(source, "fonts", font), path.join(target, "fonts", font));
+// The player's interface style (SolRP / Lebegő): design/theme/theme.ts.
+mkdirSync(path.join(target, "theme"), { recursive: true });
+copyFileSync(path.join(source, "theme/theme.ts"), path.join(target, "theme/theme.ts"));
 
 const dev = path.join(web, "dev");
 const preview = path.join(source, "mockups/img/street.jpg");
