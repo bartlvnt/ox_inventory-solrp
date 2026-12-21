@@ -791,6 +791,20 @@ local function registerCommands()
 
 			local closest = lib.points.getClosestPoint()
 
+			-- SolRP (Shadow test 1, point 23): a drop opens from 2 m, not only from 1.2 m (TAB a step
+			-- away opened an empty "A földön" instead). The server still checks the distance itself.
+			local drop, dropDistance = nil, math.huge
+			for _, point in pairs(client.drops or {}) do
+				if point.currentDistance and point.currentDistance < dropDistance and (not point.instance or point.instance == currentInstance) then
+					drop, dropDistance = point, point.currentDistance
+				end
+			end
+			if drop and dropDistance < 2.0 and not (closest and closest.currentDistance < dropDistance and closest.currentDistance < 1.2) then
+				return client.openInventory('drop', { id = drop.invId, type = drop.type })
+			elseif drop and dropDistance < 8.0 then
+				lib.notify({ id = 'solrp_drop_far', description = 'Menj közelebb a földön lévő tárgyakhoz, hogy felvehesd őket.', type = 'inform' })
+			end
+
 			if closest and closest.currentDistance < 1.2 and (not closest.instance or closest.instance == currentInstance) then
 				if closest.inv == 'crafting' then
 					return client.openInventory('crafting', { id = closest.id, index = closest.index })

@@ -74,3 +74,9 @@ A szerver tárgylistája (`data/items.lua`, a Qbox-receptből) nincs ebben a for
 
 - **Bal fent** („Identification card” a „Saját leltár” címen): ez a tárgy-tooltip volt. A helyét csak az egérmozgás állította be, így ha a leltár egy álló kurzor alatt nyílt, a (0, 0) pontban jelent meg. Most a `mouseover` is beállítja, és amíg nincs ismert egérpozíció, a tooltip nem jelenik meg (`components/utils/Tooltip.tsx`). Mindkét stílusban érvényes.
 - **Jobb fent** (a pénz az „ESC Bezárás” és a „Bank” sor fölött): ez a HUD volt, amely átlátszott a leltáron. A szn_hud mostantól elrejtőzik, amíg egy felületnek kurzora van (14. pont).
+
+## Shadow-teszt 1., 23. pont: üres „A földön” panel
+
+- **Ok:** a gyári ox_inventory a TAB-ra csak akkor nyitja meg a letett tárgyakat, ha a játékos 1,2 m-en belül van, és ha ez a legközelebbi pont. Messzebbről egy új, üres letevőhelyet nyit (`newdrop`), ezért látszott az üres „A földön” panel. Ez nem hiba, hanem a gyári működés: oda lehet áthúzni, amit le akarsz tenni.
+- **Javítás** (`client.lua`, a TAB-billentyű): a legközelebbi letett tárgy 2 m-ről is megnyílik. Ha 2 és 8 m között van, egy értesítés szól, hogy menj közelebb. A szerver ugyanúgy maga ellenőrzi a távolságot, a kliens nem dönt semmiről.
+- **Teendő a Shadow-n:** letenni egy tárgyat, egy-két lépést hátrálni, TAB. Ellenőrizni, hogy a tárgy megjelenik-e, illetve 3–5 m-ről jön-e az értesítés.
