@@ -503,6 +503,15 @@ body.inv-dragging {
   &.locked {
     filter: brightness(80%) grayscale(100%);
   }
+  // The amount is the widest text up there: the banknotes stay under it.
+  &.money {
+    background-position:
+      50% 42%,
+      50% 24%;
+    background-size:
+      42%,
+      96% 96%;
+  }
 }
 
 .item-slot-wrapper {

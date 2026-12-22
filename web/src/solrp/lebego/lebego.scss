@@ -221,6 +221,10 @@
     .shelf-item {
       flex: none;
       margin-bottom: calc(6 * var(--u));
+      // The amount is the widest plate: the banknotes stay under it.
+      &.money {
+        --size: min(calc(70 * var(--u)), calc(var(--ch) - 57 * var(--u)));
+      }
       // Over a name of two lines.
       &.small {
         --size: min(calc(58 * var(--u)), calc(var(--ch) - 58 * var(--u)));

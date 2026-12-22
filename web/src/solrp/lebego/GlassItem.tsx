@@ -9,7 +9,7 @@ import { stand } from '../design/shelf/ground';
 import { formatCount, formatMoney, isMoneyItem } from '../format';
 import { itemLabel } from './ShelfItem';
 
-export function GlassPicture({ url, small }: { url?: string; small?: boolean }) {
+export function GlassPicture({ url, small, money }: { url?: string; small?: boolean; money?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [missing, setMissing] = useState(false);
   useLayoutEffect(() => {
@@ -17,7 +17,7 @@ export function GlassPicture({ url, small }: { url?: string; small?: boolean }) 
     stand(ref.current, url);
   }, [url, small]);
   return (
-    <div className={small ? 'shelf-item small' : 'shelf-item'} ref={ref}>
+    <div className={`shelf-item ${small ? 'small' : ''} ${money ? 'money' : ''}`} ref={ref}>
       {missing ? (
         // No picture for this item: a plain box, not a broken image.
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -85,7 +85,7 @@ export function GlassItem({ item, shop, hotkey }: { item: Slot; shop: boolean; h
               <span className="glass-chip num">{isMoneyItem(item.name) ? formatMoney(item.count) : `×${formatCount(item.count)}`}</span>
             )
           )}
-          <GlassPicture url={getItemUrl(item)} small={two} />
+          <GlassPicture url={getItemUrl(item)} small={two} money={!shop && isMoneyItem(item.name)} />
           <Name text={itemLabel(item)} onTwo={setTwo} />
           {wear !== null && <WeightBar percent={wear} durability />}
         </>

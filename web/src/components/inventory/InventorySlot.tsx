@@ -177,7 +177,7 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
       ref={refs}
       onContextMenu={handleContext}
       onClick={handleClick}
-      className={`inventory-slot ${isOver ? 'over' : ''} ${isSlotWithItem(item) ? 'filled' : ''} ${locked ? 'locked' : ''} ${selected ? 'selected' : ''}`}
+      className={`inventory-slot ${isOver ? 'over' : ''} ${isSlotWithItem(item) ? 'filled' : ''} ${locked ? 'locked' : ''} ${selected ? 'selected' : ''} ${inventoryType !== 'shop' && isSlotWithItem(item) && isMoneyItem(item.name) ? 'money' : ''}`}
       style={{
         opacity: isDragging ? 0.4 : 1.0,
         // SolRP: the picture over a soft light (--glow-item), so dark items stand out from the tile.
