@@ -310,7 +310,7 @@
   .context-menu-list::before {
     // Darker and tighter than behind a list on the game: there are items under these.
     --spot: calc(52 * var(--mpx));
-    background: linear-gradient(var(--shade-alone), var(--shade-alone)), var(--shade-alone);
+    background: linear-gradient(var(--shade-alone), var(--shade-alone)), linear-gradient(var(--shade-alone), var(--shade-alone)), var(--shade-alone);
   }
   .context-menu-item {
     background: none;

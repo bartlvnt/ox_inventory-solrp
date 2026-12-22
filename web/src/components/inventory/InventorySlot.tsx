@@ -137,6 +137,8 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
   const hotkey = inventoryType === 'player' && inventoryId === ownId && item.slot <= 5;
 
   const showTooltip = () => {
+    // While something is being dragged, the chosen item stays the dragged one (DragPreview.tsx sets the class).
+    if (shelf && document.body.classList.contains('inv-dragging')) return;
     select();
     timerRef.current = window.setTimeout(() => {
       dispatch(openTooltip({ item: item as SlotWithItem, inventoryType }));
