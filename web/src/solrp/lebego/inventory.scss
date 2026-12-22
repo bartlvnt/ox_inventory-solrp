@@ -141,6 +141,15 @@
     vertical-align: -0.25em;
   }
 }
+// Four buttons and the amount take the whole line: the picture stands over them, smaller.
+.full .inv-big.long .jm-card > .jm-picture,
+.plain .inv-big.long .jm-card > .jm-picture,
+.tabs .inv-big.long .jm-card > .jm-picture {
+  width: calc(172 * var(--jg));
+  height: calc(172 * var(--jg));
+  right: calc(6 * var(--jg));
+  bottom: calc(62 * var(--jg));
+}
 .inv-what {
   display: flex;
   align-items: center;

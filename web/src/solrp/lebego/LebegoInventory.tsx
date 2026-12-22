@@ -295,7 +295,7 @@ function Body({ layout }: { layout: 'full' | 'plain' | 'flat' | 'tabs' }) {
 
   const large = (
     <div className="inv-band">
-      <div className={`inv-big${item ? '' : ' none'}`} ref={big}>
+      <div className={`inv-big${item ? '' : ' none'}${fromPlayer && canMove && canHalve ? ' long' : ''}`} ref={big}>
         <Card kind={item ? kindOf(item.name) : 'plain'} look="large">
           {item ? (
             <>
