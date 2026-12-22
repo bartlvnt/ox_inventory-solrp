@@ -210,6 +210,62 @@ html {
   --device-bad-line: rgba(255, 148, 148, 0.4);
 }
 
+/* --- Játékmenü (design/menu, DESIGN.md 11.) ---
+ * The look of every large screen, step by step in place of the Polc, the Színpad and the glass. One solid dark window,
+ * cards in the color of their category, one orange-pink button. Sizes: design/menu/menu.css (--jx, --jg, --ju). */
+:root {
+  --jm-brand-a: #ff8a3d; --jm-brand-b: #ff3d8b;      /* the main button and the progress line; an organization has its own (data-org) */
+  --jm-on-brand: #0e0c14;
+  --jm-mark: #ff6a5a;                                /* the active menu point or tab */
+  --jm-bg-a: #1b1724; --jm-bg-b: #131019;            /* the window, top to bottom */
+  --jm-light: rgba(150, 80, 170, 0.32);              /* one large, faint light in a corner of it */
+  --jm-veil: linear-gradient(120deg, rgba(18, 14, 26, 0.8), rgba(16, 12, 22, 0.88));   /* over the blurred game */
+  --jm-veil-dark: linear-gradient(120deg, rgba(18, 14, 26, 0.92), rgba(16, 12, 22, 0.95));   /* when the game does not blur */
+  --jm-edge: 0 0 0 1px rgba(255, 255, 255, 0.09);
+  --jm-shadow: 0 calc(33 * var(--mpx)) calc(73 * var(--mpx)) rgba(0, 0, 0, 0.6);
+  --jm-soft: rgba(255, 255, 255, 0.74);              /* second lines */
+  --jm-line: rgba(255, 255, 255, 0.1);
+  --jm-tile: rgba(255, 255, 255, 0.055);             /* a plate with a number, the bottom bar */
+  --jm-tile-on: rgba(255, 255, 255, 0.13);           /* under the mouse, a quiet button */
+  --jm-empty: rgba(255, 255, 255, 0.028);
+  --jm-empty-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --jm-card-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  --jm-chip: rgba(12, 10, 17, 0.78);                 /* small dark plate on a card: a count, a price, a key */
+  --jm-tag: rgba(12, 10, 17, 0.5);                   /* the name on a large card */
+  --jm-track: rgba(255, 255, 255, 0.14);
+  --jm-drop: drop-shadow(0 calc(9 * var(--mpx)) calc(9 * var(--mpx)) rgba(0, 0, 0, 0.5));
+  --jm-ok: #58d68d; --jm-warn: #ffb547; --jm-bad: #ff8b96; --jm-info: #8dbbff;   /* always with a word or a sign */
+  --jm-tint-warm: rgba(255, 138, 90, 0.2); --jm-tint-cool: rgba(111, 168, 255, 0.2); --jm-tint-bad: rgba(255, 90, 106, 0.2); --jm-tint-ok: rgba(88, 214, 141, 0.2);
+  --jm-hot: linear-gradient(180deg, transparent, rgba(255, 110, 90, 0.2));       /* the chosen part of the bottom bar */
+  --jm-done: linear-gradient(180deg, #2f9a5c, #1d6b3f);
+  --jm-avatar: linear-gradient(150deg, #4a4260, #2a2438);
+  /* Kinds of items: the color, the same one deep enough for small white text, and the dark it runs into. */
+  --jm-cat-health: #e0364e; --jm-cat-health-deep: #ce3248; --jm-cat-health-dark: #231a26;
+  --jm-cat-food: #f08a3c; --jm-cat-food-deep: #a35e29; --jm-cat-food-dark: #241c22;
+  --jm-cat-tool: #5573f0; --jm-cat-tool-deep: #4c66d6; --jm-cat-tool-dark: #1c1b2a;
+  --jm-cat-paper: #3fa9c9; --jm-cat-paper-deep: #2d788f; --jm-cat-paper-dark: #1a2028;
+  --jm-cat-money: #3fb46e; --jm-cat-money-deep: #2c7e4d; --jm-cat-money-dark: #1a2024;
+  --jm-cat-other: #9a55e0; --jm-cat-other-deep: #8f4fd0; --jm-cat-other-dark: #211a2c;
+  --jm-cat-plain: #6d6880; --jm-cat-plain-deep: #6d6880; --jm-cat-plain-dark: #1c1926;
+  /* Motion: only transform and opacity. The game is never kept waiting by it. */
+  --jm-ease-out: cubic-bezier(0.16, 1, 0.3, 1);      /* everything that comes */
+  --jm-ease-in: cubic-bezier(0.5, 0, 0.9, 0.4);      /* everything that goes */
+  --jm-ease-move: cubic-bezier(0.4, 0, 0.2, 1);      /* a change of place, a line */
+  --jm-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);  /* a check, a badge, a count */
+  --jm-press: 70ms; --jm-quick: 120ms; --jm-in: 200ms; --jm-out: 130ms;
+  --jm-step: 14ms;                                   /* between two cards, 8 steps at the most */
+  --jm-figure: 380ms;
+  --jm-tab: 160ms; --jm-fill: 400ms; --jm-check: 300ms; --jm-shake: 160ms;
+}
+/* What belongs to an organization has its color: the button, the marks and the ground of the window. Nothing else. */
+[data-org="police"] { --jm-brand-a: #5c9bff; --jm-brand-b: #43d3ff; --jm-mark: #5c9bff; --jm-bg-a: #161a25; --jm-bg-b: #0f1219; --jm-light: hsla(222, 60%, 50%, 0.2); }
+[data-org="ems"] { --jm-brand-a: #2fd3b8; --jm-brand-b: #5ce6c4; --jm-mark: #2fd3b8; --jm-bg-a: #162425; --jm-bg-b: #0f1819; --jm-light: hsla(184, 60%, 50%, 0.2); }
+[data-org="bank"] { --jm-brand-a: #43c987; --jm-brand-b: #a4de6a; --jm-mark: #43c987; --jm-bg-a: #16251f; --jm-bg-b: #0f1915; --jm-light: hsla(156, 60%, 50%, 0.2); }
+[data-org="mechanic"] { --jm-brand-a: #ffc533; --jm-brand-b: #ffdd6b; --jm-mark: #ffc533; --jm-bg-a: #201e1a; --jm-bg-b: #161412; --jm-light: hsla(42, 60%, 50%, 0.2); }
+[data-org="jobs"] { --jm-brand-a: #a98bff; --jm-brand-b: #d08cff; --jm-mark: #a98bff; --jm-bg-a: #1b1625; --jm-bg-b: #120f19; --jm-light: hsla(262, 60%, 50%, 0.2); }
+[data-org="dealer"] { --jm-brand-a: #c98b5a; --jm-brand-b: #e8bd8a; --jm-mark: #d9a273; --jm-bg-a: #1f1916; --jm-bg-b: #14100e; --jm-light: hsla(26, 45%, 45%, 0.2); }
+[data-org="shop"] { --jm-light: hsla(276, 55%, 50%, 0.26); }
+
 /* --- Phone (szn_phone) ---
  * A device with its own language: the phone always runs as Lumio OS (brands/lumio.css, DESIGN.md 7.5),
  * which sets the --phone-*, --app-* and --glass-* tokens inside it. These are only the shared defaults.
