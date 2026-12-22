@@ -1,4 +1,4 @@
-import { AccentTitle } from '../../solrp/Title';
+import { CardTitle } from '../../solrp/Title';
 import React from 'react';
 import {
   FloatingFocusManager,
@@ -47,7 +47,7 @@ const UsefulControls: React.FC<Props> = ({ infoVisible, setInfoVisible }) => {
               <div ref={refs.setFloating} {...getFloatingProps()} className="useful-controls-dialog" style={styles}>
                 {/* SolRP: a menu card with key caps; Hungarian key names instead of RMB/LMB. */}
                 <div className="useful-controls-dialog-title">
-                  <AccentTitle text="Hasznos billentyűk" />
+                  <CardTitle text="Hasznos billentyűk" />
                   <button className="useful-controls-dialog-close" onClick={() => setInfoVisible(false)}>
                     Bezárás
                   </button>

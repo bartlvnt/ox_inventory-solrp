@@ -37,7 +37,6 @@ const InventoryGrid: React.FC<{ inventory: Inventory; side: 'left' | 'right' }> 
       <div className="inventory-grid-header-wrapper">
         <span className="inventory-grid-title">
           {text.title}
-          {text.accent && <span className="accent-text">{text.accent}</span>}
         </span>
         {!!inventory.maxWeight && (
           <span className="inventory-grid-weight">

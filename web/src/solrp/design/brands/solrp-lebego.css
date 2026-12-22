@@ -2,7 +2,8 @@
  * The player's second interface style (/stilus, the "Hang" page). The COLORS AND FONTS DO NOT
  * CHANGE (the brand's orange-pink gradient, money green, Barlow Condensed + Manrope): only the form.
  * No panels, boxes, cards or tiles: text and item pictures float over the game, readable thanks to
- * a soft dark fog behind them (a radial gradient, never a blur) and a shadow on every text.
+ * the darkened game, a soft dark layer behind them (never a blur) and a shadow on every text.
+ * One filled button: the main action.
  * Applies only with BOTH attributes on an element: [data-brand="solrp"][data-theme="lebego"]
  * (design/theme/theme.ts sets them). Branded surfaces never get the attribute.
  * Sizes from the reference (design/mockups/markak/lebego-kozepre.html, a 1600x900 canvas):
@@ -13,28 +14,46 @@
   /* One Lebegő reference pixel (1600x900 canvas) = 0.8 of a 1280x720 mockup pixel. */
   --lpx: calc(var(--mpx) * 0.8);
 
-  /* Fog: the only thing behind floating text. Dark in the middle (~90%), clear at the edges. */
-  --leb-fog-center: radial-gradient(ellipse 48% 62% at 50% 50%, rgba(8, 6, 12, 0.9) 0%, rgba(8, 6, 12, 0.75) 50%, rgba(8, 6, 12, 0.25) 85%, rgba(8, 6, 12, 0.1) 100%);
-  --leb-fog-left: radial-gradient(ellipse 72% 95% at 0% 45%, rgba(8, 6, 12, 0.93) 0%, rgba(8, 6, 12, 0.82) 48%, rgba(8, 6, 12, 0.35) 78%, rgba(8, 6, 12, 0) 100%);
+  /* Behind floating text: the world darker, and a layer that covers every text and the 120-200 px
+   * around it (tokens.css --shade-*; the one knob is --shade). Bands and soft boxes, no blur. */
+  --leb-world: linear-gradient(var(--shade-world), var(--shade-world));
+  /* The centred menus: a band down the middle, from the icon row to the hints. Eased, so its edge does not show. */
+  --leb-fog-center:
+    linear-gradient(90deg,
+      transparent calc(50% - 620 * var(--lpx)), rgba(8, 6, 12, calc(0.05 * var(--shade))) calc(50% - 580 * var(--lpx)),
+      rgba(8, 6, 12, calc(0.2 * var(--shade))) calc(50% - 510 * var(--lpx)), rgba(8, 6, 12, calc(0.35 * var(--shade))) calc(50% - 440 * var(--lpx)),
+      var(--shade-layer) calc(50% - 400 * var(--lpx)), var(--shade-layer) calc(50% + 400 * var(--lpx)),
+      rgba(8, 6, 12, calc(0.35 * var(--shade))) calc(50% + 440 * var(--lpx)), rgba(8, 6, 12, calc(0.2 * var(--shade))) calc(50% + 510 * var(--lpx)),
+      rgba(8, 6, 12, calc(0.05 * var(--shade))) calc(50% + 580 * var(--lpx)), transparent calc(50% + 620 * var(--lpx))),
+    var(--leb-world);
+  /* The character screens: the texts are on the left, the character stays bright. */
+  --leb-fog-left:
+    linear-gradient(90deg,
+      var(--shade-layer) calc(570 * var(--lpx)), rgba(8, 6, 12, calc(0.35 * var(--shade))) calc(610 * var(--lpx)),
+      rgba(8, 6, 12, calc(0.2 * var(--shade))) calc(680 * var(--lpx)), rgba(8, 6, 12, calc(0.05 * var(--shade))) calc(750 * var(--lpx)), transparent calc(790 * var(--lpx))),
+    var(--leb-world);
   --leb-fog-moment: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(8, 6, 12, 0.85) 0%, rgba(8, 6, 12, 0.4) 70%, rgba(8, 6, 12, 0.15) 100%);
-  --leb-fog-spot: radial-gradient(closest-side, rgba(8, 6, 12, 0.72) 0%, rgba(8, 6, 12, 0.45) 55%, rgba(8, 6, 12, 0) 100%);
+  --leb-fog-spot: radial-gradient(closest-side, rgba(8, 6, 12, 0.72) 0%, rgba(8, 6, 12, 0.6) 55%, rgba(8, 6, 12, 0.28) 78%, rgba(8, 6, 12, 0) 100%);
   --leb-fog-corner: radial-gradient(ellipse 100% 100% at 100% 0%, rgba(8, 6, 12, 0.6) 0%, rgba(8, 6, 12, 0) 70%);
 
   /* Every text carries a shadow. */
   --leb-shadow: 0 calc(1 * var(--lpx)) calc(2 * var(--lpx)) rgba(0, 0, 0, 0.65), 0 0 calc(14 * var(--lpx)) rgba(0, 0, 0, 0.45);
   --leb-shadow-strong: 0 calc(1 * var(--lpx)) calc(2 * var(--lpx)) rgba(0, 0, 0, 0.75), 0 0 calc(18 * var(--lpx)) rgba(0, 0, 0, 0.55);
+  /* Straight on the game with nothing behind it (HUD, notices, hints): tighter and darker. */
+  --leb-shadow-hud: 0 0 calc(2 * var(--lpx)) rgba(0, 0, 0, 0.9), 0 calc(1 * var(--lpx)) calc(4 * var(--lpx)) rgba(0, 0, 0, 0.8), 0 0 calc(16 * var(--lpx)) rgba(0, 0, 0, 0.6);
   --leb-icon-shadow: drop-shadow(0 calc(1 * var(--lpx)) calc(2 * var(--lpx)) rgba(0, 0, 0, 0.65));   /* small icons */
   --leb-drop: drop-shadow(0 calc(12 * var(--lpx)) calc(12 * var(--lpx)) rgba(0, 0, 0, 0.7));   /* item pictures */
 
-  /* The selected thing: white, a short glowing orange-pink line, a round glow behind an item. */
-  --leb-dim: rgba(255, 255, 255, 0.6);          /* rows that are not selected */
+  /* The selected thing: white, a short white line, a faint light behind an item. No accent (DESIGN.md 10.). */
+  --leb-soft: var(--color-text-on-shade);       /* labels and second lines */
+  --leb-dim: var(--leb-soft);                   /* rows that are not selected */
   --leb-line: calc(2 * var(--lpx));
-  --leb-line-glow: 0 0 calc(10 * var(--lpx)) rgba(255, 61, 139, 0.75);
+  --leb-line-glow: 0 0 0 1px rgba(8, 6, 12, 0.4), 0 1px calc(3 * var(--lpx)) rgba(0, 0, 0, 0.6);   /* the dark pair of a white line */
   --leb-mark: calc(24 * var(--lpx));            /* the short line before the selected row */
-  --leb-halo: radial-gradient(circle, rgba(255, 110, 90, 0.55), rgba(255, 61, 139, 0.15) 50%, transparent 70%);
-  --leb-icon-glow: drop-shadow(0 0 calc(10 * var(--lpx)) rgba(255, 61, 139, 0.6));
+  --leb-halo: radial-gradient(circle, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.06) 50%, transparent 70%);
+  --leb-icon-glow: drop-shadow(0 0 calc(8 * var(--lpx)) rgba(255, 255, 255, 0.25));
   --leb-cash-glow: 0 0 calc(50 * var(--lpx)) rgba(141, 240, 182, 0.35), 0 calc(6 * var(--lpx)) calc(20 * var(--lpx)) rgba(0, 0, 0, 0.6);
-  --leb-hair: rgba(255, 255, 255, 0.25);        /* the hairline in a big moment */
+  --leb-hair: rgba(255, 255, 255, 0.4);         /* hairlines; always with --shadow-hair under them */
 
   /* Lines, switches, sliders: thin and round. */
   --leb-bar: calc(5 * var(--lpx));

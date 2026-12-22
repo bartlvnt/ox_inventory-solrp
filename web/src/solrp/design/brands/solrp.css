@@ -23,11 +23,12 @@
 
 :root,
 [data-brand="solrp"] {
-  /* Accent: a warm dusk gradient. Menus only, never in the HUD. */
+  /* Accent: a warm dusk gradient. It means one thing: "press this now". At most ONE place on a screen
+     (DESIGN.md 10.), checked by design/tools/premium_check.mjs. Never on a text or a thin line. */
   --color-accent: #ff3d8b;                      /* solid fallback (glows, single-color uses) */
   --gradient-accent: linear-gradient(90deg, #ff8a3d 0%, #ff3d8b 100%);
-  --glow-accent: 0 0.75rem 2.6rem rgba(255, 61, 139, 0.42);
-  --color-on-accent: #ffffff;                   /* text and icons on the accent */
+  --glow-accent: none;
+  --color-on-accent: #0c0c10;                   /* the ink: 5.9:1 on pink, 8.4:1 on orange (white had 2.4-3.3:1) */
 
   /* Display font: titles, numbers, labels, key caps; UPPERCASE. */
   --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;

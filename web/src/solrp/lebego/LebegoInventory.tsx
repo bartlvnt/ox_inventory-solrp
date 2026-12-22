@@ -1,6 +1,6 @@
 // SolRP "Lebegő" inventory (rp-szerver design/DESIGN.md 8., design/mockups/markak/lebego-kozepre.html):
-// no cards. Centred over a soft dark fog: the icon row, the label, the big title (second word in
-// the accent gradient), the text tabs (your pockets / the other inventory), the weight line, the
+// no cards. Centred over the darkened game: the icon row, the label, the big white
+// title, the text tabs (your pockets / the other inventory), the weight line, the
 // items floating without tiles, and at the bottom the selected item with its key-cap actions.
 // Drag and drop works as in the plain layout; an item dropped on the other tab moves there.
 import React, { useEffect, useMemo, useState } from "react";
@@ -44,14 +44,14 @@ const NO_DROP = new Set<string>([InventoryType.SHOP, InventoryType.CRAFTING]);
 function tabName(inventory: Inventory, side: Side) {
   if (side === "left") return "Zsebek";
   const text = panelText(inventory, "right");
-  return `${text.title}${text.accent ?? ""}`.trim();
+  return text.title;
 }
 
 function Title({ inventory, side }: { inventory: Inventory; side: Side }) {
   if (side === "left") {
     return (
       <h1 className="leb-title">
-        Saját <span className="accent-text">leltár</span>
+        Saját leltár
       </h1>
     );
   }
@@ -59,7 +59,6 @@ function Title({ inventory, side }: { inventory: Inventory; side: Side }) {
   return (
     <h1 className="leb-title">
       {text.title}
-      {text.accent && <span className="accent-text">{text.accent}</span>}
     </h1>
   );
 }

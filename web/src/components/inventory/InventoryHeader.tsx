@@ -2,7 +2,7 @@ import React from 'react';
 import { useAppSelector } from '../../store';
 import { selectLeftInventory } from '../../store/inventory';
 import { Locale } from '../../store/locale';
-import { AccentTitle } from '../../solrp/Title';
+import { CardTitle } from '../../solrp/Title';
 
 // SolRP page header (design/mockups/leltar.html): the screen title with the character's name
 // and server ID on the left, the close key on the right. The player inventory's label is the
@@ -13,7 +13,7 @@ const InventoryHeader: React.FC = () => {
   return (
     <>
       <header className="inventory-page-header">
-        <AccentTitle text="Saját leltár" className="inventory-page-title" />
+        <CardTitle text="Saját leltár" className="inventory-page-title" />
         {left.label && (
           <div className="inventory-page-subtitle">
             {left.label}

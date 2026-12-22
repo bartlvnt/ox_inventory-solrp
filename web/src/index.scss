@@ -19,6 +19,7 @@ $gridGap: calc(8 * var(--mpx));
 
 body {
   margin: 0;
+  font-variant-numeric: tabular-nums;
   font-family: var(--font-ui);
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
@@ -110,8 +111,11 @@ input[type='number']::-webkit-outer-spin-button {
   color: var(--color-text-muted);
 }
 
-button:active {
-  transform: translateY(3px);
+button {
+  transition: transform var(--dur-press) var(--ease);
+}
+button:not(:disabled):active {
+  transform: scale(0.97);
 }
 
 // The tile under the cursor while dragging: the item picture alone.
@@ -151,7 +155,7 @@ body.inv-dragging {
   padding-top: calc(118 * var(--mpx));
   box-sizing: border-box;
   gap: calc(24 * var(--mpx));
-  background: var(--menu-veil-light);
+  background: var(--shade-full);
 }
 
 .inventory-page-header {
@@ -162,14 +166,11 @@ body.inv-dragging {
 .inventory-page-title {
   display: block;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: var(--weight-title);
   font-size: calc(34 * var(--mpx));
-  line-height: 0.95;
+  line-height: var(--leading-title);
   text-transform: uppercase;
   text-shadow: var(--shadow-text);
-}
-.inventory-page-title .accent-text {
-  text-shadow: none;
 }
 .inventory-page-subtitle,
 .inventory-page-close {
@@ -178,7 +179,7 @@ body.inv-dragging {
   font-size: var(--text-label);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--color-text-soft);
+  color: var(--color-text-on-shade);
   text-shadow: var(--shadow-text);
 }
 .inventory-page-subtitle {
@@ -208,7 +209,7 @@ body.inv-dragging {
   font-size: var(--text-label);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-text-muted);
+  color: var(--color-text-on-shade);
 }
 
 // The amount: a field like the ox_lib input (card glass, thin line, white line on focus).
@@ -237,7 +238,7 @@ body.inv-dragging {
   margin: calc(5 * var(--mpx)) 0 calc(4 * var(--mpx));
   text-align: center;
   font-size: var(--text-xs);
-  color: var(--color-text-muted);
+  color: var(--color-text-on-shade);
 }
 
 // Ghost buttons (shared.css .btn.ghost.sm.wide); an item dragged over them lights them up.
@@ -253,7 +254,7 @@ body.inv-dragging {
   color: var(--color-text);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: var(--text-sm);
+  font-size: var(--text-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
@@ -319,7 +320,7 @@ body.inv-dragging {
   justify-content: space-between;
   align-items: baseline;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: var(--weight-title);
   font-size: var(--text-xl);
   text-transform: uppercase;
 }
@@ -363,7 +364,7 @@ body.inv-dragging {
 .useful-controls-keys .key {
   height: calc(18 * var(--mpx));
   padding: 0 calc(6 * var(--mpx));
-  font-size: calc(10 * var(--mpx));
+  font-size: calc(13.4 * var(--mpx));
 }
 
 .useful-controls-plus {
@@ -401,9 +402,9 @@ body.inv-dragging {
   text-overflow: ellipsis;
   white-space: nowrap;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: var(--weight-title);
   font-size: calc(24 * var(--mpx));
-  line-height: 0.95;
+  line-height: var(--leading-title);
   text-transform: uppercase;
 }
 .inventory-grid-weight {
@@ -438,7 +439,7 @@ body.inv-dragging {
   color: var(--color-ink);
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: calc(11 * var(--mpx));
+  font-size: calc(13.4 * var(--mpx));
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -482,10 +483,10 @@ body.inv-dragging {
   background-repeat: no-repeat;
   // Two layers when filled: the picture, then the light behind it (a circle under the picture).
   background-position:
-    50% 32%,
-    50% 30%;
+    50% 22%,
+    50% 24%;
   background-size:
-    54%,
+    50%,
     96% 96%;
   border-radius: var(--radius-m);
   box-shadow: inset 0 0 0 1px var(--color-tile-line);
@@ -518,7 +519,7 @@ body.inv-dragging {
   min-width: calc(16 * var(--mpx));
   height: calc(16 * var(--mpx));
   padding: 0 calc(4 * var(--mpx));
-  font-size: calc(11 * var(--mpx));
+  font-size: calc(13.4 * var(--mpx));
 }
 
 .item-slot-count {
@@ -527,27 +528,32 @@ body.inv-dragging {
   top: calc(5 * var(--mpx));
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: calc(13 * var(--mpx));
+  font-size: calc(13.4 * var(--mpx));
   font-variant-numeric: tabular-nums;
   text-shadow: var(--shadow-text);
 }
 
 .item-slot-bottom {
   position: absolute;
-  left: calc(7 * var(--mpx));
-  right: calc(7 * var(--mpx));
-  bottom: calc(6 * var(--mpx));
+  left: calc(3 * var(--mpx));
+  right: calc(3 * var(--mpx));
+  bottom: calc(4 * var(--mpx));
   display: flex;
   flex-direction: column;
   gap: calc(4 * var(--mpx));
 }
 
 .inventory-slot-label-text {
-  white-space: nowrap;
+  // Two lines of the narrow font: at a readable size one line of the reading font cut most names.
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: break-word;
   text-align: center;
-  font-size: calc(10 * var(--mpx));
+  font-family: var(--font-display);
+  line-height: 1.12;
+  font-size: calc(13.4 * var(--mpx));
   font-weight: 600;
   color: var(--color-text-soft);
 }
@@ -559,7 +565,7 @@ body.inv-dragging {
   top: calc(6 * var(--mpx));
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: calc(10 * var(--mpx));
+  font-size: calc(13.4 * var(--mpx));
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-text-muted);
@@ -619,9 +625,9 @@ body.inv-dragging {
 
 .tooltip-title {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: var(--weight-title);
   font-size: var(--text-xl);
-  line-height: 1;
+  line-height: var(--leading-title);
   text-transform: uppercase;
 }
 
@@ -759,15 +765,15 @@ body.inv-dragging {
     50% 30%,
     50% 30%;
   .item-slot-count {
-    font-size: calc(12 * var(--mpx));
+    font-size: calc(13.4 * var(--mpx));
   }
   .item-slot-bottom {
-    left: calc(5 * var(--mpx));
-    right: calc(5 * var(--mpx));
-    bottom: calc(5 * var(--mpx));
+    left: calc(3 * var(--mpx));
+    right: calc(3 * var(--mpx));
+    bottom: calc(4 * var(--mpx));
   }
   .inventory-slot-label-text {
-    font-size: calc(9 * var(--mpx));
+    font-size: calc(13.4 * var(--mpx));
   }
 }
 

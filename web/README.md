@@ -27,6 +27,10 @@ A játékos választja a szerveren (`/stilus` vagy a „Hang” oldal, szn_sound
 - Böngészőben: `?demo=csomagtarto&theme=lebego`.
 - A stílust a `solrp/style_bridge.lua` adja át (a szn_sound bridge-ének másolata, így az indítási sorrend nem számít); a manifest tölti be.
 
+## Prémium UI, 1. lépés (`premium-ui` ág, 2026. 12. 22.)
+
+A narancs–pink átmenet csak a fő gombon van („ezt nyomd meg most”), sötét felirattal. Címek, kijelölések, vonalak fehérek; hibánál a piros mellett háromszög is van; a legkisebb betű 1080p-n 19 px (Manrope), illetve 20 px (Barlow Condensed). A Lebegő az alapértelmezett stílus. Szabályok: rp-szerver `design/DESIGN.md` 10., ellenőrzés: `node design/tools/premium_check.mjs --contrast` ugyanott. Ha a fenti leírás színátmenetes címet vagy kijelölést említ, az a `lebego` ág állapota. Vissza: `git checkout lebego`.
+
 ## Fejlesztés böngészőben (Mac)
 
 ```sh

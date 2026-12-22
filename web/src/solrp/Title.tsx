@@ -1,12 +1,5 @@
-// Card title in the SolRP style: the last word in the accent gradient (DESIGN.md rule 5).
-// A one-word title stays white.
-export function AccentTitle({ text, className }: { text: string; className?: string }) {
-  const words = text.trim().split(/\s+/);
-  if (words.length < 2) return <span className={className}>{text}</span>;
-  const last = words.pop();
-  return (
-    <span className={className}>
-      {words.join(' ')} <span className="accent-text">{last}</span>
-    </span>
-  );
+// Card title in the SolRP style, all of it white (rp-szerver design/DESIGN.md 10.: the accent gradient
+// is only on the main button).
+export function CardTitle({ text, className }: { text: string; className?: string }) {
+  return <span className={className}>{text}</span>;
 }

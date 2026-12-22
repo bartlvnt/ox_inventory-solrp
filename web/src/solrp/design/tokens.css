@@ -60,21 +60,33 @@ html {
   --color-warn: #ffb347;     /* fuel low, timers running out */
   --color-dirty: #c4a8ff;    /* dirty money (black_money): illegal, but not an error */
 
+  /* Rarity (crates, docs/ladak.md): the same four everywhere. Festive: event crates only.
+   * As r, g, b, for rgb(var(--c)) and rgba(var(--c), 0.2): the game's browser may not know color-mix(). */
+  --rarity-common: 154, 166, 189;
+  --rarity-rare: 62, 166, 255;
+  --rarity-epic: 167, 123, 255;
+  --rarity-legendary: 255, 176, 32;
+  --rarity-festive: 255, 92, 138;
+
   /* One mockup pixel. For a size that has no token, write calc(N * var(--mpx)),
    * where N is the px value in the mockup. Every rem size below is mockup px / 10.67. */
   --mpx: calc(1rem / 10.67);
 
   /* Typography. The display font (--font-display) is the brand's. */
   --font-ui: "Manrope", "Segoe UI", system-ui, sans-serif;         /* reading font: sentences and data rows */
-  --text-label: 1.03125rem;  /* 11px mockup: UPPERCASE labels in the display font */
-  --text-xs: 1.03125rem;     /* 11px */
-  --text-sm: 1.125rem;       /* 12px */
+  /* The smallest sizes over the game (DESIGN.md 10.): 20 px at 1080p for the display font, 19 px for the reading font. */
+  --text-label: 1.256rem;    /* 13.4px mockup: UPPERCASE labels in the display font */
+  --text-xs: 1.191rem;       /* 12.7px */
+  --text-sm: 1.191rem;       /* 12.7px */
   --text-md: 1.21875rem;     /* 13px: default body */
   --text-lg: 1.40625rem;     /* 15px */
   --text-xl: 2.0625rem;      /* display 22px: street, small titles */
   --text-2xl: 3.75rem;       /* display 40px: names, loading step */
   --text-3xl: 7.125rem;      /* display 76px: speed */
-  --tracking-label: 0.16em;
+  --tracking-label: 0.1em;
+  /* Titles: semi-bold and room for the dots of Ő and Ű. */
+  --weight-title: 600;
+  --leading-title: 1.05;
 
   /* Spacing (4px steps in mockup px) */
   --space-1: 0.375rem;
@@ -103,6 +115,34 @@ html {
     -0.09rem 0 0 rgba(0, 0, 0, 0.9), 0.09rem 0 0 rgba(0, 0, 0, 0.9),
     0 0.12rem 0.6rem rgba(0, 0, 0, 0.6);
 
+  /* Behind the prompt of a place in the world (szn_places): a soft dark fog, no panel. */
+  --fog-prompt: radial-gradient(closest-side, rgba(8, 6, 12, 0.46), rgba(8, 6, 12, 0.4) 30%, rgba(8, 6, 12, 0.24) 58%, rgba(8, 6, 12, 0.08) 82%, rgba(8, 6, 12, 0));
+
+  /* Darkening behind an open menu (DESIGN.md 10.). The game goes down to 70% brightness, and a layer
+     of 40% lies behind the texts: together 58%, so white text reads even in front of snow.
+     --shade is the ONE knob: 1 by day, 1.125 in snow or a noon desert (45%), less at night. Meant to
+     follow the weather later; nothing sets it yet. */
+  --shade: 1;
+  --shade-world: rgba(8, 6, 12, calc(0.3 * var(--shade)));
+  --shade-layer: rgba(8, 6, 12, calc(0.4 * var(--shade)));
+  /* The two together on one surface: a screen with texts everywhere, corners too. */
+  --shade-full: linear-gradient(var(--shade-layer), var(--shade-layer)), linear-gradient(var(--shade-world), var(--shade-world));
+  /* As strong as the two together: behind a small list where the rest of the game stays bright. */
+  --shade-alone: rgba(8, 6, 12, calc(0.6 * var(--shade)));
+  /* Labels and second lines on the darkened game: brighter than --color-text-soft (4.5:1 in front of white). */
+  --color-text-on-shade: rgba(255, 255, 255, 0.93);
+  --color-cash-on-shade: #dcfee9; /* small money text there; over 24 px the normal green reads */
+  /* Soft edges for a layer, as the box-shadow of the element that has the layer's color as its
+     background: about 160 px (1080p) past the texts, no edge to see. No blur filter anywhere. */
+  --shade-reach: 0 0 calc(56 * var(--mpx)) calc(54 * var(--mpx));
+  /* A white hairline straight on the game: a dark pair under it, or it is gone on snow. */
+  --shadow-hair: 0 1px 0 rgba(8, 6, 12, 0.55);
+
+  /* A button that cannot be pressed now: grey, on every brand of ours (never a faded accent). */
+  --color-disabled: #3a3a40;
+  --color-on-disabled: #a9a9b0;   /* 4.8:1 */
+  --dur-press: 70ms;
+
   /* Interaction (DESIGN.md 7., the interaction contract): the same on every brand.
      Focus = a white inner line; the selected row = white 10%. */
   --color-focus: #ffffff;
@@ -118,10 +158,9 @@ html {
 
 /* Shared text styles */
 .label   { font-family: var(--font-display); font-weight: 600; font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-text-soft); }
-.display { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; line-height: 0.95; }
+.display { font-family: var(--font-display); font-weight: var(--weight-title); text-transform: uppercase; line-height: var(--leading-title); }
 .num     { font-variant-numeric: tabular-nums; }
 .on-world { text-shadow: var(--shadow-text); }   /* anything that sits straight on the picture */
-.accent-text { background: var(--gradient-accent); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
 
 /* Shared pieces */
 .key   { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: calc(24 * var(--mpx)); height: calc(22 * var(--mpx)); padding: 0 calc(6 * var(--mpx)); border-radius: var(--radius-key); background: var(--color-text); color: var(--color-ink); font-family: var(--font-display); font-weight: 800; font-size: calc(14 * var(--mpx)); letter-spacing: 0.04em; text-transform: uppercase; text-shadow: none; }
@@ -193,7 +232,12 @@ html {
 
 /* --- Full-screen menus (design/menu.px.css) --- */
 :root {
-  --menu-shade: linear-gradient(90deg, rgba(8, 6, 12, 0.72) 0%, rgba(8, 6, 12, 0) 34%, rgba(8, 6, 12, 0) 66%, rgba(8, 6, 12, 0.72) 100%), linear-gradient(180deg, rgba(8, 6, 12, 0.5) 0%, rgba(8, 6, 12, 0) 22%, rgba(8, 6, 12, 0) 70%, rgba(8, 6, 12, 0.75) 100%);
+/* The game stays in view in the middle (showroom, safe, pump, character): it gets darker, and the layer
+     lies along the four edges, where the texts are. */
+  --menu-shade:
+    linear-gradient(90deg, var(--shade-layer) 27%, rgba(8, 6, 12, calc(0.2 * var(--shade))) 34%, rgba(8, 6, 12, calc(0.05 * var(--shade))) 40%, transparent 44%, transparent 56%, rgba(8, 6, 12, calc(0.05 * var(--shade))) 60%, rgba(8, 6, 12, calc(0.2 * var(--shade))) 66%, var(--shade-layer) 73%),
+    linear-gradient(180deg, var(--shade-layer) 17%, rgba(8, 6, 12, calc(0.2 * var(--shade))) 24%, rgba(8, 6, 12, calc(0.05 * var(--shade))) 29%, transparent 33%, transparent 60%, rgba(8, 6, 12, calc(0.05 * var(--shade))) 64%, rgba(8, 6, 12, calc(0.2 * var(--shade))) 68%, var(--shade-layer) 74%),
+    linear-gradient(var(--shade-world), var(--shade-world));
   --menu-veil: rgba(8, 6, 12, 0.55);
   /* Hair colors offered by the character creator: data, not decoration. */
   --hair-1: #17130f; --hair-2: #3a2a1c; --hair-3: #6b4a2b; --hair-4: #a57a45;

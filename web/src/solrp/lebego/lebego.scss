@@ -1,10 +1,10 @@
 // SolRP "Lebegő" inventory (rp-szerver design/DESIGN.md 8.). Only with
 // <html data-brand="solrp" data-theme="lebego"> (solrp/design/theme/theme.ts sets it).
-// No panels, cards or tiles: text and item pictures float over a soft dark fog, every text has
+// No panels, cards or tiles: text and item pictures float over the darkened game, every text has
 // a shadow. Sizes are reference pixels of the 1600x900 mockup: calc(N * var(--lpx)).
 
 [data-theme='lebego'] {
-  // The whole screen: the centred fog instead of the dim veil.
+  // The whole screen: the darkened game and the layer down the middle.
   .leb-wrapper {
     display: block;
     padding: 0;
@@ -17,7 +17,7 @@
     text-shadow: var(--leb-shadow);
   }
 
-  // The icon row: top centre, the active icon white with a short gradient line under it.
+  // The icon row: top centre, the active icon white with a short line under it.
   .leb-rail {
     position: absolute;
     left: 50%;
@@ -33,7 +33,6 @@
     width: calc(44 * var(--lpx));
     height: calc(44 * var(--lpx));
     color: var(--leb-dim);
-    opacity: 0.65;
     svg {
       width: calc(20 * var(--lpx));
       height: calc(20 * var(--lpx));
@@ -57,7 +56,7 @@
       height: var(--leb-line);
       transform: translateX(-50%);
       border-radius: var(--leb-line);
-      background: var(--gradient-accent);
+      background: var(--color-text);
       box-shadow: var(--leb-line-glow);
     }
   }
@@ -80,33 +79,29 @@
   .leb-small {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: calc(12 * var(--lpx));
-    letter-spacing: 0.18em;
+    font-size: calc(16.8 * var(--lpx));
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--color-text-soft);
+    color: var(--leb-soft);
   }
   .leb-label {
     min-height: calc(16 * var(--lpx));
-    font-size: calc(13 * var(--lpx));
+    font-size: calc(16.8 * var(--lpx));
   }
 
   .leb-title {
     margin: calc(4 * var(--lpx)) 0 0;
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: var(--weight-title);
     font-size: calc(60 * var(--lpx));
-    line-height: 1;
+    line-height: var(--leading-title);
     letter-spacing: 0.01em;
     text-transform: uppercase;
     text-shadow: var(--leb-shadow-strong);
     white-space: nowrap;
-    .accent-text {
-      text-shadow: none;
-      filter: drop-shadow(0 calc(2 * var(--lpx)) calc(8 * var(--lpx)) rgba(0, 0, 0, 0.5));
-    }
   }
 
-  // Text tabs: the active one white with the gradient line under it; an item dragged over the
+  // Text tabs: the active one white with a line under it; an item dragged over the
   // other tab lights it up (it moves there).
   .leb-tabs {
     display: flex;
@@ -120,7 +115,7 @@
     background: none;
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: calc(16 * var(--lpx));
+    font-size: calc(16.8 * var(--lpx));
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--leb-dim);
@@ -144,7 +139,7 @@
       bottom: 0;
       height: var(--leb-line);
       border-radius: var(--leb-line);
-      background: var(--gradient-accent);
+      background: var(--color-text);
       box-shadow: var(--leb-line-glow);
     }
   }
@@ -247,14 +242,14 @@
     padding: 0;
     background: none;
     box-shadow: none;
-    color: var(--color-text-muted);
-    font-size: calc(12 * var(--lpx));
+    color: var(--leb-soft);
+    font-size: calc(16.8 * var(--lpx));
     text-shadow: var(--leb-shadow);
   }
   .item-slot-count {
     right: calc(14 * var(--lpx));
     top: calc(4 * var(--lpx));
-    font-size: calc(13 * var(--lpx));
+    font-size: calc(16.8 * var(--lpx));
     text-shadow: var(--leb-shadow);
   }
   .item-slot-bottom {
@@ -264,8 +259,8 @@
     align-items: center;
   }
   .inventory-slot-label-text {
-    font-size: calc(12 * var(--lpx));
-    color: var(--color-text-soft);
+    font-size: calc(16.8 * var(--lpx));
+    color: var(--leb-soft);
     text-shadow: var(--leb-shadow);
   }
   .inventory-slot.selected .inventory-slot-label-text {
@@ -276,7 +271,7 @@
     width: calc(22 * var(--lpx));
     height: var(--leb-line);
     border-radius: var(--leb-line);
-    background: var(--gradient-accent);
+    background: var(--color-text);
     box-shadow: var(--leb-line-glow);
   }
   .durability-bar {
@@ -298,7 +293,7 @@
     width: var(--leb-mark);
     height: var(--leb-line);
     border-radius: var(--leb-line);
-    background: var(--gradient-accent);
+    background: var(--color-text);
     box-shadow: var(--leb-line-glow);
   }
   .leb-picked-image {
@@ -316,9 +311,9 @@
   }
   .leb-picked-name {
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: var(--weight-title);
     font-size: calc(24 * var(--lpx));
-    line-height: 1;
+    line-height: var(--leading-title);
     letter-spacing: 0.06em;
     text-transform: uppercase;
     white-space: nowrap;
@@ -327,7 +322,7 @@
   }
   .leb-hint {
     letter-spacing: 0.12em;
-    color: var(--color-text-muted);
+    color: var(--leb-soft);
   }
   .leb-actions {
     display: flex;
@@ -344,19 +339,20 @@
       width: calc(54 * var(--lpx));
       padding: 0 0 calc(3 * var(--lpx));
       border: 0;
-      border-bottom: calc(1 * var(--lpx)) solid var(--leb-hair);
+      border-bottom: 1px solid var(--leb-hair);
+      box-shadow: var(--shadow-hair);
       background: none;
       color: var(--color-text);
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: calc(16 * var(--lpx));
+      font-size: calc(16.8 * var(--lpx));
       text-align: center;
       text-shadow: var(--leb-shadow);
       outline: none;
       &::placeholder {
-        color: var(--color-text-muted);
+        color: var(--leb-soft);
         font-weight: 600;
-        font-size: calc(12 * var(--lpx));
+        font-size: calc(16.8 * var(--lpx));
         letter-spacing: 0.12em;
         text-transform: uppercase;
       }
@@ -366,70 +362,74 @@
     }
   }
 
-  // Buttons: no box. A key cap and the uppercase word; the main one underlined.
+  // The one main action: a filled button in the accent gradient, dark text, dark key cap
+  // (DESIGN.md 10.: "press this now"). The others: the word and its key cap, no box.
   .leb-btn {
-    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: calc(8 * var(--lpx));
-    padding: 0 0 calc(7 * var(--lpx));
+    gap: calc(10 * var(--lpx));
+    padding: calc(6 * var(--lpx)) 0;
     border: 0;
     background: none;
-    color: var(--color-text);
+    color: var(--leb-soft);
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 700;
     font-size: calc(17 * var(--lpx));
-    letter-spacing: 0.14em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     text-shadow: var(--leb-shadow);
     cursor: pointer;
-    opacity: 0.7;
-    transition: opacity var(--dur-fast) var(--ease);
-    &:hover,
+    transition:
+      transform var(--dur-press) var(--ease),
+      filter var(--dur-fast) var(--ease);
+    &:hover {
+      color: var(--color-text);
+    }
     &.main {
-      opacity: 1;
-    }
-    &:active {
-      transform: none;
-    }
-    &.main::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: var(--leb-line);
-      border-radius: var(--leb-line);
+      min-height: calc(46 * var(--lpx));
+      gap: calc(14 * var(--lpx));
+      padding: 0 calc(12 * var(--lpx)) 0 calc(18 * var(--lpx));
+      border-radius: calc(8 * var(--lpx));
       background: var(--gradient-accent);
-      box-shadow: var(--leb-line-glow);
+      color: var(--color-on-accent);
+      font-size: calc(19 * var(--lpx));
+      text-shadow: none;
+      &:hover {
+        filter: brightness(1.07);
+        color: var(--color-on-accent);
+      }
+      .leb-key {
+        background: var(--color-ink);
+        color: var(--color-text);
+      }
     }
   }
   .leb-key {
-    min-width: calc(22 * var(--lpx));
-    height: calc(22 * var(--lpx));
-    padding: 0 calc(5 * var(--lpx));
-    border-radius: calc(6 * var(--lpx));
-    font-size: calc(12 * var(--lpx));
-    letter-spacing: 0;
+    min-width: calc(30 * var(--lpx));
+    height: calc(28 * var(--lpx));
+    padding: 0 calc(7 * var(--lpx));
+    border-radius: calc(4 * var(--lpx));
+    font-size: calc(16.8 * var(--lpx));
+    letter-spacing: 0.02em;
     text-shadow: none;
     &.dim {
-      background: var(--leb-key-off);
+      background: var(--color-ink);
       color: var(--color-text);
-      box-shadow: inset 0 0 0 calc(1 * var(--lpx)) var(--leb-key-dim);
+      box-shadow: inset 0 0 0 1px var(--leb-hair);
     }
   }
 
   // Right-click menu: a floating list, no card.
   .context-menu-list {
-    background: var(--leb-fog-spot);
-    box-shadow: none;
+    background: var(--shade-alone);
+    box-shadow: 0 0 calc(20 * var(--lpx)) calc(14 * var(--lpx)) var(--shade-alone);
     padding: calc(14 * var(--lpx)) calc(22 * var(--lpx));
   }
   .context-menu-item {
     background: none;
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: calc(14 * var(--lpx));
+    font-size: calc(16.8 * var(--lpx));
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--leb-dim);
@@ -443,6 +443,9 @@
   }
 
   // Hotbar: the five pictures floating at the bottom, a number above each.
+  .hotbar-container {
+    text-shadow: var(--leb-shadow-hud);
+  }
   .hotbar-item-slot {
     background: none !important;
     box-shadow: none;
@@ -455,7 +458,7 @@
   // Item notices (added / removed): no plate, a picture and shadowed text.
   .item-notification {
     background: none;
-    text-shadow: var(--leb-shadow);
+    text-shadow: var(--leb-shadow-hud);
   }
   .item-notification-picture {
     background-size: 90%, 0 0;

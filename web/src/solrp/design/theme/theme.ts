@@ -1,5 +1,5 @@
 /**
- * The player's interface settings (DESIGN.md 8.): the style "solrp" (default) or "lebego", and the
+ * The player's interface settings (DESIGN.md 8.): the style "lebego" (default) or "solrp", and the
  * comfort options (size, dark sheet behind text, less motion, HUD options).
  * One shared module for every SolRP page; no framework, so React pages and plain pages can use it.
  *
@@ -27,14 +27,14 @@ export interface UiPrefs {
 }
 
 export const DEFAULT_PREFS: UiPrefs = {
-  style: 'solrp', backdrop: false, scale: 1, reduceMotion: false, hideSpeedo: false, hideFullBars: false, minimap: 'always',
+  style: 'lebego', backdrop: false, scale: 1, reduceMotion: false, hideSpeedo: false, hideFullBars: false, minimap: 'always',
 };
 
 const DEV_KEY = 'szn:ui';
 const inGame = typeof (window as { GetParentResourceName?: unknown }).GetParentResourceName === 'function';
 
 export function cleanTheme(value: unknown): UiTheme {
-  return value === 'lebego' ? 'lebego' : 'solrp';
+  return value === 'solrp' ? 'solrp' : 'lebego';
 }
 
 /** The same checks as szn_sound/shared/style.lua: every field on its own, defaults for the rest. */
@@ -98,7 +98,7 @@ export const ui = {
   accept(value: unknown) { set(cleanPrefs(value)); },
 };
 
-/** The attributes for an element that follows the style; an empty object for the default style. */
+/** The attributes for an element that follows the style; an empty object for the SolRP style. */
 export function attrs(theme: UiTheme = current.style): Record<string, string> {
   return theme === 'lebego' ? { 'data-brand': 'solrp', 'data-theme': 'lebego' } : {};
 }
