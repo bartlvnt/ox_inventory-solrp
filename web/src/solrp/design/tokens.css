@@ -184,6 +184,32 @@ html {
 .card  { background: var(--sheen-card), var(--color-card); border-radius: var(--radius-l); box-shadow: var(--shadow-card); }
 .tile  { background: var(--color-tile); border-radius: var(--radius-m); box-shadow: inset 0 0 0 1px var(--color-tile-line); }
 
+/* --- Glass devices (design/device, DESIGN.md 10.10): the station manager, the police tablet ---
+ * A device draws its own picture, so glass may lie on it. The blur is not done live: a panel shows a small, already
+ * blurred copy of the same picture, then the tint (dark enough for 4.5:1 on the brightest spot of the picture)
+ * and the sheen. "deep": the darker glass, where there is a lot of small text. */
+:root {
+  --device-tint: linear-gradient(rgba(20, 17, 28, 0.56), rgba(20, 17, 28, 0.56));
+  --device-sheen: linear-gradient(160deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0.05));
+  --device-tint-deep: linear-gradient(rgba(12, 12, 18, 0.72), rgba(12, 12, 18, 0.72));
+  --device-sheen-deep: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0.05));
+  --device-edge: linear-gradient(155deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.14) 28%, rgba(255, 255, 255, 0.05) 62%, rgba(255, 255, 255, 0.36));
+  --device-shadow: 0 calc(16 * var(--mpx)) calc(40 * var(--mpx)) rgba(0, 0, 0, 0.35);
+  /* Over the picture itself, under the title and along the bottom. */
+  --device-veil: linear-gradient(180deg, rgba(14, 12, 20, 0.66), rgba(14, 12, 20, 0.06) 30%, rgba(14, 12, 20, 0.1) 52%, rgba(14, 12, 20, 0.6)), linear-gradient(90deg, rgba(14, 12, 20, 0.5), rgba(14, 12, 20, 0) 46%);
+  --device-veil-deep: linear-gradient(180deg, rgba(10, 12, 18, 0.7), rgba(10, 12, 18, 0.25) 30%, rgba(10, 12, 18, 0.5));
+  --device-line: rgba(255, 255, 255, 0.17);          /* the hairline between two rows */
+  --device-soft: rgba(255, 255, 255, 0.84);          /* labels and second lines */
+  --device-tile: rgba(255, 255, 255, 0.13);          /* a round or flat button on the glass, a field */
+  --device-tile-edge: inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  --device-well: rgba(14, 12, 20, 0.36);             /* sunk into the glass: the tank */
+  --device-well-edge: inset 0 calc(1.4 * var(--mpx)) calc(7 * var(--mpx)) rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  --device-bad: #ffa3a3;                             /* red words on the glass, always with the warning sign */
+  --device-bad-fill: #ff6b6b;                        /* a plate with dark text: "Körözött" */
+  --device-bad-tint: rgba(255, 107, 107, 0.16);
+  --device-bad-line: rgba(255, 148, 148, 0.4);
+}
+
 /* --- Phone (szn_phone) ---
  * A device with its own language: the phone always runs as Lumio OS (brands/lumio.css, DESIGN.md 7.5),
  * which sets the --phone-*, --app-* and --glass-* tokens inside it. These are only the shared defaults.
