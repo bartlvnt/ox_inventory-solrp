@@ -1,3 +1,4 @@
+-- SolRP: Hungarian names for the weapons and ammunition our resources use; the rest is ox_inventory's.
 return {
 	Weapons = {
 		['WEAPON_BATTLERIFLE'] = {
@@ -115,7 +116,7 @@ return {
 		},
 
 		['WEAPON_CARBINERIFLE'] = {
-			label = 'Carbine Rifle',
+			label = 'Karabély',
 			weight = 3100,
 			durability = 0.03,
 			ammoname = 'ammo-rifle'
@@ -192,7 +193,7 @@ return {
 		},
 
 		['WEAPON_CROWBAR'] = {
-			label = 'Crowbar',
+			label = 'Feszítővas',
 			weight = 2500,
 			durability = 0.1,
 		},
@@ -225,7 +226,7 @@ return {
 		},
 
 		['WEAPON_FIREEXTINGUISHER'] = {
-			label = 'Fire Extinguisher',
+			label = 'Tűzoltó készülék',
 			weight = 8616,
             durability = 0.006
 		},
@@ -251,7 +252,7 @@ return {
 		},
 
 		['WEAPON_FLASHLIGHT'] = {
-			label = 'Flashlight',
+			label = 'Zseblámpa',
 			weight = 125,
 			durability = 0.1,
 		},
@@ -283,7 +284,7 @@ return {
 		},
 
 		['WEAPON_HAMMER'] = {
-			label = 'Hammer',
+			label = 'Kalapács',
 			weight = 1200,
 			durability = 0.1,
 		},
@@ -439,7 +440,7 @@ return {
 		},
 
 		['WEAPON_MUSKET'] = {
-			label = 'Musket',
+			label = 'Vadászpuska',
 			weight = 4500,
 			durability = 0.5,
 			ammoname = 'ammo-musket'
@@ -453,7 +454,7 @@ return {
 		},
 
 		['WEAPON_NIGHTSTICK'] = {
-			label = 'Nightstick',
+			label = 'Gumibot',
 			weight = 1000,
 			durability = 0.1,
 		},
@@ -477,7 +478,7 @@ return {
 		},
 
 		['WEAPON_PISTOL'] = {
-			label = 'Pistol',
+			label = 'Pisztoly',
 			weight = 1130,
 			durability = 0.1,
 			ammoname = 'ammo-9',
@@ -618,7 +619,7 @@ return {
 		},
 
 		['WEAPON_SNSPISTOL'] = {
-			label = 'SNS Pistol',
+			label = 'Zsebpisztoly',
 			weight = 465,
 			durability = 0.1,
 			ammoname = 'ammo-45'
@@ -658,7 +659,7 @@ return {
 		},
 
 		['WEAPON_STUNGUN'] = {
-			label = 'Tazer',
+			label = 'Sokkoló',
 			weight = 227,
 			durability = 0.1,
 		},
@@ -692,7 +693,7 @@ return {
 		},
 
 		['WEAPON_WRENCH'] = {
-			label = 'Wrench',
+			label = 'Csőkulcs',
 			weight = 2500,
 			durability = 0.1,
 		},
@@ -1798,7 +1799,7 @@ return {
 		},
 
 		['ammo-45'] = {
-			label = '.45 ACP',
+			label = 'Zsebpisztoly-lőszer',
 			weight = 15,
 		},
 
@@ -1808,7 +1809,7 @@ return {
 		},
 
 		['ammo-9'] = {
-			label = '9mm',
+			label = 'Pisztolylőszer',
 			weight = 7,
 		},
 
@@ -1838,7 +1839,7 @@ return {
 		},
 
 		['ammo-musket'] = {
-			label = '.50 Ball',
+			label = 'Vadászlőszer',
 			weight = 38,
 		},
 
@@ -1848,7 +1849,7 @@ return {
 		},
 
 		['ammo-rifle'] = {
-			label = '5.56x45',
+			label = 'Karabélylőszer',
 			weight = 4,
 		},
 

@@ -1,225 +1,351 @@
+-- SolRP's own item list (Hungarian names). It replaces both ox_inventory's sample list and the
+-- list of the Qbox txAdmin recipe. rp-szerver checks it: lua tools/items_check.lua
+--   * every item our szn_ resources use must be here, with a picture (web/images/<name>.png);
+--   * the same names are in web/src/solrp/labels.ts.
+-- A comment behind an item says who uses it. "Stock" = a resource of the recipe that stays
+-- (rp-szerver docs/scriptek.md); its item names were read from its official source on 2026-12-22.
+-- Left out on purpose: items of the resources we do not run (npwd, drugs and robbery packs, diving,
+-- vineyard, fireworks, pawn shop) and the sample food of the recipe.
+-- `client`, `server`, `consume`: as in the recipe or in the resource's own README. An item without
+-- them is used through qbx_core's CreateUseableItem.
 return {
-	['testburger'] = {
-		label = 'Test Burger',
-		weight = 220,
-		degrade = 60,
-		client = {
-			image = 'burger_chicken.png',
-			status = { hunger = 200000 },
-			anim = 'eating',
-			prop = 'burger',
-			usetime = 2500,
-			export = 'ox_inventory_examples.testburger'
-		},
-		server = {
-			export = 'ox_inventory_examples.testburger',
-			test = 'what an amazingly delicious burger, amirite?'
-		},
-		buttons = {
-			{
-				label = 'Lick it',
-				action = function(slot)
-					print('You licked the burger')
-				end
-			},
-			{
-				label = 'Squeeze it',
-				action = function(slot)
-					print('You squeezed the burger :(')
-				end
-			},
-			{
-				label = 'What do you call a vegan burger?',
-				group = 'Hamburger Puns',
-				action = function(slot)
-					print('A misteak.')
-				end
-			},
-			{
-				label = 'What do frogs like to eat with their hamburgers?',
-				group = 'Hamburger Puns',
-				action = function(slot)
-					print('French flies.')
-				end
-			},
-			{
-				label = 'Why were the burger and fries running?',
-				group = 'Hamburger Puns',
-				action = function(slot)
-					print('Because they\'re fast food.')
-				end
-			}
-		},
-		consume = 0.3
-	},
 
-	['bandage'] = {
-		label = 'Bandage',
-		weight = 115,
-		client = {
-			anim = { dict = 'missheistdockssetup1clipboard@idle_a', clip = 'idle_a', flag = 49 },
-			prop = { model = `prop_rolled_sock_02`, pos = vec3(-0.14, -0.14, -0.08), rot = vec3(-50.0, -50.0, 0.0) },
-			disable = { move = true, car = true, combat = true },
-			usetime = 2500,
-		}
-	},
+    --------------------------------------------------------------------------------------------
+    -- Money and papers
+    --------------------------------------------------------------------------------------------
 
-	['black_money'] = {
-		label = 'Dirty Money',
-	},
+    -- ox_inventory, qbx_core
+    ['money'] = {
+        label = 'Készpénz',
+    },
 
-	['burger'] = {
-		label = 'Burger',
-		weight = 220,
-		client = {
-			status = { hunger = 200000 },
-			anim = 'eating',
-			prop = 'burger',
-			usetime = 2500,
-			notification = 'You ate a delicious burger'
-		},
-	},
+    -- szn_robbery (loot, black market, laundry); ox_inventory account
+    ['black_money'] = {
+        label = 'Piszkos pénz',
+    },
 
-	['sprunk'] = {
-		label = 'Sprunk',
-		weight = 350,
-		client = {
-			status = { thirst = 200000 },
-			anim = { dict = 'mp_player_intdrink', clip = 'loop_bottle' },
-			prop = { model = `prop_ld_can_01`, pos = vec3(0.01, 0.01, 0.06), rot = vec3(5.0, 5.0, -180.5) },
-			usetime = 2500,
-			notification = 'You quenched your thirst with a sprunk'
-		}
-	},
+    -- szn_characters (starter item; showing the card replaces the stock qbx_idcard); stock: qbx_cityhall
+    ['id_card'] = {
+        label = 'Személyi',
+        weight = 10,
+        stack = false,
+        server = {
+            export = 'szn_characters.useIdCard'
+        }
+    },
 
-	['parachute'] = {
-		label = 'Parachute',
-		weight = 8000,
-		stack = false,
-		client = {
-			anim = { dict = 'clothingshirt', clip = 'try_shirt_positive_d' },
-			usetime = 1500
-		}
-	},
+    -- Stock: qbx_cityhall
+    ['driver_license'] = {
+        label = 'Jogosítvány',
+        weight = 10,
+        stack = false,
+    },
 
-	['garbage'] = {
-		label = 'Garbage',
-	},
+    -- Stock: qbx_cityhall. The card only shows it: the licence itself is szn_police's register.
+    ['weaponlicense'] = {
+        label = 'Fegyvertartási engedély',
+        weight = 10,
+        stack = false,
+    },
 
-	['paperbag'] = {
-		label = 'Paper Bag',
-		weight = 1,
-		stack = false,
-		close = false,
-		consume = 0
-	},
+    -- Stock: qbx_cityhall
+    ['lawyerpass'] = {
+        label = 'Ügyvédi igazolvány',
+        weight = 10,
+        stack = false,
+    },
 
-	['identification'] = {
-		label = 'Identification',
-		client = {
-			image = 'card_id.png'
-		}
-	},
+    --------------------------------------------------------------------------------------------
+    -- Devices
+    --------------------------------------------------------------------------------------------
 
-	['panties'] = {
-		label = 'Knickers',
-		weight = 10,
-		consume = 0,
-		client = {
-			status = { thirst = -100000, stress = -25000 },
-			anim = { dict = 'mp_player_intdrink', clip = 'loop_bottle' },
-			prop = { model = `prop_cs_panties_02`, pos = vec3(0.03, 0.0, 0.02), rot = vec3(0.0, -13.5, -1.5) },
-			usetime = 2500,
-		}
-	},
+    -- szn_phone (needs the item on the player), szn_characters (starter item), szn_shops, szn_crates.
+    -- The recipe's npwd lines are gone: szn_phone replaces npwd and only counts the item.
+    ['phone'] = {
+        label = 'Telefon',
+        weight = 190,
+        stack = false,
+        consume = 0,
+    },
 
-	['lockpick'] = {
-		label = 'Lockpick',
-		weight = 160,
-	},
+    -- Stock: mm_radio, qbx_ambulancejob (armoury); szn_shops, szn_crates
+    ['radio'] = {
+        label = 'Rádió',
+        weight = 500,
+        allowArmed = true,
+        consume = 0,
+        client = {
+            event = 'mm_radio:client:use'
+        }
+    },
 
-	['phone'] = {
-		label = 'Phone',
-		weight = 190,
-		stack = false,
-		consume = 0,
-		client = {
-			add = function(total)
-				if total > 0 then
-					pcall(function() return exports.npwd:setPhoneDisabled(false) end)
-				end
-			end,
+    -- Stock: mm_radio. Nothing sells it.
+    ['jammer'] = {
+        label = 'Rádiózavaró',
+        weight = 10000,
+        allowArmed = true,
+        client = {
+            event = 'mm_radio:client:usejammer'
+        }
+    },
 
-			remove = function(total)
-				if total < 1 then
-					pcall(function() return exports.npwd:setPhoneDisabled(true) end)
-				end
-			end
-		}
-	},
+    -- Stock: mm_radio (only when its battery is switched on). Nothing sells it.
+    ['radiocell'] = {
+        label = 'Rádióelem',
+        weight = 100,
+        stack = true,
+        allowArmed = true,
+        client = {
+            event = 'mm_radio:client:recharge'
+        }
+    },
 
-	['money'] = {
-		label = 'Money',
-	},
+    -- Stock: qbx_binoculars; szn_shops, szn_crates
+    ['binoculars'] = {
+        label = 'Távcső',
+        weight = 800,
+    },
 
-	['mustard'] = {
-		label = 'Mustard',
-		weight = 500,
-		client = {
-			status = { hunger = 25000, thirst = 25000 },
-			anim = { dict = 'mp_player_intdrink', clip = 'loop_bottle' },
-			prop = { model = `prop_food_mustard`, pos = vec3(0.01, 0.0, -0.07), rot = vec3(1.0, 1.0, -1.5) },
-			usetime = 2500,
-			notification = 'You.. drank mustard'
-		}
-	},
+    --------------------------------------------------------------------------------------------
+    -- Food and drink: szn_consumables, szn_shops, szn_crates.
+    -- NO consume, client.status, client.usetime or export here, or ox_inventory uses the item up
+    -- by itself and szn_consumables is never asked (its README).
+    --------------------------------------------------------------------------------------------
 
-	['water'] = {
-		label = 'Water',
-		weight = 500,
-		client = {
-			status = { thirst = 200000 },
-			anim = { dict = 'mp_player_intdrink', clip = 'loop_bottle' },
-			prop = { model = `prop_ld_flow_bottle`, pos = vec3(0.03, 0.03, 0.02), rot = vec3(0.0, 0.0, -1.5) },
-			usetime = 2500,
-			cancel = true,
-			notification = 'You drank some refreshing water'
-		}
-	},
+    ['water'] = { label = 'Víz', weight = 500 },
+    ['cola'] = { label = 'Kóla', weight = 350 },
+    ['coffee'] = { label = 'Kávé', weight = 200 },
+    ['sandwich'] = { label = 'Szendvics', weight = 200 },
+    ['burger'] = { label = 'Hamburger', weight = 220 },
+    ['beer'] = { label = 'Sör', weight = 330 },
+    ['wine'] = { label = 'Bor', weight = 750 },
+    ['whiskey'] = { label = 'Whisky', weight = 500 },
+    ['vodka'] = { label = 'Vodka', weight = 500 },
 
-	['radio'] = {
-		label = 'Radio',
-		weight = 1000,
-		stack = false,
-		allowArmed = true
-	},
+    --------------------------------------------------------------------------------------------
+    -- Health
+    --------------------------------------------------------------------------------------------
 
-	['armour'] = {
-		label = 'Bulletproof Vest',
-		weight = 3000,
-		stack = false,
-		client = {
-			anim = { dict = 'clothingshirt', clip = 'try_shirt_positive_d' },
-			usetime = 3500
-		}
-	},
+    -- Stock: qbx_ambulancejob; szn_ems, szn_shops, szn_crates
+    ['bandage'] = {
+        label = 'Kötszer',
+        weight = 115,
+    },
 
-	['clothing'] = {
-		label = 'Clothing',
-		consume = 0,
-	},
+    -- Stock: qbx_ambulancejob; szn_ems, szn_crates
+    ['firstaid'] = {
+        label = 'Elsősegély',
+        weight = 1200,
+    },
 
-	['mastercard'] = {
-		label = 'Fleeca Card',
-		stack = false,
-		weight = 10,
-		client = {
-			image = 'card_bank.png'
-		}
-	},
+    -- Stock: qbx_ambulancejob
+    ['painkillers'] = {
+        label = 'Fájdalomcsillapító',
+        weight = 50,
+    },
 
-	['scrapmetal'] = {
-		label = 'Scrap Metal',
-		weight = 80,
-	},
+    -- Stock: qbx_ambulancejob. Nothing sells it.
+    ['ifaks'] = {
+        label = 'Sebkötöző csomag',
+        weight = 1200,
+    },
+
+    --------------------------------------------------------------------------------------------
+    -- Tools and vehicles
+    --------------------------------------------------------------------------------------------
+
+    -- Stock: qbx_vehiclekeys, qbx_smallresources, ox_doorlock; szn_robbery, szn_crates
+    ['lockpick'] = {
+        label = 'Zárfeszítő',
+        weight = 160,
+    },
+
+    -- Stock: qbx_vehiclekeys, qbx_smallresources; szn_robbery, szn_crates
+    ['advancedlockpick'] = {
+        label = 'Profi zárfeszítő',
+        weight = 300,
+    },
+
+    -- szn_robbery, szn_crates
+    ['drill'] = {
+        label = 'Fúró',
+        weight = 5000,
+        stack = false,
+    },
+
+    -- Stock: vehiclehandler, all four as in its README; szn_shops, szn_crates
+    ['repairkit'] = {
+        label = 'Javítókészlet',
+        weight = 2500,
+        stack = true,
+        close = true,
+        description = 'Szerszámok az autó útközbeni javításához.',
+        client = {
+            image = 'repairkit.png',
+        },
+        server = {
+            export = 'vehiclehandler.repairkit',
+        }
+    },
+
+    ['advancedrepairkit'] = {
+        label = 'Profi javítókészlet',
+        weight = 5000,
+        stack = true,
+        close = true,
+        description = 'Teljes szerszámkészlet az autó javításához.',
+        client = {
+            image = 'repairkit.png', -- no picture of its own yet
+        },
+        server = {
+            export = 'vehiclehandler.advancedrepairkit',
+        }
+    },
+
+    ['tirekit'] = {
+        label = 'Gumijavító',
+        weight = 250,
+        stack = true,
+        close = true,
+        description = 'Egy kilyukadt kerék javításához.',
+        client = {
+            image = 'tirekit.png',
+        },
+        server = {
+            export = 'vehiclehandler.tirekit'
+        }
+    },
+
+    ['cleaningkit'] = {
+        label = 'Tisztítókészlet',
+        weight = 250,
+        stack = true,
+        close = true,
+        description = 'Kendő és szappan, amitől újra csillog az autó.',
+        client = {
+            image = 'cleaningkit.png',
+        },
+        server = {
+            export = 'vehiclehandler.cleaningkit'
+        }
+    },
+
+    -- Stock: qbx_seatbelt. Nothing sells it.
+    ['harness'] = {
+        label = 'Versenyöv',
+        weight = 200,
+    },
+
+    --------------------------------------------------------------------------------------------
+    -- Materials
+    --------------------------------------------------------------------------------------------
+
+    -- szn_jobs (scrap collector, paid in this), szn_crates; stock: qbx_scrapyard, qbx_mechanicjob
+    ['metalscrap'] = {
+        label = 'Fémhulladék',
+        weight = 100,
+        stack = true,
+        close = true,
+        description = 'Eladható a fémfelvásárlónál vagy a bontónál.',
+    },
+
+    -- Stock: qbx_scrapyard, qbx_mechanicjob, both until our own scrapyard and workshop replace them
+    ['steel'] = { label = 'Acél', weight = 100 },
+    ['iron'] = { label = 'Vas', weight = 100 },
+    ['copper'] = { label = 'Réz', weight = 100 },
+    ['aluminum'] = { label = 'Alumínium', weight = 100 },
+    ['plastic'] = { label = 'Műanyag', weight = 100 },
+    ['glass'] = { label = 'Üveg', weight = 100 },
+    ['rubber'] = { label = 'Gumi', weight = 100 },
+
+    --------------------------------------------------------------------------------------------
+    -- Crates, keys, valuables
+    --------------------------------------------------------------------------------------------
+
+    -- szn_crates (README): the picture is only a fallback, each crate's own is in its metadata
+    ['szn_crate'] = {
+        label = 'Láda',
+        weight = 2000,
+        stack = true,
+        close = true,
+        client = {
+            image = 'crate_wood.png'
+        },
+        buttons = {
+            {
+                label = 'Megnézem és nyitom',
+                action = function(slot)
+                    exports.szn_crates:Look(slot)
+                end
+            }
+        }
+    },
+
+    -- szn_motel (README)
+    ['szn_motel_key'] = {
+        label = 'Motelkulcs',
+        weight = 20,
+        stack = false,
+        close = true,
+    },
+
+    -- szn_crates
+    ['diamond_ring'] = {
+        label = 'Gyémántgyűrű',
+        weight = 10,
+    },
+
+    --------------------------------------------------------------------------------------------
+    -- Police
+    --------------------------------------------------------------------------------------------
+
+    -- Stock: qbx_police
+    ['handcuffs'] = {
+        label = 'Bilincs',
+        weight = 200,
+    },
+
+    -- Stock: qbx_police
+    ['empty_evidence_bag'] = {
+        label = 'Üres bizonyítéktasak',
+        weight = 10,
+    },
+
+    -- Stock: qbx_police
+    ['filled_evidence_bag'] = {
+        label = 'Bizonyítéktasak',
+        weight = 50,
+        stack = false,
+    },
+
+    -- Stock: qbx_police puts seized cash into it (metadata.cash). It is missing from the recipe, and
+    -- without it the seized cash simply disappears.
+    ['moneybag'] = {
+        label = 'Lefoglalt pénz',
+        weight = 200,
+        stack = false,
+    },
+
+    -- ox_inventory (its own effect: 100 armour); szn_crates
+    ['armour'] = {
+        label = 'Védőmellény',
+        weight = 3000,
+        stack = false,
+        client = {
+            anim = { dict = 'clothingshirt', clip = 'try_shirt_positive_d' },
+            usetime = 3500
+        }
+    },
+
+    --------------------------------------------------------------------------------------------
+    -- Stock: qbx_smallresources (qbx_consumables) makes these six usable. Nothing gives or sells
+    -- them; our own chain comes later (rp-szerver docs/scriptek.md, C).
+    --------------------------------------------------------------------------------------------
+
+    ['joint'] = { label = 'Sodort cigi', weight = 2 },
+    ['cokebaggy'] = { label = 'Tasak kokain', weight = 10 },
+    ['crack_baggy'] = { label = 'Tasak crack', weight = 10 },
+    ['xtcbaggy'] = { label = 'Tasak ecstasy', weight = 10 },
+    ['meth'] = { label = 'Metamfetamin', weight = 10 },
+    ['oxy'] = { label = 'Oxikodon', weight = 10 },
 }
