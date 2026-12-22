@@ -36,7 +36,11 @@ const DragPreview: React.FC = () => {
 
   if (!isDragging || !data?.item) return null;
 
-  return <div className="item-drag-preview" ref={rootRef} style={{ backgroundImage: data.image }} />;
+  return (
+    <div className="item-drag-preview" ref={rootRef}>
+      <i style={{ backgroundImage: data.image }} />
+    </div>
+  );
 };
 
 export default DragPreview;

@@ -9,6 +9,7 @@ import './solrp/design/tokens.css';
 import './index.scss';
 import './solrp/design/shelf/shelf.css';
 import './solrp/lebego/lebego.scss';
+import './solrp/lebego/inventory.scss';
 import { bindRoot } from './solrp/design/theme/theme';
 import { ItemNotificationsProvider } from './components/utils/ItemNotifications';
 import { isEnvBrowser } from './utils/misc';

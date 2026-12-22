@@ -1,4 +1,4 @@
-import React, { useCallback, useRef } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { DragSource, Inventory, InventoryType, Slot, SlotWithItem } from '../../typings';
 import { useDrag, useDragDropManager, useDrop } from 'react-dnd';
 import { useAppDispatch, useAppSelector } from '../../store';
@@ -16,24 +16,30 @@ import { openContextMenu } from '../../store/contextMenu';
 import { useMergeRefs } from '@floating-ui/react';
 import { formatCount, formatMoney, isMoneyItem } from '../../solrp/format';
 import { pointing, selection, useIsSelected } from '../../solrp/selection';
-import { GlassItem } from '../../solrp/lebego/GlassItem';
+import { Place, type Look } from '../../solrp/lebego/Place';
+import { kindOf } from '../../solrp/design/menu/items';
+import { play } from '../../solrp/sounds';
 
 interface SlotProps {
   inventoryId: Inventory['id'];
   inventoryType: Inventory['type'];
   inventoryGroups: Inventory['groups'];
   item: Slot;
-  /** SolRP "Lebegő": a place on a sheet of glass (solrp/lebego/GlassItem.tsx). */
-  glass?: boolean;
+  /** SolRP "Lebegő": how the place is drawn (solrp/lebego/Place.tsx); `rise`: it is in view when the window opens. */
+  look?: Look;
+  rise?: boolean;
+  onTake?: (item: SlotWithItem) => void;
 }
 
 const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> = (
-  { item, inventoryId, inventoryType, inventoryGroups, glass },
+  { item, inventoryId, inventoryType, inventoryGroups, look, rise, onTake },
   ref
 ) => {
   const manager = useDragDropManager();
   const dispatch = useAppDispatch();
   const timerRef = useRef<number | null>(null);
+  // Counts what was dropped here: the picture jumps into its place.
+  const [landed, setLanded] = useState(0);
 
   const canDrag = useCallback(() => {
     return canPurchaseItem(item, { type: inventoryType, groups: inventoryGroups }) && canCraftItem(item, inventoryType);
@@ -45,8 +51,9 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
       collect: (monitor) => ({
         isDragging: monitor.isDragging(),
       }),
-      item: () =>
-        isSlotWithItem(item, inventoryType !== InventoryType.SHOP)
+      item: () => {
+        if (isSlotWithItem(item)) play('item_pick');
+        return isSlotWithItem(item, inventoryType !== InventoryType.SHOP)
           ? {
               inventory: inventoryType,
               item: {
@@ -55,7 +62,8 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
               },
               image: item?.name && `url(${getItemUrl(item)})`,
             }
-          : null,
+          : null;
+      },
       canDrag,
     }),
     [inventoryType, item]
@@ -69,6 +77,7 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
       }),
       drop: (source) => {
         dispatch(closeTooltip());
+        setLanded((n) => n + 1);
         switch (source.inventory) {
           case InventoryType.SHOP:
             onBuy(source, { inventory: inventoryType, item: { slot: item.slot } });
@@ -126,7 +135,7 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
   };
 
   const refs = useMergeRefs([connectRef, ref]);
-  // SolRP "Lebegő": the clicked item gets the white frame and the bar at the bottom.
+  // SolRP "Lebegő": the clicked item gets the white frame and the large card.
   const selected = useIsSelected(inventoryType, item.slot);
   const select = () => isSlotWithItem(item) && selection.set({ inventory: inventoryType, slot: item.slot });
 
@@ -136,7 +145,7 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
   const ownId = useAppSelector((state) => state.inventory.leftInventory.id);
   const hotkey = inventoryType === 'player' && inventoryId === ownId && item.slot <= 5;
 
-  if (glass) {
+  if (look) {
     const filled = isSlotWithItem(item);
     const here = { inventory: inventoryType, slot: item.slot };
     return (
@@ -144,13 +153,17 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
         ref={refs}
         onContextMenu={handleContext}
         onClick={handleClick}
-        onMouseDown={select}
-        // While something is being dragged, the bar stays with the dragged item (DragPreview.tsx sets the class).
+        onMouseDown={() => {
+          if (filled && !selected) play('ui_select');
+          select();
+        }}
+        // While something is being dragged, the large card stays with it (DragPreview.tsx sets the class).
         onMouseEnter={() => filled && !document.body.classList.contains('inv-dragging') && pointing.set(here)}
         onMouseLeave={() => pointing.set(null)}
-        className={`glass-slot ${isOver ? 'over' : ''} ${filled ? 'filled' : ''} ${locked ? 'locked' : ''} ${selected ? 'on' : ''} ${isDragging ? 'away' : ''}`}
+        data-chosen={selected && filled ? '' : undefined}
+        className={`inv-slot ${look}${filled ? ` filled jm-card jm-kind-${kindOf(item.name)}` : ''}${filled && look === 'wide' ? ' wide' : ''}${locked ? ' locked' : ''}${isOver ? ' over' : ''}${isDragging ? ' away' : ''}${selected && filled ? ' on' : ''}${rise ? ' jm-rise' : ''}`}
       >
-        <GlassItem item={item} shop={inventoryType === 'shop'} hotkey={hotkey} />
+        <Place item={item} look={look} from={inventoryType} hotkey={hotkey} landed={landed} onTake={() => filled && onTake?.(item)} />
       </div>
     );
   }

@@ -1,6 +1,7 @@
-import React, { useState, useSyncExternalStore } from 'react';
+import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { ui } from '../../solrp/design/theme/theme';
 import LebegoInventory, { clearLebegoSelection } from '../../solrp/lebego/LebegoInventory';
+import { play } from '../../solrp/sounds';
 import useNuiEvent from '../../hooks/useNuiEvent';
 import InventoryControl from './InventoryControl';
 import InventoryHotbar from './InventoryHotbar';
@@ -24,7 +25,6 @@ const Inventory: React.FC = () => {
   useNuiEvent<boolean>('setInventoryVisible', setInventoryVisible);
   useNuiEvent<false>('closeInventory', () => {
     setInventoryVisible(false);
-    clearLebegoSelection();
     dispatch(closeContextMenu());
     dispatch(closeTooltip());
   });
@@ -34,6 +34,7 @@ const Inventory: React.FC = () => {
     leftInventory?: InventoryProps;
     rightInventory?: InventoryProps;
   }>('setupInventory', (data) => {
+    if (!inventoryVisible) clearLebegoSelection(); // every opening starts clean
     dispatch(setupInventory(data));
     !inventoryVisible && setInventoryVisible(true);
   });
@@ -48,14 +49,18 @@ const Inventory: React.FC = () => {
   // or "Lebegő", centred with no cards. Both stay; the style decides.
   const lebego = useSyncExternalStore(ui.subscribe, ui.get).style === 'lebego';
 
+  const was = useRef(false);
+  useEffect(() => {
+    if (was.current !== inventoryVisible) play(inventoryVisible ? 'ui_open' : 'ui_close');
+    was.current = inventoryVisible;
+  }, [inventoryVisible]);
+
   return (
     <>
+      {lebego && <LebegoInventory open={inventoryVisible} />}
       <Fade in={inventoryVisible}>
         {lebego ? (
-          <div className="inventory-wrapper leb-wrapper">
-            <LebegoInventory />
-            <InventoryContext />
-          </div>
+          <InventoryContext />
         ) : (
           <div className="inventory-wrapper">
             <InventoryHeader />

@@ -1,14 +1,14 @@
-// SolRP "Lebegő" inventory: sheets of glass over the game, which the game itself blurs while the inventory is
-// open (client.lua Utils.blurIn; rp-szerver design/DESIGN.md 10.7). Your pockets on the left, the other
-// inventory on the right; alone, the pockets stand in the middle, and a place to drop things on the ground comes up
-// while something is being dragged. The bar under them: the chosen item, what it is, what the keys do.
-// The slots and their drag and drop are the ones of the plain layout (components/inventory/InventorySlot.tsx).
+// SolRP "Lebegő" inventory, in the look of the Játékmenü (rp-szerver design/DESIGN.md 11.5, kit: design/menu). One solid window:
+// the character on the left (if there is one), your pockets in the middle, the other inventory on the right or the ground
+// to drop things on, the hotbar along the bottom. On top the chosen thing on a large card, with what it is and what can be
+// done with it: that card is no place, the thing stays in its own at the same time.
+// The places and their drag and drop are the ones of the plain layout (components/inventory/InventorySlot.tsx).
 import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useDragLayer, useDrop } from 'react-dnd';
 import { store, useAppDispatch, useAppSelector } from '../../store';
 import { selectItemAmount, selectLeftInventory, selectRightInventory, setItemAmount } from '../../store/inventory';
-import { DragSource, Inventory, InventoryType, SlotWithItem } from '../../typings';
-import { canCraftItem, canPurchaseItem, findAvailableSlot, getItemUrl, getTotalWeight, isSlotWithItem } from '../../helpers';
+import { DragSource, Inventory, InventoryType, Slot, SlotWithItem } from '../../typings';
+import { findAvailableSlot, getTotalWeight, isSlotWithItem } from '../../helpers';
 import { Items } from '../../store/items';
 import { onBuy } from '../../dnd/onBuy';
 import { onCraft } from '../../dnd/onCraft';
@@ -18,15 +18,21 @@ import { onGive } from '../../dnd/onGive';
 import { fetchNui } from '../../utils/fetchNui';
 import InventorySlot from '../../components/inventory/InventorySlot';
 import { ui } from '../design/theme/theme';
+import { Button, Card, Icon, Key, Progress, Screen, Stat, Turn, useFrame, useOrder, useRolling, useShake, Window } from '../design/menu/Menu';
+import { kindOf } from '../design/menu/items';
+import { useCharacter } from '../character';
 import { ingredientStatus } from '../craft';
 import { panelText } from '../panels';
 import { formatCount, formatKg, formatMoney, formatWeight, isMoneyItem } from '../format';
 import { pointing, selection, usePointing, useSelection } from '../selection';
 import { useOverflowFade } from '../useOverflowFade';
-import { GlassPicture } from './GlassItem';
+import { play } from '../sounds';
+import { Picture, Price, type Look, type Priced } from './Place';
 import { itemLabel } from './ShelfItem';
+import { whyNot } from './why';
 
-const HOTBAR = 5; // the first row of the pockets
+const HOTBAR = 5; // the first places of the pockets
+const WIDE = 5;   // so many things at the most stand in wide rows
 
 // Things are bought or crafted out of these, never put into them.
 const TAKE_ONLY = new Set<string>([InventoryType.SHOP, InventoryType.CRAFTING]);
@@ -43,8 +49,9 @@ function takeOut(source: DragSource) {
   else onCraft(source, target);
 }
 
-/** Two sheets need about 930 reference pixels of width; below that (4:3 with a big interface) there are tabs. */
-function useNarrow() {
+/** full: with the character. plain: without. flat: the large card lies over both columns (4:3). tabs: one inventory at a
+ * time (4:3 with a large interface). Measured in px of the 1920x1080 sample at the player's interface size. */
+function useLayout(character: boolean): 'full' | 'plain' | 'flat' | 'tabs' {
   const scale = useSyncExternalStore(ui.subscribe, ui.get).scale;
   const [ratio, setRatio] = useState(window.innerWidth / window.innerHeight);
   useEffect(() => {
@@ -52,82 +59,93 @@ function useNarrow() {
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
-  return (ratio * 900) / scale < 930;
+  const width = (ratio * 1080) / scale;
+  if (width < 1100) return 'tabs';
+  if (ratio < 1.5) return 'flat';
+  return character ? 'full' : 'plain';
+}
+const SIZES = { full: [1860, 1060], plain: [1560, 1060], flat: [1460, 1240], tabs: [1010, 1230] } as const;
+
+const weightOf = (inventory: Inventory) => (inventory.maxWeight ? Math.floor(getTotalWeight(inventory.items) * 1000) / 1000 : 0);
+const slotKey = (inventory: Inventory, slot: Slot) => `${inventory.type}-${inventory.id}-${slot.slot}`;
+
+function Places({ inventory, slots, look, onTake }: { inventory: Inventory; slots: Slot[]; look: Look; onTake?: (item: SlotWithItem) => void }) {
+  return slots.map((slot, i) => (
+    <InventorySlot key={slotKey(inventory, slot)} look={look} rise={i < 24} item={slot} inventoryType={inventory.type} inventoryGroups={inventory.groups} inventoryId={inventory.id} onTake={onTake} />
+  ));
 }
 
-function Weight({ inventory }: { inventory: Inventory }) {
-  const weight = useMemo(
-    () => (inventory.maxWeight ? Math.floor(getTotalWeight(inventory.items) * 1000) / 1000 : 0),
-    [inventory.maxWeight, inventory.items]
-  );
-  if (!inventory.maxWeight) return null;
-  const part = weight / inventory.maxWeight;
+/** A box of cards that scrolls by whole rows; the white frame slides in it from one chosen card to the next. */
+function Shelf({ of, className, children }: { of: Inventory; className: string; children: React.ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  const chosen = useSelection();
+  const more = useOverflowFade(box, [of.id, of.items.length, className]);
+  const frame = useFrame(box, `${chosen?.inventory}${chosen?.slot}${className}${of.items.filter((slot) => isSlotWithItem(slot)).length}`);
+  const below = more === 'fade-bottom' || more === 'fade-both';
   return (
-    <div className="glass-weight num">
-      <span className={part >= 0.9 ? 'full' : ''}>
-        {part >= 0.9 && 'Majdnem tele · '}
-        <b>{formatKg(weight)}</b> / {formatKg(inventory.maxWeight)} kg
-      </span>
-      <span className="glass-meter">
-        <i className={part >= 0.9 ? 'full' : ''} style={{ transform: `scaleX(${Math.min(1, part)})` }} />
-      </span>
+    <div className="inv-shelf">
+      <div className={`inv-scroll ${className}`} ref={box}>
+        {children}
+        <div className="jm-frame" ref={frame} />
+      </div>
+      <span className={`inv-more${below ? ' on' : ''}`}><Icon name="down" /></span>
     </div>
   );
 }
 
-function Sheet({ inventory, own, title, sub, tabs }: { inventory: Inventory; own: boolean; title: string; sub: string; tabs?: React.ReactNode }) {
-  const isBusy = useAppSelector((state) => state.inventory.isBusy);
-  const box = useRef<HTMLDivElement>(null);
-  const fade = useOverflowFade(box, [inventory.id, inventory.items.length]);
-  const place = (slot: Inventory['items'][number]) => (
-    <InventorySlot
-      key={`${inventory.type}-${inventory.id}-${slot.slot}`}
-      glass
-      item={slot}
-      inventoryType={inventory.type}
-      inventoryGroups={inventory.groups}
-      inventoryId={inventory.id}
-    />
+/** The other inventory: wide rows for five things at the most, the grid of the pockets for more. */
+function Other({ inventory, onTake, tabs }: { inventory: Inventory; onTake: (item: SlotWithItem) => void; tabs: boolean }) {
+  const text = panelText(inventory, 'right');
+  const weight = weightOf(inventory);
+  const filled = inventory.items.filter((slot) => isSlotWithItem(slot));
+  const wide = filled.length > 0 && filled.length <= WIDE && !tabs;
+  const [{ isOver }, drop] = useDrop<DragSource, void, { isOver: boolean }>(
+    () => ({
+      accept: 'SLOT',
+      collect: (monitor) => ({ isOver: monitor.isOver({ shallow: true }) && monitor.canDrop() }),
+      canDrop: (source) => source.inventory === 'player' && !TAKE_ONLY.has(inventory.type),
+      // Between two places or on the title: to the first place that takes it.
+      drop: (source, monitor) => void (monitor.didDrop() || onDrop(source)),
+    }),
+    [inventory.type]
   );
+  const part = inventory.maxWeight ? weight / inventory.maxWeight : 0;
   return (
-    <section className={`glass glass-sheet ${fade.replace('fade', 'more')}`} style={{ pointerEvents: isBusy ? 'none' : 'auto' }}>
-      <header className="glass-head">
-        <div className="glass-heading">
-          {tabs ?? <h1>{title}</h1>}
-          <div className="glass-sub">{sub}</div>
+    <section ref={(el) => void drop(el)} className={`inv-other${isOver ? ' over' : ''}`}>
+      <header>
+        <div className="inv-other-head">
+          <h2 className="jm-title">{text.title}</h2>
+          {!!inventory.maxWeight && <span className="jm-soft">{part >= 0.9 && 'Majdnem tele, '}{formatKg(weight)} / {formatKg(inventory.maxWeight)} kg</span>}
         </div>
-        <Weight inventory={inventory} />
+        {text.plate || (!inventory.maxWeight && text.subtitle) ? <div className="jm-soft">{text.plate || text.subtitle}</div> : null}
+        {!!inventory.maxWeight && <Progress value={part} tone={part >= 0.9 ? 'bad' : undefined} />}
       </header>
-      {own && <div className="glass-grid hotbar">{inventory.items.slice(0, HOTBAR).map(place)}</div>}
-      <div className={`glass-scroll ${own ? 'under' : ''}`} ref={box}>
-        <div className="glass-grid">{(own ? inventory.items.slice(HOTBAR) : inventory.items).map(place)}</div>
-      </div>
-      <svg className="glass-more" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M5 9l7 7 7-7" />
-      </svg>
+      <Shelf of={inventory} className={wide ? 'rows' : 'cards'}>
+        {wide && <div className="inv-rows"><Places inventory={inventory} slots={filled} look="wide" onTake={onTake} /></div>}
+        <div className="inv-cards"><Places inventory={inventory} slots={wide ? inventory.items.filter((slot) => !isSlotWithItem(slot)) : inventory.items} look="cell" /></div>
+      </Shelf>
     </section>
   );
 }
 
-/** Only while something is dragged out of the pockets and no other inventory is open. */
+/** No other inventory: a place on the ground. It is always there, and stands out while something is dragged. */
 function Ground() {
-  const dragged = useDragLayer((monitor) => (monitor.isDragging() ? (monitor.getItem() as DragSource | null) : null));
+  const dragging = useDragLayer((monitor) => monitor.isDragging());
   const [{ isOver }, drop] = useDrop<DragSource, void, { isOver: boolean }>(() => ({
     accept: 'SLOT',
     collect: (monitor) => ({ isOver: monitor.isOver() }),
     drop: (source) => onDrop(source),
   }));
-  const image = dragged?.image?.replace(/^url\(["']?|["']?\)$/g, '');
   return (
-    <div ref={(el) => void drop(el)} className={`glass-ground ${dragged ? 'up' : ''} ${isOver ? 'over' : ''}`} aria-hidden={!dragged}>
-      {image && <GlassPicture url={image} />}
-      <h2>Földre</h2>
-      <span>Ide ejtve eldobod</span>
-    </div>
+    <section ref={(el) => void drop(el)} className={`inv-ground${dragging ? ' up' : ''}${isOver ? ' over' : ''}`}>
+      <Icon name="down" />
+      <h2 className="jm-title">Földre</h2>
+      <span className="jm-soft">Ide húzva leteszed</span>
+    </section>
   );
 }
 
-/** Tabs instead of the second sheet on a narrow screen. A tab is a drop target too; held over it for a moment
+/** Tabs instead of the second column on a narrow screen. A tab is a drop target too; held over it for a moment
  * it opens, so the item can be put on an exact place there. */
 function Tab({ inventory, name, active, onPick }: { inventory: Inventory; name: string; active: boolean; onPick: () => void }) {
   const [{ isOver }, drop] = useDrop<DragSource, void, { isOver: boolean }>(
@@ -147,152 +165,227 @@ function Tab({ inventory, name, active, onPick }: { inventory: Inventory; name: 
     return () => window.clearTimeout(timer);
   }, [isOver]);
   return (
-    <button ref={(el) => void drop(el)} className={`glass-tab ${active ? 'on' : ''} ${isOver ? 'over' : ''}`} aria-pressed={active} onClick={onPick}>
+    <button ref={(el) => void drop(el)} className={`${active ? 'on' : ''} ${isOver ? 'over' : ''}`} aria-pressed={active} onClick={onPick}>
       {name}
     </button>
   );
 }
 
-function Key({ k, main, onClick, children }: { k: string; main?: boolean; onClick: () => void; children: React.ReactNode }) {
+/** Money in the pockets, as its own card next to the chosen thing. A click chooses it in its place. */
+function Money({ name, inventory }: { name: 'money' | 'black_money'; inventory: Inventory }) {
+  const slot = inventory.items.find((one) => one.name === name && isSlotWithItem(one));
+  const sum = useRolling(inventory.items.reduce((all, one) => (one.name === name ? all + (one.count ?? 0) : all), 0));
   return (
-    <button className={`glass-btn ${main ? 'main' : ''}`} onClick={onClick}>
-      {children}
-      <span className="glass-cap">{k}</span>
-    </button>
+    <div className="inv-money" onClick={() => slot && selection.set({ inventory: inventory.type, slot: slot.slot })}>
+      <Card kind="money" look="large">
+        <Picture item={name} large />
+        <span className="jm-tag">{name === 'money' ? 'Készpénz' : 'Piszkos pénz'}</span>
+        <b className="jm-title">{formatMoney(Math.round(sum))}</b>
+      </Card>
+    </div>
   );
 }
 
-const LebegoInventory: React.FC = () => {
+function Body({ layout }: { layout: 'full' | 'plain' | 'flat' | 'tabs' }) {
   const left = useAppSelector(selectLeftInventory);
   const right = useAppSelector(selectRightInventory);
+  const isBusy = useAppSelector((state) => state.inventory.isBusy);
   const itemAmount = useAppSelector(selectItemAmount);
   const additional = useAppSelector((state) => state.inventory.additionalMetadata) as { metadata: string; value: string }[];
   const dispatch = useAppDispatch();
+  const character = useCharacter();
   const chosen = useSelection();
   const pointed = usePointing();
-  const narrow = useNarrow();
   const [tab, setTab] = useState<'left' | 'right'>('left');
+  const root = useRef<HTMLDivElement>(null);
+  const [big, shake] = useShake<HTMLDivElement>();
+  useOrder(root);
 
   // ox_inventory always sends a right inventory; an empty "new drop" is only the ground.
   const hasRight = !!right && right.type !== '' && right.id !== '';
   const alone = !hasRight || (right.type === 'newdrop' && !right.items.some((slot) => isSlotWithItem(slot)));
-  const rightText = panelText(right, 'right');
   const ground = right.type === 'newdrop' || right.type === 'drop';
 
   useEffect(() => {
     setTab(hasRight && right.type !== 'newdrop' ? 'right' : 'left');
   }, [right.id, right.type, hasRight]);
 
-  // The bar and the keys: the item under the mouse, otherwise the chosen one.
+  // The large card and the keys: the item under the mouse, otherwise the chosen one.
   const find = (at: typeof chosen) => {
     const inventory = !at ? null : at.inventory === left.type ? left : at.inventory === right.type ? right : null;
     const slot = inventory?.items[at!.slot - 1];
-    return inventory && slot && isSlotWithItem(slot) ? { inventory, item: slot as SlotWithItem } : null;
+    return inventory && slot && isSlotWithItem(slot) ? { inventory, item: slot as Priced } : null;
   };
   const picked = find(pointed) ?? find(chosen);
   const item = picked?.item ?? null;
   const fromPlayer = !!picked && picked.inventory === left;
   const takeOnly = TAKE_ONLY.has(right.type);
-  const allowed = !!item && canPurchaseItem(item, { type: right.type, groups: right.groups }) && canCraftItem(item, right.type);
-  const canTake = !!item && !fromPlayer && takeOnly && allowed;
+  const why = item && !fromPlayer ? whyNot(item, right.type) : '';
   const canMove = !!item && hasRight && !takeOnly;
+  const free = item && fromPlayer ? left.items.find((slot) => slot.slot > HOTBAR && slot.name === undefined) ?? left.items.find((slot) => slot.name === undefined) : undefined;
+  const canHalve = !!item && item.count > 1 && !!free;
 
   const use = () => item && fromPlayer && onUse(item);
   const give = () => item && fromPlayer && onGive(item);
   const move = () => item && canMove && onDrop({ item, inventory: picked!.inventory.type });
-  const take = () => item && canTake && takeOut({ inventory: picked!.inventory.type, item: { name: item.name, slot: item.slot } } as DragSource);
+  const take = (one: SlotWithItem) => {
+    if (!takeOnly) return onDrop({ item: one, inventory: right.type });
+    if (whyNot(one, right.type)) { play('ui_error'); shake(); return; }
+    takeOut({ inventory: right.type, item: { name: one.name, slot: one.slot } } as DragSource);
+  };
+  // Half of it to a free place of the pockets: the same move as a drag with Shift.
+  const halve = () => {
+    if (!item || !canHalve) return;
+    const amount = store.getState().inventory.itemAmount;
+    dispatch(setItemAmount(Math.floor(item.count / 2)));
+    onDrop({ item, inventory: left.type }, { inventory: left.type, item: { slot: free!.slot } });
+    dispatch(setItemAmount(amount));
+  };
 
-  // E uses (in a shop buys, on a bench crafts), G gives, F moves to the other side; X puts it on the ground.
+  // E uses (in a shop buys, on a bench crafts), G gives, F moves to the other side, X puts it on the ground, H halves it.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if ((event.target as HTMLElement)?.tagName === 'INPUT' || event.repeat) return;
+      if ((event.target as HTMLElement)?.tagName === 'INPUT' || event.repeat || !item) return;
       const key = event.key.toLowerCase();
-      if (key === 'e') canTake ? take() : use();
+      if (key === 'e') fromPlayer ? use() : takeOnly && take(item);
       else if (key === 'g') give();
+      else if (key === 'h') halve();
       else if (key === 'f' || (key === 'x' && ground && fromPlayer)) move();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  // Everything the details bubble of the other style says is in the bar.
+  // What it is, on the large card.
   const facts: string[] = [];
-  let why = '';
+  let text = '', value: React.ReactNode = '';
   if (item) {
-    const text = String(item.metadata?.description || Items[item.name]?.description || '').replace(/[*_`#]/g, '').split('\n')[0].trim();
-    if (text) facts.push(text.replace(/\.$/, ''));
+    const store_ = !fromPlayer && takeOnly;
+    text = String(item.metadata?.description || Items[item.name]?.description || '').replace(/[*_`#]/g, '').split('\n')[0].trim();
     if (right.type === InventoryType.CRAFTING && !fromPlayer && item.ingredients) {
       const parts = Object.entries(item.ingredients).map(([name, need]) => ingredientStatus(name, need));
-      facts.push(`Kell hozzá: ${parts.map((part) => (part.need >= 1 ? `${part.label} ${formatCount(part.have)}/${formatCount(part.need)}` : part.label)).join(', ')}`);
-      if (parts.some((part) => !part.ok)) why = `Hiányzik: ${parts.filter((part) => !part.ok).map((part) => part.label).join(', ')}`;
+      text = `Kell hozzá: ${parts.map((part) => (part.need >= 1 ? `${part.label} ${formatCount(part.have)}/${formatCount(part.need)}` : part.label)).join(', ')}.${parts.some((part) => !part.ok) ? ` Hiányzik: ${parts.filter((part) => !part.ok).map((part) => part.label).join(', ')}.` : ''}`;
     }
-    if (item.count > 1 && !isMoneyItem(item.name) && (fromPlayer || !takeOnly)) facts.push(`${formatCount(item.count)} db`);
-    if (isMoneyItem(item.name) && item.count) facts.push(formatMoney(item.count));
+    const wear = item.durability !== undefined && !store_ ? `${Math.round(item.durability)}%` : '';
+    if (store_) value = right.type === InventoryType.SHOP ? <Price item={item} /> : why ? 'Hiányos' : 'Elkészíthető';
+    else value = isMoneyItem(item.name) ? formatMoney(item.count) : wear || <>{formatCount(item.count)} <small>db</small></>;
+    if (wear) facts.push(`${formatCount(item.count)} darab`);
     if (item.weight) facts.push(formatWeight(item.weight));
-    if (item.durability !== undefined && (fromPlayer || !takeOnly)) facts.push(`${Math.round(item.durability)}% állapot`);
+    if (wear) facts.push('állapot');
+    if (wear) facts.unshift(facts.pop()!); // "állapot, 2 darab, 2,4 kg": what the large number is comes first
     if (item.metadata?.ammo !== undefined) facts.push(`${item.metadata.ammo} lőszer benne`);
-    if (item.metadata?.serial) facts.push(`Sorozatszám: ${item.metadata.serial}`);
+    if (item.metadata?.serial) facts.push(`sorozatszám: ${item.metadata.serial}`);
     for (const extra of additional) if (item.metadata?.[extra.metadata]) facts.push(`${extra.value}: ${item.metadata[extra.metadata]}`);
-    if (!fromPlayer && right.type === InventoryType.SHOP && !allowed) why = item.count === 0 ? 'Elfogyott' : 'Ehhez magasabb rang kell';
+    if (store_ && item.currency === 'black_money') facts.unshift('piszkos pénzért');
+    if (why === 'Elfogyott') facts.unshift('Elfogyott');
+    if (why === 'Rang kell') facts.unshift('Ehhez magasabb rang kell');
   }
 
-  const ownSub = [left.label, left.id !== '' && `ID ${left.id}`].filter(Boolean).join(' · ');
-  const otherSub = rightText.plate || rightText.subtitle || '';
-  const tabs = narrow && !alone && (
-    <div className="glass-tabs">
-      <Tab inventory={left} name="Zsebek" active={tab === 'left'} onPick={() => setTab('left')} />
-      <Tab inventory={right} name={rightText.title} active={tab === 'right'} onPick={() => setTab('right')} />
+  const weight = useRolling(weightOf(left));
+  const part = left.maxWeight ? weightOf(left) / left.maxWeight : 0;
+  const taken = useMemo(() => left.items.filter((slot) => isSlotWithItem(slot)).length, [left.items]);
+  const cash = useMemo(() => left.items.reduce((sum, slot) => (slot.name === 'money' ? sum + (slot.count ?? 0) : sum), 0), [left.items]);
+  const dirty = left.items.some((slot) => slot.name === 'black_money');
+  const tabs = layout === 'tabs' && !alone;
+  const showLeft = !tabs || tab === 'left';
+  const pick = (next: 'left' | 'right') => {
+    if (next !== tab) play(next === 'right' ? 'ui_tab_next' : 'ui_tab_prev');
+    setTab(next);
+  };
+
+  const large = (
+    <div className="inv-band">
+      <div className={`inv-big${item ? '' : ' none'}`} ref={big}>
+        <Card kind={item ? kindOf(item.name) : 'plain'} look="large">
+          {item ? (
+            <>
+              <Picture item={item} large />
+              <span className="jm-tag">{why && <Icon name="lock" />}{itemLabel(item)}</span>
+              <div className="inv-what">
+                <b className="jm-title">{value}</b>
+                {text && <p>{text}</p>}
+              </div>
+              <div className="jm-soft">{facts.join(', ')}</div>
+              <div className="inv-actions">
+                {fromPlayer && <Button main k="E" onClick={use}>Használom</Button>}
+                {!fromPlayer && takeOnly && <Button main k="E" disabled={!!why} onClick={() => take(item)}>{right.type === InventoryType.SHOP ? 'Megveszem' : 'Elkészítem'}</Button>}
+                {!fromPlayer && canMove && <Button main k="F" onClick={move}>Elveszem</Button>}
+                {fromPlayer && <Button k="G" onClick={give}>Átadom</Button>}
+                {fromPlayer && canMove && <Button k={ground ? 'X' : 'F'} onClick={move}>{ground ? 'Eldobom' : 'Átteszem'}</Button>}
+                {canHalve && <Button k="H" title="A felét egy üres rekeszbe teszem" onClick={halve}>Felezem</Button>}
+                <input
+                  className="inv-amount"
+                  inputMode="numeric"
+                  aria-label="Mennyiség"
+                  title="Mennyiség"
+                  value={itemAmount > 0 ? itemAmount.toLocaleString('hu-HU') : ''}
+                  placeholder={takeOnly && !fromPlayer ? '1 db' : 'mind'}
+                  onChange={(event) => dispatch(setItemAmount(parseInt(event.target.value.replace(/\D/g, ''), 10) || 0))}
+                />
+              </div>
+            </>
+          ) : (
+            <p className="inv-help">Kattints egy tárgyra, vagy húzd át egy másik helyre.</p>
+          )}
+        </Card>
+      </div>
+      <div className="inv-purse">
+        <Money name="money" inventory={left} />
+        {dirty && <Money name="black_money" inventory={left} />}
+      </div>
     </div>
   );
-  const showLeft = alone || !narrow || tab === 'left';
-  const showRight = !alone && (!narrow || tab === 'right');
 
   return (
-    <div className={`glass-screen ${alone ? 'alone' : ''} ${narrow ? 'narrow' : ''}`}>
-      <button className="glass-close" onClick={() => fetchNui('exit')}>
-        <span className="glass-cap">Esc</span>
-        Bezárás
-      </button>
+    <Window className={`inv ${layout}${isBusy ? ' busy' : ''}`}>
+      <div ref={root} className="inv-in">
+        <header className="inv-head">
+          <div className="inv-who">
+            <h1 className="jm-title">{left.label || 'Zsebek'}</h1>
+            {left.id !== '' && <span className="jm-soft">ID {left.id}</span>}
+          </div>
+          <div className="inv-stats">
+            <Stat sign={part >= 0.9 ? 'alert' : 'bag'} tone={part >= 0.9 ? 'bad' : 'warm'} value={<>{formatKg(Math.round(weight / 100) * 100)} / {formatKg(left.maxWeight ?? 0)} <small>kg</small></>} label={part >= 0.9 ? 'Majdnem tele' : 'Nálad lévő súly'} />
+            <Stat sign="grid" value={`${taken} / ${left.slots}`} label="Betelt hely" />
+          </div>
+          <div className="inv-right">
+            <Stat sign="cash" tone="ok" value={formatMoney(cash)} />
+            <button type="button" aria-label="Bezárás" onClick={() => fetchNui('exit')}><Key>Esc</Key></button>
+          </div>
+        </header>
 
-      <div className="glass-sheets">
-        {showLeft && <Sheet inventory={left} own title="Zsebek" sub={ownSub} tabs={tabs || undefined} />}
-        {showRight && <Sheet inventory={right} own={false} title={rightText.title} sub={otherSub} tabs={tabs || undefined} />}
-        {alone && hasRight && <Ground />}
-      </div>
-
-      <div className="glass glass-bar">
-        {item ? (
-          <>
-            <GlassPicture url={getItemUrl(item)} />
-            <div className="glass-about">
-              <h2>{itemLabel(item)}</h2>
-              <p className="num">
-                {why && <strong>{why}. </strong>}
-                {facts.join(' · ')}
-              </p>
-            </div>
-          </>
-        ) : (
-          <p className="glass-help">Kattints egy tárgyra, vagy húzd át egy másik helyre.</p>
+        {character.kind !== 'none' && layout === 'full' && (
+          <div className="inv-figure">{character.kind === 'picture' && <img className="jm-figure" src={character.url} alt="" />}</div>
         )}
-        <div className="glass-actions">
-          {fromPlayer && <Key k="E" main onClick={use}>Használat</Key>}
-          {canTake && <Key k="E" main onClick={take}>{right.type === InventoryType.SHOP ? 'Vásárlás' : 'Elkészítés'}</Key>}
-          {fromPlayer && <Key k="G" onClick={give}>Átadás</Key>}
-          {canMove && <Key k={fromPlayer && ground ? 'X' : 'F'} main={!fromPlayer} onClick={move}>{fromPlayer ? (ground ? 'Eldobás' : 'Áttevés') : 'Zsebbe'}</Key>}
-          <label className="glass-amount">
-            <span>Mennyiség</span>
-            <input
-              className="num"
-              inputMode="numeric"
-              value={itemAmount > 0 ? itemAmount.toLocaleString('hu-HU') : ''}
-              placeholder={takeOnly && !fromPlayer ? '1' : 'mind'}
-              onChange={(event) => dispatch(setItemAmount(parseInt(event.target.value.replace(/\D/g, ''), 10) || 0))}
-            />
-          </label>
-        </div>
+        {layout !== 'full' && layout !== 'plain' && large}
+        {tabs && (
+          <nav className="jm-tabs">
+            <Tab inventory={left} name="Zsebek" active={tab === 'left'} onPick={() => pick('left')} />
+            <Tab inventory={right} name={panelText(right, 'right').title} active={tab === 'right'} onPick={() => pick('right')} />
+          </nav>
+        )}
+        <Turn at={tabs && tab === 'right' ? 1 : 0} className="inv-columns">
+          {showLeft && (
+            <section className="inv-own">
+              {(layout === 'full' || layout === 'plain') && large}
+              <Shelf of={left} className="cards"><div className="inv-cards"><Places inventory={left} slots={left.items.slice(HOTBAR)} look="cell" /></div></Shelf>
+            </section>
+          )}
+          {!alone && (!tabs || tab === 'right') && <Other inventory={right} onTake={take} tabs={tabs} />}
+          {alone && hasRight && layout !== 'tabs' && <Ground />}
+        </Turn>
+        <div className="jm-bar inv-hotbar"><Places inventory={left} slots={left.items.slice(0, HOTBAR)} look="bar" /></div>
       </div>
-    </div>
+    </Window>
+  );
+}
+
+const LebegoInventory: React.FC<{ open: boolean }> = ({ open }) => {
+  const layout = useLayout(useCharacter().kind !== 'none');
+  return (
+    <Screen open={open} onGone={clearLebegoSelection} size={[...SIZES[layout]]}>
+      <Body layout={layout} />
+    </Screen>
   );
 };
 

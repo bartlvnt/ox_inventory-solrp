@@ -31,7 +31,7 @@ const App: React.FC = () => {
     for (const name in items) Items[name] = withHungarianLabel(name, items[name]);
 
     setImagePath(imagepath);
-    setScreenBlur(screenblur); // SolRP: the glass is darker when the game does not blur behind it
+    setScreenBlur(screenblur); // SolRP: the veil is darker when the game does not blur behind it
     dispatch(setupInventory({ leftInventory }));
   });
 
