@@ -1,6 +1,6 @@
 # ox_inventory – SolRP felület
 
-Az [overextended/ox_inventory](https://github.com/overextended/ox_inventory) v2.48.3 kiadása, a SolRP kinézetével. **Csak a `web/` mappa változott.** A Lua és a leltár logikája (húzás, súly, a szervernek küldött üzenetek) az eredeti. A kinézet a SolRP szerver repójának `design/` mappáját követi (`DESIGN.md`, `tokens.css`, `mockups/leltar.html`).
+Az [overextended/ox_inventory](https://github.com/overextended/ox_inventory) v2.48.3 kiadása, a SolRP kinézetével. A felület (`web/`) és az adatfájlok (`data/items.lua`, `data/shops.lua`, a fegyvernevek a `data/weapons.lua`-ban) a mieink; a `client.lua`-ban két kis változás van. A leltár logikája (húzás, súly, a szervernek küldött üzenetek) az eredeti. A kinézet a SolRP szerver repójának `design/` mappáját követi (`DESIGN.md`, `tokens.css`, `mockups/leltar.html`).
 
 ## Mi változott
 
@@ -51,28 +51,27 @@ A `web/dev/` mappa (háttér, a mockup tárgyképei, képernyőképek a `dev/kep
 
 ## Telepítés a szerverre
 
-1. A szerveren a hivatalos `ox_inventory` v2.48.3 kiadás fut (ellenőrzés: az `fxmanifest.lua` `version` sora).
-2. Build: `cd web && npx bun@1 install --frozen-lockfile && npx bun@1 run build`. Az eredmény a `web/build/` mappában lesz.
-3. A szerveren az `ox_inventory/web/build/` tartalmát cseréld le erre (Windowson: `robocopy web\build <ox_inventory>\web\build /MIR`). A `web/images/` mappához nem nyúlunk. Az `fxmanifest.lua`-t és a `solrp/style_bridge.lua`-t is másold át (stílus).
-4. A teljes szerver újraindítása. Ha nem jó, a hivatalos zip `web/build/` mappája visszaállítja a gyári felületet.
+A szerver repójának telepítője másolja fel (`tools/telepit.ps1`, leírás: `docs/ox_lib-telepites.md` ugyanott): ellenőrzi a gyári verziót (v2.48.3), ment, és átviszi, amit ez a fork megváltoztatott. A `web/build` készen van a repóban, a szerverre nem kell Node; változtatás után `npm run build`, és a `web/build`-et is commitold. A tárgyképeket (`web/images`) és a `data/` három fájlját is viszi. Vissza: ugyanaz a script `-Vissza` kapcsolóval.
 
 ## Upstream frissítés átvétele
 
 ```sh
 git fetch upstream --tags
-git checkout solrp
-git rebase --onto vX.Y.Z v2.48.3 solrp   # vX.Y.Z: az új hivatalos kiadás
+git checkout premium-ui
+git rebase --onto vX.Y.Z v2.48.3  premium-ui   # vX.Y.Z: az új hivatalos kiadás
 ```
 
 - Ütközés akkor lehet, ha az új kiadás ugyanazt a felületfájlt módosította, mint mi. Ilyenkor a gyári változást kézzel átvesszük.
 - Utána ellenőrizd, hogy a NUI-üzenetek alakja (`client.lua`, `modules/` → `src/typings/`) nem változott-e.
 - Írd át ebben a README-ben az alapverziót, és a szerver `CLAUDE.md`-jében az ox_inventory verzióját.
 
-## Magyar tárgynevek (Shadow-teszt 1., 16. pont)
+## Tárgyak, boltok, nevek
 
-A szerver tárgylistája (`data/items.lua`, a Qbox-receptből) nincs ebben a forkban, mert csak a `web/build` kerül fel. Ezért a felület név szerint magyarra fordítja a gyakori Qbox-tárgyakat (`src/solrp/labels.ts`): `money` → Készpénz, `phone` → Telefon, `id_card` → Személyi igazolvány, `black_money` → Piszkos pénz, és így tovább. Ez csak a kijelzésre hat: a tárgy, a mennyiség és a használat a szerveré marad. Amit a lista nem ismer, az a szerver címkéjével jelenik meg.
-
-**Végleges megoldás a Shadow-n:** ugyanezeket a címkéket a szerver `ox_inventory/data/items.lua`-jába is be kell írni (a `label = '...'` sorokba), mert az ox_lib értesítései és a szerveroldali üzenetek onnan veszik a nevet.
+- **`data/items.lua`: a SolRP tárgylistája**, magyar nevekkel. Minden tárgy mellett ott van, melyik resource használja. A gyári minta és a Qbox-recept listája helyére lép.
+- **`data/shops.lua`:** a `General`, `Liquor`, `YouTool`, `Ammunation` és `BlackMarketArms` kikerült, ezeket a `szn_shops` és a `szn_robbery` váltja ki. A `PoliceArmoury` maradt, civil fegyverengedély nélkül, bilinccsel és bizonyítéktasakkal.
+- **`src/solrp/labels.ts`** ugyanazokat a neveket adja a felületen, így egy visszakerült angol lista mellett is magyar marad. A `\u00ad` jel azt mutatja, hol törhet meg egy hosszú szó.
+- **Ellenőrzés** a szerver repójából: `lua tools/items_check.lua` (megvan-e minden tárgy, a képe, és egyezik-e a neve). Minden tárgy egyszerre a böngészőben: `?demo=osszes-targy`.
+- **A rácsban nincs levágott név:** ami egy sorba nem fér, két sorba kerül, és a kép fölötte kicsit kisebb. A pénz jelvénye nem lóg a képre, 1,3×-os méretnél sem.
 
 ## Shadow-teszt 1., 17. pont: egymásra csúszó feliratok
 
