@@ -14,6 +14,12 @@
   /* One Lebegő reference pixel (1600x900 canvas) = 0.8 of a 1280x720 mockup pixel. */
   --lpx: calc(var(--mpx) * 0.8);
 
+  /* The small plates over the running game: the Játékmenü's (DESIGN.md 11.12). */
+  --color-plate: var(--jm-plate);
+  --shadow-plate: var(--jm-plate-shadow);
+  --shadow-plate-on: 0 calc(9 * var(--mpx)) calc(20 * var(--mpx)) rgba(0, 0, 0, 0.3), 0 0 0 max(1px, calc(0.5 * var(--mpx))) rgba(8, 6, 12, 0.35);
+  --radius-plate: calc(16 * var(--jx));
+
   /* Behind an open menu: the whole picture darker (tokens.css --shade-*; the one knob is --shade).
    * On the running game nothing of this: contour or plate (.game-line, .game-plate). */
   --leb-world: linear-gradient(var(--shade-world), var(--shade-world));

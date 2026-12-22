@@ -124,6 +124,7 @@ html {
   --color-plate-key: rgba(255, 255, 255, 0.14);     /* the key cap of a row that is not chosen */
   --color-plate-soft: rgba(255, 255, 255, 0.8);     /* a small title or label on a plate */
   --radius-plate: calc(8 * var(--mpx));             /* 12 px at 1080p */
+  --jx: calc(var(--mpx) / 1.5);                     /* one px at 1080p, with the player's interface size in it (DESIGN.md 11.) */
   /* Meters: the EMPTY part is dark and the full part white, so it reads in front of snow how full it is; a
      light line inside shows the empty part at night, a dark rim outside holds it together. */
   --color-track-dark: rgba(8, 6, 12, 0.6);
@@ -246,6 +247,15 @@ html {
   --jm-set-on: linear-gradient(180deg, rgba(92, 42, 52, 0.62), rgba(74, 36, 46, 0.72)); --jm-set-at: linear-gradient(180deg, rgba(112, 50, 62, 0.95), rgba(140, 58, 74, 0.95));
   --jm-switch: #c2643c; --jm-dot: #ff9a66;
   --jm-field: rgba(10, 8, 14, 0.62); --jm-paper: #f6f4f1;   /* a field to write in; the white search field */
+  /* What comes up over the running game (DESIGN.md 11.12): a notice, a key prompt, a row. */
+  --jm-plate: rgba(21, 17, 28, 0.92);
+  --jm-plate-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 calc(9 * var(--mpx)) calc(20 * var(--mpx)) rgba(0, 0, 0, 0.3);
+  --jm-key-line: inset 0 0 0 1px rgba(255, 255, 255, 0.34);   /* a key cap that is not the main one */
+  --jm-map-edge: inset 0 0 0 max(1px, calc(1.35 * var(--mpx))) rgba(255, 255, 255, 0.3), 0 0 0 calc(4 * var(--mpx)) rgba(14, 11, 19, 0.55);
+  --jm-dead: radial-gradient(ellipse 57% 70% at 50% 46%, rgba(70, 10, 22, 0.62), rgba(34, 5, 13, 0.86));   /* lying on the ground */
+  --jm-dead-word: #ff8a8a; --jm-dead-line: #ff6a6a;
+  --jm-help: radial-gradient(52% 170% at 0% 0%, rgba(47, 211, 184, 0.42), transparent 80%), #161219;   /* help knows about you */
+  --jm-say: #ffc08a; --jm-act: #d8a8ff; --jm-news: #8fd0e8; --jm-law: #8dbbff; --jm-care: #7fe0cd;   /* chat: who speaks or which channel; the word always says it too */
   --jm-avatar: linear-gradient(150deg, #4a4260, #2a2438);
   /* Kinds of items: the color, the same one deep enough for small white text, and the dark it runs into. */
   --jm-cat-health: #e0364e; --jm-cat-health-deep: #ce3248; --jm-cat-health-dark: #231a26;

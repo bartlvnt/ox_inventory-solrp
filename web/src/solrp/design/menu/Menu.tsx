@@ -135,7 +135,7 @@ export function Turn({ at, className, children }: { at: number; className?: stri
 // --- Keyboard and controller ----------------------------------------------------------------------------------------------
 
 const TYPED = 'textarea, input:not([type="range"])';
-const STEPS = `button:not(:disabled), input:not(:disabled), textarea:not(:disabled)`;
+const STEPS = `button:not(:disabled), input:not(:disabled), textarea:not(:disabled), [data-step]`; // data-step: something to read, with tabIndex 0, so that a long list moves without a mouse
 
 /**
  * The arrows go from one button to the nearest in that direction, Enter presses it; a controller sends the same steps as
@@ -146,7 +146,9 @@ export function useSteps(root: RefObject<HTMLElement | null>, { onStep, onTurn }
   calls.current = { onStep, onTurn };
   useEffect(() => {
     const go = (step: string) => {
-      const all = [...(root.current?.querySelectorAll<HTMLElement>(STEPS) ?? [])].filter((el) => el.offsetParent && el.tabIndex >= 0);
+      // While a question is open, only its buttons are there.
+      const box = document.querySelector<HTMLElement>('.jm-ask') ?? root.current;
+      const all = [...(box?.querySelectorAll<HTMLElement>(STEPS) ?? [])].filter((el) => el.offsetParent && el.tabIndex >= 0);
       const now = all.includes(document.activeElement as HTMLElement) ? (document.activeElement as HTMLElement) : null;
       const at = now?.getBoundingClientRect();
       let best = now ? null : all.find((el) => el.hasAttribute('data-first')) ?? all[0], least = Infinity;
@@ -205,7 +207,7 @@ export function useBack(on: boolean, back: () => void) {
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || (event.target as Element | null)?.closest?.(TYPED)) return;
       event.stopImmediatePropagation();
-      call.current();
+      if (!event.repeat) call.current(); // held down it goes back one step, not all of them
     };
     window.addEventListener('keydown', onKey, { capture: true });
     return () => window.removeEventListener('keydown', onKey, { capture: true });
