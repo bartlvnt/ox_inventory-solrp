@@ -15,20 +15,20 @@ import { closeTooltip, openTooltip } from '../../store/tooltip';
 import { openContextMenu } from '../../store/contextMenu';
 import { useMergeRefs } from '@floating-ui/react';
 import { formatCount, formatMoney, isMoneyItem } from '../../solrp/format';
-import { selection, useIsSelected } from '../../solrp/selection';
-import { ShelfItem } from '../../solrp/lebego/ShelfItem';
+import { pointing, selection, useIsSelected } from '../../solrp/selection';
+import { GlassItem } from '../../solrp/lebego/GlassItem';
 
 interface SlotProps {
   inventoryId: Inventory['id'];
   inventoryType: Inventory['type'];
   inventoryGroups: Inventory['groups'];
   item: Slot;
-  /** SolRP "Lebegő": the item stands on a shelf (solrp/lebego/ShelfItem.tsx), with no tile. */
-  shelf?: boolean;
+  /** SolRP "Lebegő": a place on a sheet of glass (solrp/lebego/GlassItem.tsx). */
+  glass?: boolean;
 }
 
 const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> = (
-  { item, inventoryId, inventoryType, inventoryGroups, shelf },
+  { item, inventoryId, inventoryType, inventoryGroups, glass },
   ref
 ) => {
   const manager = useDragDropManager();
@@ -126,7 +126,7 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
   };
 
   const refs = useMergeRefs([connectRef, ref]);
-  // SolRP "Lebegő": the pointed or clicked item gets the glow and the row at the bottom.
+  // SolRP "Lebegő": the clicked item gets the white frame and the bar at the bottom.
   const selected = useIsSelected(inventoryType, item.slot);
   const select = () => isSlotWithItem(item) && selection.set({ inventory: inventoryType, slot: item.slot });
 
@@ -136,9 +136,26 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
   const ownId = useAppSelector((state) => state.inventory.leftInventory.id);
   const hotkey = inventoryType === 'player' && inventoryId === ownId && item.slot <= 5;
 
+  if (glass) {
+    const filled = isSlotWithItem(item);
+    const here = { inventory: inventoryType, slot: item.slot };
+    return (
+      <div
+        ref={refs}
+        onContextMenu={handleContext}
+        onClick={handleClick}
+        onMouseDown={select}
+        // While something is being dragged, the bar stays with the dragged item (DragPreview.tsx sets the class).
+        onMouseEnter={() => filled && !document.body.classList.contains('inv-dragging') && pointing.set(here)}
+        onMouseLeave={() => pointing.set(null)}
+        className={`glass-slot ${isOver ? 'over' : ''} ${filled ? 'filled' : ''} ${locked ? 'locked' : ''} ${selected ? 'on' : ''} ${isDragging ? 'away' : ''}`}
+      >
+        <GlassItem item={item} shop={inventoryType === 'shop'} hotkey={hotkey} />
+      </div>
+    );
+  }
+
   const showTooltip = () => {
-    // While something is being dragged, the chosen item stays the dragged one (DragPreview.tsx sets the class).
-    if (shelf && document.body.classList.contains('inv-dragging')) return;
     select();
     timerRef.current = window.setTimeout(() => {
       dispatch(openTooltip({ item: item as SlotWithItem, inventoryType }));
@@ -151,22 +168,6 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
       timerRef.current = null;
     }
   };
-
-  if (shelf) {
-    const filled = isSlotWithItem(item);
-    return (
-      <div
-        ref={refs}
-        onContextMenu={handleContext}
-        onClick={handleClick}
-        onMouseEnter={filled ? showTooltip : undefined}
-        onMouseLeave={filled ? hideTooltip : undefined}
-        className={`shelf-slot ${isOver ? 'over' : ''} ${filled ? 'filled' : ''} ${locked ? 'locked' : ''} ${selected ? 'on' : ''} ${isDragging ? 'away' : ''}`}
-      >
-        <ShelfItem item={item} shop={inventoryType === 'shop'} hotkey={hotkey} />
-      </div>
-    );
-  }
 
   // SolRP slot (design/mockups/leltar.html ".it"): a tile with the item picture, the count in
   // the top-right corner, the name along the bottom; under the mouse or as a drop target the

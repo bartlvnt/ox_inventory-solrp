@@ -37,6 +37,15 @@ const ITEMS: Record<string, ItemData> = {
   firstaid: item('firstaid', 'Elsősegély', { description: 'Komolyabb sérülésekhez.' }),
   part_oil: item('part_oil', 'Motorolaj'),
   car_jack: item('car_jack', 'Emelő', { stack: false }),
+  WEAPON_FLASHLIGHT: item('WEAPON_FLASHLIGHT', 'Zseblámpa', { stack: false }),
+  driver_license: item('driver_license', 'Jogosítvány', { stack: false }),
+  cigarette_pack: item('cigarette_pack', 'Cigaretta'),
+  lighter: item('lighter', 'Öngyújtó', { stack: false }),
+  szn_document: item('szn_document', 'Irat'),
+  painkillers: item('painkillers', 'Fájdalomcsillapító', { description: 'Rövid időre csökkenti a fájdalmat.' }),
+  tirekit: item('tirekit', 'Gumijavító készlet'),
+  WEAPON_CROWBAR: item('WEAPON_CROWBAR', 'Feszítővas', { stack: false }),
+  szn_crate: item('szn_crate', 'Láda', { description: 'Nyisd meg a jobb gombos menüből.' }),
 };
 
 // ox_inventory's own Hungarian strings (locales/hu.json) for the parts the preview shows.
@@ -167,8 +176,11 @@ const otherPlayer: Inventory = {
   ],
 };
 
+// ?blur=0: the server switched inventory:screenblur off.
+const BLUR = new URLSearchParams(location.search).get('blur') !== '0';
+
 const withRight = (right: Inventory, left: Inventory = player) => () => {
-  send('init', { locale: LOCALE, items: ITEMS, leftInventory: left, imagepath: 'dev/items' });
+  send('init', { locale: LOCALE, items: ITEMS, leftInventory: left, imagepath: 'dev/items', screenblur: BLUR });
   send('setupInventory', { leftInventory: left, rightInventory: right });
 };
 
@@ -207,21 +219,56 @@ const gaps: Inventory = {
   ],
 };
 
+// The two pictures the design was made after (design/montazs/leltar-uveg).
+const everyday: Inventory = {
+  ...player,
+  items: [
+    { slot: 1, name: 'phone', count: 1, weight: 190 },
+    { slot: 2, name: 'radio', count: 1, weight: 400, metadata: { durability: 76, serial: 'RD-40417' } },
+    { slot: 3, name: 'bandage', count: 5, weight: 575 },
+    { slot: 4, name: 'water', count: 3, weight: 1500 },
+    { slot: 5, name: 'WEAPON_FLASHLIGHT', count: 1, weight: 125 },
+    { slot: 6, name: 'money', count: 12450, weight: 0 },
+    { slot: 7, name: 'id_card', count: 1, weight: 10 },
+    { slot: 8, name: 'driver_license', count: 1, weight: 10 },
+    { slot: 9, name: 'car_key', count: 1, weight: 50 },
+    { slot: 10, name: 'sandwich', count: 2, weight: 400 },
+    { slot: 11, name: 'cigarette_pack', count: 1, weight: 20 },
+    { slot: 12, name: 'lighter', count: 1, weight: 30 },
+    { slot: 13, name: 'lockpick', count: 2, weight: 320, metadata: { durability: 18 } },
+    { slot: 14, name: 'szn_document', count: 4, weight: 20 },
+    { slot: 15, name: 'painkillers', count: 1, weight: 50 },
+    { slot: 16, name: 'szn_crate', count: 1, weight: 2000, metadata: { label: 'Karácsonyi láda', image: 'crate_xmas', description: 'Eseményláda' } },
+  ],
+};
+const carTrunk: Inventory = {
+  ...trunk,
+  items: [
+    ...trunk.items,
+    { slot: 5, name: 'repairkit', count: 2, weight: 5000 },
+    { slot: 6, name: 'jerry_can', count: 1, weight: 5000, metadata: { durability: 40 } },
+    { slot: 7, name: 'tirekit', count: 1, weight: 2000 },
+    { slot: 8, name: 'WEAPON_CROWBAR', count: 1, weight: 2500 },
+  ],
+};
+
 const demos: Record<string, () => void> = {
+  hetkoznap: withRight(carTrunk, everyday),
+  'csak-zsebek': withRight(newdrop, everyday),
   'leltar-ures': withRight(newdrop, emptyPlayer),
   'leltar-50': withRight(newdrop, fullPlayer),
   'leltar-hezag': withRight(newdrop, gaps),
   'raktar-hosszu': withRight(longStash),
   // Item notices over the game, as Lua sends them: [slot item, locale key, count?].
   ertesites: () => {
-    send('init', { locale: LOCALE, items: ITEMS, leftInventory: player, imagepath: 'dev/items' });
+    send('init', { locale: LOCALE, items: ITEMS, leftInventory: player, imagepath: 'dev/items', screenblur: BLUR });
     const notify = (item: object, key: string, count?: number) => send('itemNotify', [item, key, count]);
     setTimeout(() => notify({ name: 'water', slot: 4, count: 2, weight: 1000 }, 'used', 1), 400);
     setTimeout(() => notify({ name: 'phone', slot: 1, count: 1, weight: 190 }, 'ui_added', 1), 700);
     setTimeout(() => notify({ name: 'lockpick', slot: 9, count: 1, weight: 160 }, 'ui_removed', 1), 1000);
   },
   gyorssav: () => {
-    send('init', { locale: LOCALE, items: ITEMS, leftInventory: hotbarPlayer, imagepath: 'dev/items' });
+    send('init', { locale: LOCALE, items: ITEMS, leftInventory: hotbarPlayer, imagepath: 'dev/items', screenblur: BLUR });
     setTimeout(() => send('toggleHotbar', {}), 1200);
   },
   csomagtarto: withRight(trunk),
@@ -235,11 +282,11 @@ const demos: Record<string, () => void> = {
   // Almost full pockets: the weight line turns red at 90%.
   'leltar-tele': () => {
     const full = { ...player, maxWeight: 13000 };
-    send('init', { locale: LOCALE, items: ITEMS, leftInventory: full, imagepath: 'dev/items' });
+    send('init', { locale: LOCALE, items: ITEMS, leftInventory: full, imagepath: 'dev/items', screenblur: BLUR });
     send('setupInventory', { leftInventory: full, rightInventory: trunk });
   },
   leltar: () => {
-    send('init', { locale: LOCALE, items: ITEMS, leftInventory: player, imagepath: 'dev/items' });
+    send('init', { locale: LOCALE, items: ITEMS, leftInventory: player, imagepath: 'dev/items', screenblur: BLUR });
     send('setupInventory', { leftInventory: player, rightInventory: trunk });
   },
 };

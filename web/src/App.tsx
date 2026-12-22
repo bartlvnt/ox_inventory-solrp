@@ -11,6 +11,7 @@ import { fetchNui } from './utils/fetchNui';
 import { useDragDropManager } from 'react-dnd';
 import KeyPress from './components/utils/KeyPress';
 import { withHungarianLabel } from './solrp/labels';
+import { setScreenBlur } from './solrp/screenblur';
 
 // SolRP: the stock English sample data is replaced by solrp/demo.ts (loaded in main.tsx).
 
@@ -23,12 +24,14 @@ const App: React.FC = () => {
     items: typeof Items;
     leftInventory: Inventory;
     imagepath: string;
-  }>('init', ({ locale, items, leftInventory, imagepath }) => {
+    screenblur?: boolean;
+  }>('init', ({ locale, items, leftInventory, imagepath, screenblur }) => {
     for (const name in locale) Locale[name] = locale[name];
     // SolRP: Hungarian names for the stock items (solrp/labels.ts).
     for (const name in items) Items[name] = withHungarianLabel(name, items[name]);
 
     setImagePath(imagepath);
+    setScreenBlur(screenblur); // SolRP: the glass is darker when the game does not blur behind it
     dispatch(setupInventory({ leftInventory }));
   });
 

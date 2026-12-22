@@ -35,10 +35,10 @@ const InventoryHotbar: React.FC = () => {
   if (lebego) {
     return (
       <SlideUp in={hotbarVisible}>
-        <div className="hotbar-shelf shelf-row game-plate">
+        <div className="hotbar-shelf game-plate">
           {items.map((item) => (
             <div className="shelf-slot" key={`hotbar-${item.slot}`}>
-              <ShelfItem item={item} shop={false} hotkey />
+              <ShelfItem item={item} />
             </div>
           ))}
         </div>

@@ -1,16 +1,15 @@
-// SolRP "Lebegő" inventory as a "Polc" (rp-szerver design/DESIGN.md 10.6): no slots, no frames. The items
-// stand in rows over the evenly darkened game. In your pockets the first shelf is the
-// hotbar (1-5). Under the shelves the chosen item: its name big, one line of facts, what the keys do.
-// The slots keep their numbers and all their behaviour (components/inventory/InventorySlot.tsx); a place
-// with nothing in it is not drawn, only marked while something is being dragged.
+// SolRP "Lebegő" inventory: sheets of glass over the game, which the game itself blurs while the inventory is
+// open (client.lua Utils.blurIn; rp-szerver design/DESIGN.md 10.7). Your pockets on the left, the other
+// inventory on the right; alone, the pockets stand in the middle, and a place to drop things on the ground comes up
+// while something is being dragged. The bar under them: the chosen item, what it is, what the keys do.
+// The slots and their drag and drop are the ones of the plain layout (components/inventory/InventorySlot.tsx).
 import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useDragLayer, useDrop } from 'react-dnd';
-import { useAppDispatch, useAppSelector } from '../../store';
+import { store, useAppDispatch, useAppSelector } from '../../store';
 import { selectItemAmount, selectLeftInventory, selectRightInventory, setItemAmount } from '../../store/inventory';
-import { DragSource, Inventory, InventoryType, Slot, SlotWithItem } from '../../typings';
-import { canCraftItem, canPurchaseItem, findAvailableSlot, getTotalWeight, isSlotWithItem } from '../../helpers';
+import { DragSource, Inventory, InventoryType, SlotWithItem } from '../../typings';
+import { canCraftItem, canPurchaseItem, findAvailableSlot, getItemUrl, getTotalWeight, isSlotWithItem } from '../../helpers';
 import { Items } from '../../store/items';
-import { store } from '../../store';
 import { onBuy } from '../../dnd/onBuy';
 import { onCraft } from '../../dnd/onCraft';
 import { onDrop } from '../../dnd/onDrop';
@@ -19,15 +18,15 @@ import { onGive } from '../../dnd/onGive';
 import { fetchNui } from '../../utils/fetchNui';
 import InventorySlot from '../../components/inventory/InventorySlot';
 import { ui } from '../design/theme/theme';
+import { ingredientStatus } from '../craft';
 import { panelText } from '../panels';
-import { formatKg, formatWeight } from '../format';
-import { selection, useSelection } from '../selection';
+import { formatCount, formatKg, formatMoney, formatWeight, isMoneyItem } from '../format';
+import { pointing, selection, usePointing, useSelection } from '../selection';
 import { useOverflowFade } from '../useOverflowFade';
+import { GlassPicture } from './GlassItem';
 import { itemLabel } from './ShelfItem';
 
-type Side = 'left' | 'right';
-
-const PER_SHELF = 5; // the hotbar is exactly the first shelf
+const HOTBAR = 5; // the first row of the pockets
 
 // Things are bought or crafted out of these, never put into them.
 const TAKE_ONLY = new Set<string>([InventoryType.SHOP, InventoryType.CRAFTING]);
@@ -44,8 +43,92 @@ function takeOut(source: DragSource) {
   else onCraft(source, target);
 }
 
-/** A tab is a drop target too: the item goes to that side. Held over it for a moment, that side opens,
- * so the item can be put on an exact place there. */
+/** Two sheets need about 930 reference pixels of width; below that (4:3 with a big interface) there are tabs. */
+function useNarrow() {
+  const scale = useSyncExternalStore(ui.subscribe, ui.get).scale;
+  const [ratio, setRatio] = useState(window.innerWidth / window.innerHeight);
+  useEffect(() => {
+    const onResize = () => setRatio(window.innerWidth / window.innerHeight);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+  return (ratio * 900) / scale < 930;
+}
+
+function Weight({ inventory }: { inventory: Inventory }) {
+  const weight = useMemo(
+    () => (inventory.maxWeight ? Math.floor(getTotalWeight(inventory.items) * 1000) / 1000 : 0),
+    [inventory.maxWeight, inventory.items]
+  );
+  if (!inventory.maxWeight) return null;
+  const part = weight / inventory.maxWeight;
+  return (
+    <div className="glass-weight num">
+      <span className={part >= 0.9 ? 'full' : ''}>
+        {part >= 0.9 && 'Majdnem tele · '}
+        <b>{formatKg(weight)}</b> / {formatKg(inventory.maxWeight)} kg
+      </span>
+      <span className="glass-meter">
+        <i className={part >= 0.9 ? 'full' : ''} style={{ transform: `scaleX(${Math.min(1, part)})` }} />
+      </span>
+    </div>
+  );
+}
+
+function Sheet({ inventory, own, title, sub, tabs }: { inventory: Inventory; own: boolean; title: string; sub: string; tabs?: React.ReactNode }) {
+  const isBusy = useAppSelector((state) => state.inventory.isBusy);
+  const box = useRef<HTMLDivElement>(null);
+  const fade = useOverflowFade(box, [inventory.id, inventory.items.length]);
+  const place = (slot: Inventory['items'][number]) => (
+    <InventorySlot
+      key={`${inventory.type}-${inventory.id}-${slot.slot}`}
+      glass
+      item={slot}
+      inventoryType={inventory.type}
+      inventoryGroups={inventory.groups}
+      inventoryId={inventory.id}
+    />
+  );
+  return (
+    <section className={`glass glass-sheet ${fade.replace('fade', 'more')}`} style={{ pointerEvents: isBusy ? 'none' : 'auto' }}>
+      <header className="glass-head">
+        <div className="glass-heading">
+          {tabs ?? <h1>{title}</h1>}
+          <div className="glass-sub">{sub}</div>
+        </div>
+        <Weight inventory={inventory} />
+      </header>
+      {own && <div className="glass-grid hotbar">{inventory.items.slice(0, HOTBAR).map(place)}</div>}
+      <div className={`glass-scroll ${own ? 'under' : ''}`} ref={box}>
+        <div className="glass-grid">{(own ? inventory.items.slice(HOTBAR) : inventory.items).map(place)}</div>
+      </div>
+      <svg className="glass-more" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 9l7 7 7-7" />
+      </svg>
+    </section>
+  );
+}
+
+/** Only while something is dragged out of the pockets and no other inventory is open. */
+function Ground() {
+  const dragged = useDragLayer((monitor) => (monitor.isDragging() ? (monitor.getItem() as DragSource | null) : null));
+  const [{ isOver }, drop] = useDrop<DragSource, void, { isOver: boolean }>(() => ({
+    accept: 'SLOT',
+    collect: (monitor) => ({ isOver: monitor.isOver() }),
+    drop: (source) => onDrop(source),
+  }));
+  const image = dragged?.image?.replace(/^url\(["']?|["']?\)$/g, '');
+  return (
+    <div ref={(el) => void drop(el)} className={`glass-ground ${dragged ? 'up' : ''} ${isOver ? 'over' : ''}`} aria-hidden={!dragged}>
+      {image && <GlassPicture url={image} />}
+      <h2>Földre</h2>
+      <span>Ide ejtve eldobod</span>
+    </div>
+  );
+}
+
+/** Tabs instead of the second sheet on a narrow screen. A tab is a drop target too; held over it for a moment
+ * it opens, so the item can be put on an exact place there. */
 function Tab({ inventory, name, active, onPick }: { inventory: Inventory; name: string; active: boolean; onPick: () => void }) {
   const [{ isOver }, drop] = useDrop<DragSource, void, { isOver: boolean }>(
     () => ({
@@ -63,68 +146,19 @@ function Tab({ inventory, name, active, onPick }: { inventory: Inventory; name: 
     const timer = window.setTimeout(() => pick.current(), 500);
     return () => window.clearTimeout(timer);
   }, [isOver]);
-
   return (
-    <button ref={(el) => void drop(el)} className={`shelf-tab ${active ? 'on' : ''} ${isOver ? 'over' : ''}`} aria-pressed={active} onClick={onPick}>
+    <button ref={(el) => void drop(el)} className={`glass-tab ${active ? 'on' : ''} ${isOver ? 'over' : ''}`} aria-pressed={active} onClick={onPick}>
       {name}
     </button>
   );
 }
 
-function Key({ k, onClick, children }: { k: string; onClick: () => void; children: React.ReactNode }) {
+function Key({ k, main, onClick, children }: { k: string; main?: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button className="shelf-key" onClick={onClick}>
-      <span className="shelf-cap">{k}</span>
+    <button className={`glass-btn ${main ? 'main' : ''}`} onClick={onClick}>
       {children}
+      <span className="glass-cap">{k}</span>
     </button>
-  );
-}
-
-function Shelves({ inventory }: { inventory: Inventory }) {
-  const isBusy = useAppSelector((state) => state.inventory.isBusy);
-  const dragging = useDragLayer((monitor) => monitor.isDragging());
-  const picked = useSelection();
-  const scale = useSyncExternalStore(ui.subscribe, ui.get).scale;
-  const box = useRef<HTMLDivElement>(null);
-
-  const filled = inventory.items.filter((slot) => isSlotWithItem(slot));
-  const last = filled.length ? Math.max(...filled.map((slot) => slot.slot)) : 0;
-  // Only the shelves in use, and one more to put things on; while dragging, every place is there.
-  const total = Math.ceil(inventory.items.length / PER_SHELF);
-  const used = Math.max(1, Math.ceil(last / PER_SHELF));
-  const count = dragging ? total : used;
-  const shelves: Slot[][] = [];
-  for (let i = 0; i < count; i++) shelves.push(inventory.items.slice(i * PER_SHELF, (i + 1) * PER_SHELF));
-
-  const fade = useOverflowFade(box, [count, inventory.id, scale]);
-  const chosen = picked?.inventory === inventory.type && filled.some((slot) => slot.slot === picked.slot);
-
-  return (
-    <div className={`shelf-window ${fade.replace('fade', 'more')}`}>
-      <div
-        ref={box}
-        className={`shelf-rows ${chosen ? 'chosen' : ''}`}
-        // At a bigger interface size fewer shelves fit; the rest scrolls.
-        style={{ ['--shelves' as string]: scale <= 1.05 ? 3 : 2, pointerEvents: isBusy ? 'none' : 'auto' }}
-      >
-        {shelves.map((slots, i) => (
-          <div className="shelf-row" key={i}>
-            {slots.map((slot) => (
-              <InventorySlot
-                key={`${inventory.type}-${inventory.id}-${slot.slot}`}
-                shelf
-                item={slot}
-                inventoryType={inventory.type}
-                inventoryGroups={inventory.groups}
-                inventoryId={inventory.id}
-              />
-            ))}
-          </div>
-        ))}
-      </div>
-      {!filled.length && !dragging && <div className="shelf-line shelf-empty">Üres</div>}
-      <svg className="shelf-more" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg>
-    </div>
   );
 }
 
@@ -132,41 +166,41 @@ const LebegoInventory: React.FC = () => {
   const left = useAppSelector(selectLeftInventory);
   const right = useAppSelector(selectRightInventory);
   const itemAmount = useAppSelector(selectItemAmount);
-  const dispatch = useAppDispatch();
-  const picked = useSelection();
   const additional = useAppSelector((state) => state.inventory.additionalMetadata) as { metadata: string; value: string }[];
+  const dispatch = useAppDispatch();
+  const chosen = useSelection();
+  const pointed = usePointing();
+  const narrow = useNarrow();
+  const [tab, setTab] = useState<'left' | 'right'>('left');
+
   // ox_inventory always sends a right inventory; an empty "new drop" is only the ground.
   const hasRight = !!right && right.type !== '' && right.id !== '';
-  const [side, setSide] = useState<Side>('left');
-  const inventory = side === 'right' && hasRight ? right : left;
+  const alone = !hasRight || (right.type === 'newdrop' && !right.items.some((slot) => isSlotWithItem(slot)));
   const rightText = panelText(right, 'right');
-
-  // A newly opened trunk or stash starts on its own tab; a plain inventory on the pockets.
-  useEffect(() => {
-    setSide(hasRight && right.type !== 'newdrop' ? 'right' : 'left');
-  }, [right.id, right.type, hasRight]);
-
-  const weight = useMemo(
-    () => (inventory.maxWeight ? Math.floor(getTotalWeight(inventory.items) * 1000) / 1000 : 0),
-    [inventory.maxWeight, inventory.items]
-  );
-  const almostFull = !!inventory.maxWeight && weight / inventory.maxWeight >= 0.9;
-
-  const pickedInventory = !picked ? null : picked.inventory === left.type ? left : picked.inventory === right.type ? right : null;
-  const pickedSlot = pickedInventory?.items[picked!.slot - 1];
-  const item = pickedSlot && isSlotWithItem(pickedSlot) ? (pickedSlot as SlotWithItem) : null;
-  const fromPlayer = !!item && pickedInventory === left;
   const ground = right.type === 'newdrop' || right.type === 'drop';
 
-  const canTake =
-    !!item && !fromPlayer && TAKE_ONLY.has(right.type) && canPurchaseItem(item, { type: right.type, groups: right.groups }) && canCraftItem(item, right.type);
-  const canMove = !!item && hasRight && !TAKE_ONLY.has(right.type);
+  useEffect(() => {
+    setTab(hasRight && right.type !== 'newdrop' ? 'right' : 'left');
+  }, [right.id, right.type, hasRight]);
 
-  const source = (): DragSource => ({ inventory: pickedInventory!.type, item: { name: item!.name, slot: item!.slot } }) as DragSource;
+  // The bar and the keys: the item under the mouse, otherwise the chosen one.
+  const find = (at: typeof chosen) => {
+    const inventory = !at ? null : at.inventory === left.type ? left : at.inventory === right.type ? right : null;
+    const slot = inventory?.items[at!.slot - 1];
+    return inventory && slot && isSlotWithItem(slot) ? { inventory, item: slot as SlotWithItem } : null;
+  };
+  const picked = find(pointed) ?? find(chosen);
+  const item = picked?.item ?? null;
+  const fromPlayer = !!picked && picked.inventory === left;
+  const takeOnly = TAKE_ONLY.has(right.type);
+  const allowed = !!item && canPurchaseItem(item, { type: right.type, groups: right.groups }) && canCraftItem(item, right.type);
+  const canTake = !!item && !fromPlayer && takeOnly && allowed;
+  const canMove = !!item && hasRight && !takeOnly;
+
   const use = () => item && fromPlayer && onUse(item);
   const give = () => item && fromPlayer && onGive(item);
-  const move = () => item && canMove && onDrop({ item, inventory: pickedInventory!.type });
-  const take = () => item && canTake && takeOut(source());
+  const move = () => item && canMove && onDrop({ item, inventory: picked!.inventory.type });
+  const take = () => item && canTake && takeOut({ inventory: picked!.inventory.type, item: { name: item.name, slot: item.slot } } as DragSource);
 
   // E uses (in a shop buys, on a bench crafts), G gives, F moves to the other side; X puts it on the ground.
   useEffect(() => {
@@ -181,63 +215,83 @@ const LebegoInventory: React.FC = () => {
     return () => window.removeEventListener('keydown', onKey);
   });
 
+  // Everything the details bubble of the other style says is in the bar.
   const facts: string[] = [];
+  let why = '';
   if (item) {
     const text = String(item.metadata?.description || Items[item.name]?.description || '').replace(/[*_`#]/g, '').split('\n')[0].trim();
     if (text) facts.push(text.replace(/\.$/, ''));
-    if (item.durability !== undefined) facts.push(`${Math.round(item.durability)}% állapot`);
+    if (right.type === InventoryType.CRAFTING && !fromPlayer && item.ingredients) {
+      const parts = Object.entries(item.ingredients).map(([name, need]) => ingredientStatus(name, need));
+      facts.push(`Kell hozzá: ${parts.map((part) => (part.need >= 1 ? `${part.label} ${formatCount(part.have)}/${formatCount(part.need)}` : part.label)).join(', ')}`);
+      if (parts.some((part) => !part.ok)) why = `Hiányzik: ${parts.filter((part) => !part.ok).map((part) => part.label).join(', ')}`;
+    }
+    if (item.count > 1 && !isMoneyItem(item.name) && (fromPlayer || !takeOnly)) facts.push(`${formatCount(item.count)} db`);
+    if (isMoneyItem(item.name) && item.count) facts.push(formatMoney(item.count));
     if (item.weight) facts.push(formatWeight(item.weight));
-    // What the details bubble says in the other style (there is no bubble here: it covered the neighbours).
-    if (item.metadata?.serial) facts.push(`Sorozatszám: ${item.metadata.serial}`);
+    if (item.durability !== undefined && (fromPlayer || !takeOnly)) facts.push(`${Math.round(item.durability)}% állapot`);
     if (item.metadata?.ammo !== undefined) facts.push(`${item.metadata.ammo} lőszer benne`);
+    if (item.metadata?.serial) facts.push(`Sorozatszám: ${item.metadata.serial}`);
     for (const extra of additional) if (item.metadata?.[extra.metadata]) facts.push(`${extra.value}: ${item.metadata[extra.metadata]}`);
+    if (!fromPlayer && right.type === InventoryType.SHOP && !allowed) why = item.count === 0 ? 'Elfogyott' : 'Ehhez magasabb rang kell';
   }
-  const place = side === 'left'
-    ? [left.label, left.id !== '' && `ID ${left.id}`]
-    : [rightText.subtitle, rightText.plate];
+
+  const ownSub = [left.label, left.id !== '' && `ID ${left.id}`].filter(Boolean).join(' · ');
+  const otherSub = rightText.plate || rightText.subtitle || '';
+  const tabs = narrow && !alone && (
+    <div className="glass-tabs">
+      <Tab inventory={left} name="Zsebek" active={tab === 'left'} onPick={() => setTab('left')} />
+      <Tab inventory={right} name={rightText.title} active={tab === 'right'} onPick={() => setTab('right')} />
+    </div>
+  );
+  const showLeft = alone || !narrow || tab === 'left';
+  const showRight = !alone && (!narrow || tab === 'right');
 
   return (
-    <div className="shelf-screen">
-      <div className="shelf-column">
-        <div className="shelf-tabs">
-          <Tab inventory={left} name="Zsebek" active={inventory === left} onPick={() => setSide('left')} />
-          {hasRight && <Tab inventory={right} name={rightText.title} active={inventory !== left} onPick={() => setSide('right')} />}
-        </div>
-        <div className="shelf-line shelf-weight num">
-          {place.filter(Boolean).join(' · ')}
-          {!!inventory.maxWeight && (
-            <span className={almostFull ? 'full' : ''}>
-              {formatKg(weight)} / {formatKg(inventory.maxWeight)} kg
-              {almostFull && ' · majdnem tele'}
-            </span>
-          )}
-        </div>
+    <div className={`glass-screen ${alone ? 'alone' : ''} ${narrow ? 'narrow' : ''}`}>
+      <button className="glass-close" onClick={() => fetchNui('exit')}>
+        <span className="glass-cap">Esc</span>
+        Bezárás
+      </button>
 
-        <Shelves inventory={inventory} />
+      <div className="glass-sheets">
+        {showLeft && <Sheet inventory={left} own title="Zsebek" sub={ownSub} tabs={tabs || undefined} />}
+        {showRight && <Sheet inventory={right} own={false} title={rightText.title} sub={otherSub} tabs={tabs || undefined} />}
+        {alone && hasRight && <Ground />}
+      </div>
 
-        <h1 className="shelf-name">{item ? itemLabel(item) : '\u00a0'}</h1>
-        <div className="shelf-line num">{item ? facts.join(' · ') || '\u00a0' : inventory.items.some((slot) => isSlotWithItem(slot)) ? 'Mutass egy tárgyra, vagy húzd át a másik fülre' : '\u00a0'}</div>
-        <div className="shelf-actions">
-          {fromPlayer && <Key k="E" onClick={use}>Használat</Key>}
-          {canTake && <Key k="E" onClick={take}>{right.type === InventoryType.SHOP ? 'Vásárlás' : 'Elkészítés'}</Key>}
+      <div className="glass glass-bar">
+        {item ? (
+          <>
+            <GlassPicture url={getItemUrl(item)} />
+            <div className="glass-about">
+              <h2>{itemLabel(item)}</h2>
+              <p className="num">
+                {why && <strong>{why}. </strong>}
+                {facts.join(' · ')}
+              </p>
+            </div>
+          </>
+        ) : (
+          <p className="glass-help">Kattints egy tárgyra, vagy húzd át egy másik helyre.</p>
+        )}
+        <div className="glass-actions">
+          {fromPlayer && <Key k="E" main onClick={use}>Használat</Key>}
+          {canTake && <Key k="E" main onClick={take}>{right.type === InventoryType.SHOP ? 'Vásárlás' : 'Elkészítés'}</Key>}
           {fromPlayer && <Key k="G" onClick={give}>Átadás</Key>}
-          {canMove && <Key k={fromPlayer && ground ? 'X' : 'F'} onClick={move}>{fromPlayer ? (ground ? 'Eldobás' : 'Áttevés') : 'Zsebbe'}</Key>}
-          <label className="shelf-amount">
+          {canMove && <Key k={fromPlayer && ground ? 'X' : 'F'} main={!fromPlayer} onClick={move}>{fromPlayer ? (ground ? 'Eldobás' : 'Áttevés') : 'Zsebbe'}</Key>}
+          <label className="glass-amount">
             <span>Mennyiség</span>
             <input
               className="num"
               inputMode="numeric"
               value={itemAmount > 0 ? itemAmount.toLocaleString('hu-HU') : ''}
-              placeholder={TAKE_ONLY.has(right.type) && !fromPlayer ? '1' : 'mind'}
+              placeholder={takeOnly && !fromPlayer ? '1' : 'mind'}
               onChange={(event) => dispatch(setItemAmount(parseInt(event.target.value.replace(/\D/g, ''), 10) || 0))}
             />
           </label>
         </div>
       </div>
-      <button className="shelf-key shelf-close" onClick={() => fetchNui('exit')}>
-        <span className="shelf-cap">Esc</span>
-        Bezárás
-      </button>
     </div>
   );
 };
@@ -245,6 +299,7 @@ const LebegoInventory: React.FC = () => {
 // Forget the selection when the inventory closes, so the next opening starts clean.
 export function clearLebegoSelection() {
   selection.set(null);
+  pointing.set(null);
 }
 
 export default LebegoInventory;

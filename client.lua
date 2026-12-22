@@ -1365,7 +1365,8 @@ RegisterNetEvent('ox_inventory:setPlayerInventory', function(currentDrops, inven
 				items = PlayerData.inventory,
 				maxWeight = shared.playerweight,
 			},
-			imagepath = client.imagepath
+			imagepath = client.imagepath,
+			screenblur = client.screenblur -- SolRP: the page's glass is darker without the blur
 		}
 	})
 

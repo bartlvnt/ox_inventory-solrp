@@ -1,36 +1,115 @@
-// SolRP "Lebegő" inventory (rp-szerver design/DESIGN.md 8.). Only with
+// SolRP "Lebegő" inventory (rp-szerver design/DESIGN.md 10.7). Only with
 // <html data-brand="solrp" data-theme="lebego"> (solrp/design/theme/theme.ts sets it).
-// No panels, cards or tiles: text and item pictures float over the darkened game, every text has
-// a shadow. Sizes are reference pixels of the 1600x900 mockup: calc(N * var(--lpx)).
+// Sheets of glass over the game, which blurs itself while the inventory is open. No backdrop-filter.
+// Sizes are reference pixels of the 1600x900 mockup: calc(N * var(--lpx)). The places get smaller first:
+// --cw and --ch, so both sheets and the bar fit at every interface size and on 4:3 screens.
 
 [data-theme='lebego'] {
-  // The whole screen: the game evenly darker.
   .leb-wrapper {
     display: block;
     padding: 0;
-    background: var(--leb-fog-center);
+    background: var(--glass-veil);
   }
 
-  // Everything in one centred column: tabs, the weight, the shelves, the chosen item and its keys.
-  .shelf-column {
+  .glass-screen {
+    --gap: calc(8.5 * var(--lpx));
+    --pad: calc(23 * var(--lpx));
+    --bar: calc(103 * var(--lpx));
+    --cw: min(calc(117.5 * var(--lpx)), calc((97vw - 205 * var(--lpx)) / 10));
+    // 62 over the sheets (Esc), 150 inside one around the places, the bar, and what is between and under them.
+    --ch: min(calc(121.5 * var(--lpx)), calc((100vh - 252 * var(--lpx) - var(--bar)) / 4));
     position: absolute;
-    left: 50%;
-    top: calc(64 * var(--lpx));
-    width: calc(1000 * var(--lpx));
-    max-width: 96vw;
-    transform: translateX(-50%);
+    inset: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: var(--leb-sheet-pad);
-    border-radius: var(--radius-m);
-    background: var(--leb-sheet);
+    justify-content: center;
+    gap: calc(24 * var(--lpx));
+    padding: calc(60 * var(--lpx)) 0 calc(18 * var(--lpx));
+    box-sizing: border-box;
+    text-shadow: var(--leb-shadow);
+    button {
+      border: 0;
+      font: inherit;
+      color: inherit;
+      text-shadow: inherit;
+      cursor: pointer;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
   }
-  .shelf-weight {
-    display: flex;
+  .glass-screen.narrow {
+    --bar: calc(150 * var(--lpx));
+    --cw: min(calc(117.5 * var(--lpx)), calc((96vw - 80 * var(--lpx)) / 5));
     gap: calc(18 * var(--lpx));
-    margin-top: calc(18 * var(--lpx));
-    // A colored word is hard to read here: the word stays white, its sign has the color.
+  }
+  .glass {
+    background: var(--glass-sheen), var(--glass-tint);
+    border-radius: calc(23 * var(--lpx));
+    box-shadow: var(--glass-line), var(--glass-shadow);
+  }
+  .glass-sheets {
+    position: relative;
+    display: flex;
+    gap: calc(21 * var(--lpx));
+  }
+
+  // --- One inventory ---
+  .glass-sheet {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: calc(5 * var(--cw) + 4 * var(--gap) + 2 * var(--pad));
+    padding: calc(22 * var(--lpx)) var(--pad) var(--pad);
+    box-sizing: border-box;
+  }
+  .glass-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: calc(16 * var(--lpx));
+    height: calc(54 * var(--lpx));
+    margin-bottom: calc(16 * var(--lpx));
+  }
+  .glass-heading {
+    flex: 1;
+    min-width: 0;
+    h1 {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: calc(30 * var(--lpx));
+      line-height: var(--leading-title);
+      text-transform: uppercase;
+    }
+  }
+  .glass-sub {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: calc(16.4 * var(--lpx));
+    line-height: 1.35;
+    color: var(--leb-soft);
+  }
+  .glass-weight {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: calc(7 * var(--lpx));
+    font-size: calc(16.4 * var(--lpx));
+    line-height: 1.2;
+    color: var(--leb-soft);
+    b {
+      font-weight: 800;
+      color: var(--color-text);
+    }
+    // Almost full: the word stays white, its sign has the color.
     .full::before {
       content: '';
       display: inline-block;
@@ -41,239 +120,429 @@
       background: var(--color-danger);
     }
   }
-
-  // The shelves. --shelves: how many are in view; more of them scroll, and the edge fades.
-  .shelf-window {
-    position: relative;
-    width: 100%;
-    margin-top: calc(6 * var(--lpx));
+  .glass-meter {
+    width: calc(166 * var(--lpx));
+    height: calc(4.6 * var(--lpx));
+    overflow: hidden;
+    border-radius: calc(5 * var(--lpx));
+    background: var(--color-track-dark);
+    i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--color-text);
+      transform-origin: left center;
+      transition: transform var(--dur) var(--ease);
+      &.full {
+        background: var(--color-danger);
+      }
+    }
   }
-  .shelf-rows {
-    height: calc(var(--shelves) * 154 * var(--lpx));
+
+  // --- The places: four rows in view, the rest scrolls inside the sheet ---
+  .glass-grid {
+    display: grid;
+    grid-template-columns: repeat(5, var(--cw));
+    grid-auto-rows: var(--ch);
+    gap: var(--gap);
+  }
+  // The hotbar stays where it is, a little apart from the rest.
+  .glass-grid.hotbar {
+    margin-bottom: calc(18 * var(--lpx));
+  }
+  .glass-scroll {
+    // As high as the hotbar and the three rows beside it, and not a hair of a fifth row.
+    height: calc(4 * var(--ch) + 3 * var(--gap));
+    margin-bottom: calc(18 * var(--lpx) - var(--gap));
     overflow-y: auto;
+    // Whole rows only: nothing has to fade out at the edge.
+    scroll-snap-type: y mandatory;
+    overscroll-behavior: contain;
     scrollbar-width: none;
     &::-webkit-scrollbar {
       display: none;
     }
+    &.under {
+      height: calc(3 * var(--ch) + 2 * var(--gap));
+      margin-bottom: 0;
+    }
   }
-  .more-bottom .shelf-rows {
-    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 40 * var(--lpx)), transparent);
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 40 * var(--lpx)), transparent);
-  }
-  .more-top .shelf-rows {
-    -webkit-mask-image: linear-gradient(to top, #000 calc(100% - 40 * var(--lpx)), transparent);
-    mask-image: linear-gradient(to top, #000 calc(100% - 40 * var(--lpx)), transparent);
-  }
-  .more-both .shelf-rows {
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 calc(40 * var(--lpx)), #000 calc(100% - 40 * var(--lpx)), transparent);
-    mask-image: linear-gradient(to bottom, transparent, #000 calc(40 * var(--lpx)), #000 calc(100% - 40 * var(--lpx)), transparent);
-  }
-  // There is more under the last shelf.
-  .shelf-more {
+  // There is more under the last row.
+  .glass-more {
     position: absolute;
     left: 50%;
-    bottom: calc(-6 * var(--lpx));
-    width: calc(22 * var(--lpx));
-    height: calc(22 * var(--lpx));
-    margin-left: calc(-11 * var(--lpx));
+    bottom: calc(1.5 * var(--lpx));
+    width: calc(20 * var(--lpx));
+    height: calc(20 * var(--lpx));
+    margin-left: calc(-10 * var(--lpx));
     fill: none;
     stroke: var(--color-text);
-    stroke-width: 2.4;
+    stroke-width: 2.6;
     stroke-linecap: round;
     stroke-linejoin: round;
-    filter: var(--leb-icon-shadow);
     opacity: 0;
     transition: opacity var(--dur-fast) var(--ease);
     pointer-events: none;
   }
-  .more-bottom .shelf-more,
-  .more-both .shelf-more {
+  .more-bottom .glass-more,
+  .more-both .glass-more {
     opacity: 1;
   }
-  .shelf-empty {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: calc(172 * var(--lpx));
-    text-align: center;
-  }
 
-  // One shelf: the items stand on the line 100 lpx from the top of the row.
-  .shelf-row {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    height: calc(154 * var(--lpx));
-    padding: 0 calc(50 * var(--lpx));
-    box-sizing: border-box;
-  }
-  .shelf-slot {
-    --size: calc(88 * var(--lpx));
+  .glass-slot {
+    scroll-snap-align: start;
+    --size: min(calc(70 * var(--lpx)), calc(var(--ch) - 44 * var(--lpx)));
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-top: calc(12 * var(--lpx));
-    // Slots stay drop targets with nothing in them.
+    justify-content: flex-end;
+    min-width: 0;
+    padding: 0 calc(6 * var(--lpx)) calc(12 * var(--lpx));
+    box-sizing: border-box;
+    border-radius: calc(12 * var(--lpx));
+    background: var(--glass-tile-empty);
     &.filled {
+      background: var(--glass-tile);
       cursor: grab;
+    }
+    &.filled:hover {
+      background: var(--glass-tile-hover);
+    }
+    // The chosen one, and the place something would fall on: a white frame.
+    &.on.filled,
+    &.over {
+      background: var(--glass-tile-on);
+      box-shadow: inset 0 0 0 calc(2 * var(--lpx)) var(--color-text);
     }
     .shelf-item {
       flex: none;
-      transform-origin: 50% 100%;
-      transition:
-        transform var(--dur) var(--ease),
-        opacity var(--dur) var(--ease);
-    }
-    &.on .shelf-item {
-      transform: scale(1.1);
+      margin-bottom: calc(6 * var(--lpx));
     }
     &.locked .shelf-item > img {
       filter: var(--shelf-drop) grayscale(1) brightness(0.75);
     }
-  }
-  .chosen .shelf-slot:not(.on) .shelf-item {
-    opacity: var(--shelf-dim);
-  }
-  .shelf-rows .shelf-slot.away .shelf-item {
-    opacity: 0.25;
-  }
-  // An empty place, only while something is dragged.
-  .shelf-free {
-    position: absolute;
-    left: 50%;
-    top: calc(92 * var(--lpx));
-    width: calc(56 * var(--lpx));
-    height: calc(12 * var(--lpx));
-    margin-left: calc(-28 * var(--lpx));
-    border: calc(1.5 * var(--lpx)) solid var(--color-text);
-    border-radius: 50%;
-    box-shadow: 0 0 0 1px var(--color-track-dark);
-    opacity: 0;
-    transition:
-      opacity var(--dur-fast) var(--ease),
-      transform var(--dur-fast) var(--ease);
-    pointer-events: none;
-  }
-  .shelf-slot.over .shelf-free {
-    transform: scale(1.35);
-  }
-
-  // Under the shelf: the wear line (only when it is not 100%), then the hotkey and "×3" or the price.
-  .shelf-slot .durability-bar {
-    position: absolute;
-    top: calc(107 * var(--lpx));
-    width: calc(64 * var(--lpx));
-    height: calc(4 * var(--lpx));
-    background: var(--color-track-dark);
-    box-shadow: var(--leb-bar-shadow);
-  }
-  .shelf-under {
-    position: absolute;
-    top: calc(115 * var(--lpx));
-    display: flex;
-    align-items: center;
-    gap: calc(8 * var(--lpx));
-    height: calc(24 * var(--lpx));
-    pointer-events: none;
-    .shelf-cap {
-      min-width: calc(22 * var(--lpx));
-      height: calc(22 * var(--lpx));
-      padding: 0 calc(5 * var(--lpx));
-      border-radius: calc(5 * var(--lpx));
+    &.away .shelf-item {
+      opacity: 0.3;
+    }
+    .durability-bar {
+      position: absolute;
+      left: calc(12 * var(--lpx));
+      right: calc(12 * var(--lpx));
+      bottom: calc(5.5 * var(--lpx));
+      width: auto;
+      height: calc(3.6 * var(--lpx));
+      border-radius: calc(4 * var(--lpx));
+      background: var(--color-track-dark);
     }
   }
-  .shelf-count {
+  .glass-name {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: calc(16.8 * var(--lpx));
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+  }
+  // The count, the money, the price: on a small dark plate, over the picture.
+  .glass-chip {
+    position: absolute;
+    z-index: 1;
+    top: calc(6 * var(--lpx));
+    right: calc(6 * var(--lpx));
     display: inline-flex;
     align-items: center;
-    gap: calc(5 * var(--lpx));
+    gap: calc(4 * var(--lpx));
+    height: calc(21 * var(--lpx));
+    padding: 0 calc(5.5 * var(--lpx));
+    border-radius: calc(5 * var(--lpx));
+    background: var(--glass-chip);
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: calc(19 * var(--lpx));
+    font-size: calc(16.8 * var(--lpx));
     line-height: 1;
     white-space: nowrap;
+    text-shadow: none;
+    pointer-events: none;
     img {
-      width: calc(20 * var(--lpx));
-      height: calc(20 * var(--lpx));
+      width: calc(16 * var(--lpx));
+      height: calc(16 * var(--lpx));
       object-fit: contain;
     }
     // Dirty money: the number stays white, a purple dot says it.
     &.dirty::before {
       content: '';
-      width: calc(8 * var(--lpx));
-      height: calc(8 * var(--lpx));
+      width: calc(7 * var(--lpx));
+      height: calc(7 * var(--lpx));
       border-radius: 50%;
       background: var(--color-dirty);
     }
   }
-  // The name of the item under the mouse, right there too.
-  .shelf-hover {
-    position: absolute;
-    top: calc(137 * var(--lpx));
-    max-width: calc(180 * var(--lpx));
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: calc(15.9 * var(--lpx));
-    line-height: 1.05;
-    font-weight: 600;
-    opacity: 0;
-    transition: opacity var(--dur-fast) var(--ease);
-    pointer-events: none;
-  }
-  .shelf-slot:hover .shelf-hover {
-    opacity: 1;
+  .glass-hotkey {
+    left: calc(6 * var(--lpx));
+    right: auto;
+    min-width: calc(21 * var(--lpx));
+    justify-content: center;
+    box-sizing: border-box;
   }
 
-  // The chosen item.
-  .shelf-column .shelf-name {
-    margin-top: calc(16 * var(--lpx));
-    font-size: calc(52 * var(--lpx));
-  }
-  .shelf-actions {
+  // --- The ground: only while something is dragged and nothing else is open. The pockets do not move ---
+  .glass-ground {
+    position: absolute;
+    left: calc(100% + 27 * var(--lpx));
+    top: 0;
+    bottom: 0;
+    width: min(calc(250 * var(--lpx)), calc((100vw - 5 * var(--cw) - 80 * var(--lpx)) / 2 - 44 * var(--lpx)));
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: calc(8 * var(--lpx)) calc(38 * var(--lpx));
-    margin-top: calc(20 * var(--lpx));
+    gap: calc(4 * var(--lpx));
+    box-sizing: border-box;
+    border: calc(1.7 * var(--lpx)) dashed var(--glass-dash);
+    border-radius: calc(23 * var(--lpx));
+    background: var(--glass-tint);
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-fast) var(--ease);
+    &.up {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    &.over {
+      border-color: var(--color-text);
+      background: linear-gradient(var(--glass-tile-on), var(--glass-tile-on)), var(--glass-tint);
+    }
+    .shelf-item {
+      --size: calc(104 * var(--lpx));
+      margin-bottom: calc(10 * var(--lpx));
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: calc(30 * var(--lpx));
+      line-height: var(--leading-title);
+      text-transform: uppercase;
+    }
+    span {
+      font-size: calc(16.4 * var(--lpx));
+      color: var(--leb-soft);
+    }
   }
-  .shelf-amount {
+
+  // --- The bar: the item, what it is, what can be done with it ---
+  .glass-bar {
+    --size: calc(73 * var(--lpx));
     display: flex;
     align-items: center;
-    gap: calc(10 * var(--lpx));
+    gap: calc(20 * var(--lpx));
+    width: calc(10 * var(--cw) + 8 * var(--gap) + 4 * var(--pad) + 21 * var(--lpx));
+    height: var(--bar);
+    padding: 0 calc(20 * var(--lpx));
+    box-sizing: border-box;
+    .shelf-item {
+      flex: none;
+    }
+  }
+  .alone .glass-bar {
+    width: min(calc(1000 * var(--lpx)), 96vw);
+  }
+  .glass-about {
+    flex: 1;
+    min-width: 0;
+    h2 {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: calc(38 * var(--lpx));
+      line-height: var(--leading-title);
+      text-transform: uppercase;
+    }
+    p {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: calc(16.4 * var(--lpx));
+      line-height: 1.28;
+      color: var(--leb-soft);
+    }
+    strong {
+      font-weight: 800;
+      color: var(--color-text);
+    }
+  }
+  .glass-help {
+    flex: 1;
+    font-size: calc(17 * var(--lpx));
+    color: var(--leb-soft);
+  }
+  .glass-actions {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: calc(8.5 * var(--lpx));
     font-family: var(--font-display);
-    font-weight: 600;
-    font-size: calc(20 * var(--lpx));
+    font-weight: 700;
+    font-size: calc(19 * var(--lpx));
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: var(--leb-soft);
-    input {
-      width: calc(64 * var(--lpx));
-      padding: 0 0 calc(3 * var(--lpx));
-      border: 0;
-      border-bottom: 1px solid var(--leb-hair);
-      box-shadow: var(--shadow-hair);
-      background: none;
-      color: var(--color-text);
-      font: inherit;
-      font-weight: 700;
-      text-align: center;
-      text-shadow: var(--leb-shadow);
-      outline: none;
-      &::placeholder {
-        color: var(--leb-soft);
-        text-transform: uppercase;
-      }
-      &:focus {
-        border-bottom-color: var(--color-text);
+    white-space: nowrap;
+  }
+  .glass-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(11 * var(--lpx));
+    height: calc(46 * var(--lpx));
+    padding: 0 calc(10 * var(--lpx)) 0 calc(17 * var(--lpx));
+    border-radius: calc(10 * var(--lpx));
+    background: var(--glass-tile-hover);
+    letter-spacing: inherit;
+    text-transform: inherit;
+    transition:
+      transform var(--dur-press) var(--ease),
+      filter var(--dur-fast) var(--ease);
+    &:hover {
+      filter: brightness(1.12);
+    }
+    &:active {
+      transform: scale(0.97);
+    }
+    // The one main action (DESIGN.md 10.1).
+    &.main {
+      background: var(--gradient-accent);
+      color: var(--color-on-accent);
+      text-shadow: none;
+      &:hover {
+        filter: brightness(1.07);
       }
     }
   }
-  .shelf-close {
+  .glass-cap {
+    display: inline-grid;
+    place-items: center;
+    min-width: calc(23.5 * var(--lpx));
+    height: calc(23.5 * var(--lpx));
+    padding: 0 calc(5 * var(--lpx));
+    box-sizing: border-box;
+    border-radius: calc(6 * var(--lpx));
+    background: var(--glass-chip);
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: calc(16.8 * var(--lpx));
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    text-shadow: none;
+  }
+  .main .glass-cap {
+    background: var(--color-ink);
+  }
+  .glass-amount {
+    display: flex;
+    align-items: center;
+    gap: calc(11 * var(--lpx));
+    margin-left: calc(11 * var(--lpx));
+    span {
+      font-size: calc(17.5 * var(--lpx));
+      color: var(--leb-soft);
+    }
+    input {
+      width: calc(70 * var(--lpx));
+      height: calc(46 * var(--lpx));
+      padding: 0 calc(6 * var(--lpx));
+      box-sizing: border-box;
+      border: 0;
+      border-radius: calc(10 * var(--lpx));
+      outline: none;
+      background: var(--glass-chip);
+      color: var(--color-text);
+      font: inherit;
+      text-align: center;
+      &::placeholder {
+        color: var(--color-text);
+        text-transform: uppercase;
+      }
+      &:focus {
+        box-shadow: inset 0 0 0 calc(1.6 * var(--lpx)) var(--color-text);
+      }
+    }
+  }
+  // Top right, in line with the right edge of the sheets.
+  .glass-screen .glass-close {
     position: absolute;
-    left: calc(80 * var(--lpx));
-    bottom: calc(46 * var(--lpx));
+    top: calc(18 * var(--lpx));
+    right: max(calc(24 * var(--lpx)), calc((100vw - 10 * var(--cw) - 8 * var(--gap) - 4 * var(--pad) - 21 * var(--lpx)) / 2));
+    display: flex;
+    align-items: center;
+    gap: calc(9 * var(--lpx));
+    // On its own small piece of glass: the veil alone is too light behind a word in front of snow.
+    padding: calc(5 * var(--lpx)) calc(12 * var(--lpx)) calc(5 * var(--lpx)) calc(5 * var(--lpx));
+    border-radius: calc(10 * var(--lpx));
+    background: var(--glass-tint);
+    box-shadow: var(--glass-line);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: calc(18 * var(--lpx));
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  // --- A narrow screen (4:3 with a big interface): one sheet with tabs, and the bar in two lines ---
+  .narrow .glass-sheets {
+    justify-content: center;
+  }
+  .narrow .glass-bar {
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    gap: calc(8 * var(--lpx)) calc(14 * var(--lpx));
+    width: min(calc(5 * var(--cw) + 4 * var(--gap) + 2 * var(--pad)), 96vw);
+    --size: calc(50 * var(--lpx));
+    .glass-about {
+      flex: 1 1 60%;
+      h2 {
+        font-size: calc(26 * var(--lpx));
+      }
+      p {
+        -webkit-line-clamp: 1;
+      }
+    }
+    .glass-help {
+      flex: 1 1 100%;
+      text-align: center;
+    }
+  }
+  .glass-tabs {
+    display: flex;
+    gap: calc(22 * var(--lpx));
+  }
+  .glass-screen .glass-tab {
+    position: relative;
+    min-width: 0;
+    padding: 0 0 calc(4 * var(--lpx));
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: calc(22 * var(--lpx));
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--leb-soft);
+    &.on,
+    &.over {
+      color: var(--color-text);
+      box-shadow: inset 0 calc(-2.4 * var(--lpx)) 0 var(--color-text);
+    }
   }
 
   // Right-click menu: a small plate as well.
@@ -300,54 +569,76 @@
     }
   }
 
-  // The hotbar over the game (TAB): the same first shelf, smaller, on a plate.
+  // The hotbar over the game (TAB): five places in a row on a plate.
   .hotbar-shelf {
     position: absolute;
     left: 50%;
     bottom: calc(50 * var(--lpx));
     transform: translateX(-50%);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
     width: calc(560 * var(--lpx));
     height: calc(144 * var(--lpx));
     padding: 0 calc(14 * var(--lpx));
+    box-sizing: border-box;
     .shelf-slot {
       --size: calc(66 * var(--lpx));
-      cursor: default;
-    }
-    .shelf-free {
-      display: none;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: calc(12 * var(--lpx));
     }
     .durability-bar {
+      position: absolute;
       top: calc(85 * var(--lpx));
+      width: calc(64 * var(--lpx));
+      height: calc(4 * var(--lpx));
+      background: var(--color-track-dark);
+      box-shadow: var(--shadow-bar);
     }
     .shelf-under {
+      position: absolute;
       top: calc(92 * var(--lpx));
+      display: flex;
+      align-items: center;
+      gap: calc(8 * var(--lpx));
+      height: calc(24 * var(--lpx));
+    }
+    .shelf-cap {
+      min-width: calc(22 * var(--lpx));
+      height: calc(22 * var(--lpx));
+      padding: 0 calc(5 * var(--lpx));
+      border-radius: calc(5 * var(--lpx));
+    }
+    .shelf-count {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: calc(19 * var(--lpx));
+      line-height: 1;
+      white-space: nowrap;
     }
     .shelf-hover {
+      position: absolute;
       top: calc(116 * var(--lpx));
       max-width: calc(100 * var(--lpx));
-      opacity: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: calc(15.9 * var(--lpx));
+      font-weight: 600;
+      line-height: 1.05;
     }
   }
 
   // Item notices (added / removed): the picture without its tile light.
   .item-notification-picture {
-    background-size: 90%, 0 0;
+    background-size:
+      90%,
+      0 0;
   }
 
   .item-drag-preview {
     filter: var(--leb-drop);
-  }
-}
-
-// Empty places appear only while an item is dragged (components/utils/DragPreview.tsx sets the class).
-[data-theme='lebego'] body.inv-dragging {
-  .shelf-free {
-    opacity: 0.45;
-  }
-  .shelf-slot.filled .shelf-free {
-    opacity: 0;
-  }
-  .shelf-slot.over .shelf-free {
-    opacity: 1;
   }
 }
