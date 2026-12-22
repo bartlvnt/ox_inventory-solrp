@@ -12,7 +12,8 @@ export default defineConfig({
     emptyOutDir: true,
     // SolRP: the fonts are inlined into the CSS, because the release fxmanifest serves only
     // web/build/assets/*.js and *.css (and web/images/*.png).
-    assetsInlineLimit: 64 * 1024,
+    // The sounds stay files (the SolRP fork's fxmanifest serves web/build/assets/*.wav too).
+    assetsInlineLimit: (file, content) => !file.endsWith('.wav') && content.length < 64 * 1024,
     rolldownOptions: {
       output: {
         assetFileNames: 'assets/[name][extname]',

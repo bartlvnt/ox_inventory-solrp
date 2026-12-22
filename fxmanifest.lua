@@ -32,6 +32,8 @@ client_scripts {
     'init.lua',
     -- SolRP: the player's interface style (SolRP / Lebegő) for the page (a copy of szn_sound's bridge).
     'solrp/style_bridge.lua',
+    -- SolRP: the player's sound settings for the page (a copy of szn_sound's bridge).
+    'solrp/sound_bridge.lua',
 }
 
 ui_page 'web/build/index.html'
@@ -43,7 +45,9 @@ files {
     'web/build/index.html',
     'web/build/assets/*.js',
     'web/build/assets/*.css',
+    'web/build/assets/*.wav',
     'web/images/*.png',
+    'web/images/small/*.webp',
     'modules/**/shared.lua',
     'modules/**/client.lua',
     'modules/bridge/**/client.lua',
