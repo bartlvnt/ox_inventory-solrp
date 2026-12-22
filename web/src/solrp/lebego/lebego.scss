@@ -274,6 +274,12 @@
     background: var(--color-text);
     box-shadow: var(--leb-line-glow);
   }
+  // Small colored prices straight on the game need something dark behind them.
+  .item-slot-price-wrapper {
+    padding: 0 calc(5 * var(--lpx));
+    border-radius: calc(4 * var(--lpx));
+    background: var(--shade-alone);
+  }
   .durability-bar {
     width: 60%;
     height: calc(3 * var(--lpx));
@@ -446,13 +452,13 @@
   .hotbar-container {
     text-shadow: var(--leb-shadow-hud);
   }
+  // (The picture is an inline background-image: only the tile and the light behind it go.)
   .hotbar-item-slot {
-    background: none !important;
+    background-color: transparent;
+    background-size:
+      54%,
+      0 0;
     box-shadow: none;
-  }
-  .hotbar-item-slot .item-slot-wrapper::before {
-    width: calc(52 * var(--lpx));
-    height: calc(52 * var(--lpx));
   }
 
   // Item notices (added / removed): no plate, a picture and shadowed text.
