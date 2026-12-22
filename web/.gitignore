@@ -9,7 +9,7 @@
 /coverage
 
 # production
-/build
+# /build is committed on purpose (SolRP): the game server copies the built page, it has no Node.
 
 # misc
 .DS_Store
