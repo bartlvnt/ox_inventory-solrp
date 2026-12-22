@@ -7,6 +7,7 @@ import { store } from './store';
 import App from './App';
 import './solrp/design/tokens.css';
 import './index.scss';
+import './solrp/design/shelf/shelf.css';
 import './solrp/lebego/lebego.scss';
 import { bindRoot } from './solrp/design/theme/theme';
 import { ItemNotificationsProvider } from './components/utils/ItemNotifications';

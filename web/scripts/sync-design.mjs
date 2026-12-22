@@ -41,6 +41,9 @@ for (const font of fonts) copyFileSync(path.join(source, "fonts", font), path.jo
 // The player's interface style (SolRP / Lebegő): design/theme/theme.ts.
 mkdirSync(path.join(target, "theme"), { recursive: true });
 copyFileSync(path.join(source, "theme/theme.ts"), path.join(target, "theme/theme.ts"));
+// The shelf (Polc) of the Lebegő inventory: the same as in the shop (szn_menus).
+mkdirSync(path.join(target, "shelf"), { recursive: true });
+for (const f of ["shelf.css", "ground.ts"]) copyFileSync(path.join(source, "shelf", f), path.join(target, "shelf", f));
 
 const dev = path.join(web, "dev");
 const preview = path.join(source, "mockups/img/street.jpg");

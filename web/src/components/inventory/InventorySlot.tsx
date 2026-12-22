@@ -16,16 +16,19 @@ import { openContextMenu } from '../../store/contextMenu';
 import { useMergeRefs } from '@floating-ui/react';
 import { formatCount, formatMoney, isMoneyItem } from '../../solrp/format';
 import { selection, useIsSelected } from '../../solrp/selection';
+import { ShelfItem } from '../../solrp/lebego/ShelfItem';
 
 interface SlotProps {
   inventoryId: Inventory['id'];
   inventoryType: Inventory['type'];
   inventoryGroups: Inventory['groups'];
   item: Slot;
+  /** SolRP "Lebegő": the item stands on a shelf (solrp/lebego/ShelfItem.tsx), with no tile. */
+  shelf?: boolean;
 }
 
 const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> = (
-  { item, inventoryId, inventoryType, inventoryGroups },
+  { item, inventoryId, inventoryType, inventoryGroups, shelf },
   ref
 ) => {
   const manager = useDragDropManager();
@@ -133,6 +136,36 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
   const ownId = useAppSelector((state) => state.inventory.leftInventory.id);
   const hotkey = inventoryType === 'player' && inventoryId === ownId && item.slot <= 5;
 
+  const showTooltip = () => {
+    select();
+    timerRef.current = window.setTimeout(() => {
+      dispatch(openTooltip({ item: item as SlotWithItem, inventoryType }));
+    }, 500) as unknown as number;
+  };
+  const hideTooltip = () => {
+    dispatch(closeTooltip());
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  };
+
+  if (shelf) {
+    const filled = isSlotWithItem(item);
+    return (
+      <div
+        ref={refs}
+        onContextMenu={handleContext}
+        onClick={handleClick}
+        onMouseEnter={filled ? showTooltip : undefined}
+        onMouseLeave={filled ? hideTooltip : undefined}
+        className={`shelf-slot ${isOver ? 'over' : ''} ${filled ? 'filled' : ''} ${locked ? 'locked' : ''} ${selected ? 'on' : ''} ${isDragging ? 'away' : ''}`}
+      >
+        <ShelfItem item={item} shop={inventoryType === 'shop'} hotkey={hotkey} />
+      </div>
+    );
+  }
+
   // SolRP slot (design/mockups/leltar.html ".it"): a tile with the item picture, the count in
   // the top-right corner, the name along the bottom; under the mouse or as a drop target the
   // tile gets the white outline. The item weight moved to the tooltip.
@@ -146,27 +179,14 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
         opacity: isDragging ? 0.4 : 1.0,
         // SolRP: the picture over a soft light (--glow-item), so dark items stand out from the tile.
         backgroundImage: item?.name ? `url(${getItemUrl(item as SlotWithItem)}), var(--glow-item)` : 'none',
-        // SolRP "Lebegő" draws the picture itself (over the selection glow), from this variable.
-        ['--leb-item' as string]: item?.name ? `url(${getItemUrl(item as SlotWithItem)})` : 'none',
       }}
     >
       {hotkey && <span className="key inventory-slot-number">{item.slot}</span>}
       {isSlotWithItem(item) && (
         <div
           className="item-slot-wrapper"
-          onMouseEnter={() => {
-            select();
-            timerRef.current = window.setTimeout(() => {
-              dispatch(openTooltip({ item, inventoryType }));
-            }, 500) as unknown as number;
-          }}
-          onMouseLeave={() => {
-            dispatch(closeTooltip());
-            if (timerRef.current) {
-              clearTimeout(timerRef.current);
-              timerRef.current = null;
-            }
-          }}
+          onMouseEnter={showTooltip}
+          onMouseLeave={hideTooltip}
         >
           {inventoryType !== 'shop' && item.count > 0 && (
             <span className="item-slot-count">

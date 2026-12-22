@@ -54,6 +54,7 @@ const Inventory: React.FC = () => {
         {lebego ? (
           <div className="inventory-wrapper leb-wrapper">
             <LebegoInventory />
+            <Tooltip />
             <InventoryContext />
           </div>
         ) : (

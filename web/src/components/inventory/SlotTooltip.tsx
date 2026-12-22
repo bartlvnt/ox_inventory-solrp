@@ -67,7 +67,7 @@ const SlotTooltip: React.ForwardRefRenderFunction<
     additionalMetadata.some((d: { metadata: string }) => item.metadata?.[d.metadata]);
 
   return (
-    <div className="tooltip-wrapper" ref={ref} style={style}>
+    <div className="tooltip-wrapper shade-spot-leb" ref={ref} style={style}>
       <div className="tooltip-header-wrapper">
         <span className="tooltip-title">{label}</span>
         {crafting ? (

@@ -1,0 +1,214 @@
+/* SolRP "Polc" (design/DESIGN.md 10.6): items stand on one thin glass shelf, no tiles and no frames.
+ * Shared by the shop and the crate (szn_menus) and the inventory (the ox_inventory fork gets a copy from
+ * sync-design.mjs). The shelf itself is only light: a bright edge, a faint thickness, a quiet reflection.
+ * Nothing here blurs the game. --shelf-glass (brands/solrp-lebego.css) is the one switch: 1 = glass, 0 = a plain line.
+ * Sizes are reference pixels of the 1600x900 mockup: calc(N * var(--lpx)). Tokens only. */
+
+/* --- The shelf: put it into a positioned row, its top edge is where the items stand --- */
+.shelf-board {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  pointer-events: none;
+}
+/* The top face, seen from a little above, behind the items. */
+.shelf-board::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(18 * var(--lpx));
+  clip-path: polygon(2.6% 0, 97.4% 0, 100% 100%, 0 100%);
+  background: var(--shelf-face);
+  -webkit-mask-image: var(--shelf-ends);
+  mask-image: var(--shelf-ends);
+  opacity: var(--shelf-glass);
+}
+/* The front: the bright edge, the thickness, and the shadow under it. */
+.shelf-board::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(46 * var(--lpx));
+  background:
+    var(--shelf-light) top / 100% calc(1.6 * var(--lpx)) no-repeat,
+    var(--shelf-front) top / 100% calc(10 * var(--lpx)) no-repeat,
+    var(--shelf-under) 0 calc(10 * var(--lpx)) / 100% 100% no-repeat;
+  -webkit-mask-image: var(--shelf-ends);
+  mask-image: var(--shelf-ends);
+  opacity: var(--shelf-glass);
+}
+/* The plain line, when the glass is switched off. */
+.shelf-board > i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--leb-hair);
+  box-shadow: var(--shadow-hair);
+  opacity: calc(1 - var(--shelf-glass));
+}
+
+/* --- An item on it. --size: the side of the picture box. The item's bottom centre is its place --- */
+.shelf-item {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+}
+.shelf-item > img,
+.shelf-item > .shelf-mirror > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+}
+.shelf-item > img {
+  position: absolute;
+  inset: 0;
+  /* Down by the empty strip under the drawing (shelf/ground.ts), so it touches the shelf. */
+  transform: translateY(calc(var(--ground, 0.05) * var(--size)));
+  filter: var(--shelf-drop);
+}
+/* The reflection: the same picture upside down, fading out. It never moves on its own. */
+.shelf-mirror {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 46%;
+  overflow: hidden;
+  -webkit-mask-image: var(--shelf-fade);
+  mask-image: var(--shelf-fade);
+  opacity: var(--shelf-glass);
+  pointer-events: none;
+}
+.shelf-item > .shelf-mirror > img {
+  height: var(--size);
+  transform: translateY(calc(var(--ground, 0.05) * -1 * var(--size))) scaleY(-1);
+}
+/* No picture of its own yet: the line icon stands there, larger and thinner. */
+.shelf-item > svg {
+  position: absolute;
+  left: 19%;
+  bottom: 6%;
+  width: 62%;
+  height: 62%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: var(--leb-icon-shadow);
+}
+
+/* --- Texts of a shelf screen --- */
+.shelf-screen { position: absolute; inset: 0; text-shadow: var(--leb-shadow); }
+
+/* Text tabs over the shelf; a short arc under the active one. */
+.shelf-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(6 * var(--lpx)) calc(42 * var(--lpx)); }
+.shelf-tab {
+  position: relative;
+  padding: calc(4 * var(--lpx)) 0 calc(14 * var(--lpx));
+  border: 0;
+  background: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(21.6 * var(--lpx));
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--leb-soft);
+  text-shadow: var(--leb-shadow);
+  cursor: pointer;
+}
+.shelf-tab.on { font-weight: 700; color: var(--color-text); }
+.shelf-tab::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: calc(46 * var(--lpx));
+  height: calc(12 * var(--lpx));
+  box-sizing: border-box;
+  border-top: calc(2.6 * var(--lpx)) solid var(--color-text);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translateX(-50%) scaleX(0.4);
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.shelf-tab.on::after,
+.shelf-tab.over::after { opacity: 1; transform: translateX(-50%); }
+
+/* The chosen item: its name big, one line of facts under it. */
+.shelf-name {
+  margin: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: var(--weight-title);
+  line-height: var(--leading-title);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-shadow: var(--leb-shadow-strong);
+}
+.shelf-line {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: calc(18 * var(--lpx));
+  line-height: 1.35;
+  color: var(--leb-soft);
+}
+
+/* What a key does: the outlined cap, then the word. No box around it. */
+.shelf-key {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(12 * var(--lpx));
+  padding: calc(4 * var(--lpx)) 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(20 * var(--lpx));
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-text);
+  text-shadow: var(--leb-shadow);
+  cursor: pointer;
+  transition: transform var(--dur-press) var(--ease);
+}
+.shelf-key:not(:disabled):active,
+.shelf-key.pressed { transform: scale(0.97); }
+.shelf-key:disabled { cursor: default; opacity: 0.55; }
+.shelf-cap {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: calc(28 * var(--lpx));
+  height: calc(28 * var(--lpx));
+  padding: 0 calc(7 * var(--lpx));
+  border: calc(1.25 * var(--lpx)) solid var(--shelf-cap-line);
+  border-radius: calc(6 * var(--lpx));
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(16.8 * var(--lpx));
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--color-text);
+}
+.shelf-key:not(:disabled):hover .shelf-cap { background: var(--color-text); border-color: var(--color-text); color: var(--color-ink); text-shadow: none; }

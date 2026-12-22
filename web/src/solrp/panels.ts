@@ -32,6 +32,7 @@ export function panelText(inventory: Inventory, side: 'left' | 'right'): PanelTe
       return { title: (label || 'Bolt').trim(), subtitle: 'Húzd a tárgyat a zsebedbe a vásárláshoz' };
     case 'crafting':
       return { title: (label || 'Barkácsolás').trim(), subtitle: 'Húzd a tárgyat a zsebedbe az elkészítéshez' };
+    case 'otherplayer': // what server.lua sends for a searched player
     case 'player':
       return { title: label.trim(), subtitle: 'Átkutatás' };
     case 'container':

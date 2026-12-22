@@ -180,7 +180,7 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
             data-open={isOpen ? '' : undefined}
             data-nested={isNested ? '' : undefined}
             data-focus-inside={hasFocusInside ? '' : undefined}
-            className={isNested ? 'context-menu-item' : 'context-menu-list'}
+            className={isNested ? 'context-menu-item' : 'context-menu-list shade-spot-leb'}
             {...getReferenceProps(
               parent.getItemProps({
                 ...props,
@@ -216,7 +216,7 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
                   <FloatingFocusManager context={context} modal={true} initialFocus={refs.floating}>
                     <div
                       ref={refs.setFloating}
-                      className="context-menu-list"
+                      className="context-menu-list shade-spot-leb"
                       style={{ ...floatingStyles, ...styles }}
                       {...getFloatingProps()}
                     >

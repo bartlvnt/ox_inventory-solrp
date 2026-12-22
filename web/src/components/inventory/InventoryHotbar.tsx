@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 import { getItemUrl, isSlotWithItem } from '../../helpers';
 import useNuiEvent from '../../hooks/useNuiEvent';
 import { Items } from '../../store/items';
@@ -8,6 +8,8 @@ import { selectLeftInventory } from '../../store/inventory';
 import { SlotWithItem } from '../../typings';
 import SlideUp from '../utils/transitions/SlideUp';
 import { formatCount, formatMoney, isMoneyItem } from '../../solrp/format';
+import { ui } from '../../solrp/design/theme/theme';
+import { ShelfItem } from '../../solrp/lebego/ShelfItem';
 
 const InventoryHotbar: React.FC = () => {
   const [hotbarVisible, setHotbarVisible] = useState(false);
@@ -28,6 +30,23 @@ const InventoryHotbar: React.FC = () => {
   // SolRP hotbar (design/mockups/leltar.html, bottom centre): five tiles with the key cap in the
   // corner, the item picture, the count and the name. It shows over the game for a few seconds,
   // so the tiles get the dark card glass instead of the light in-card tile.
+  // "Lebegő": the first shelf of the pockets, with no tiles (solrp/lebego).
+  const lebego = useSyncExternalStore(ui.subscribe, ui.get).style === 'lebego';
+  if (lebego) {
+    return (
+      <SlideUp in={hotbarVisible}>
+        <div className="hotbar-shelf shelf-row shade-spot hud">
+          <div className="shelf-board"><i /></div>
+          {items.map((item) => (
+            <div className="shelf-slot" key={`hotbar-${item.slot}`}>
+              <ShelfItem item={item} shop={false} hotkey />
+            </div>
+          ))}
+        </div>
+      </SlideUp>
+    );
+  }
+
   return (
     <SlideUp in={hotbarVisible}>
       <div className="hotbar-container">

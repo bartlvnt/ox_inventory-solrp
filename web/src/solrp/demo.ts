@@ -156,7 +156,7 @@ const crafting: Inventory = {
 
 const otherPlayer: Inventory = {
   id: '31',
-  type: 'player',
+  type: 'otherplayer', // server.lua sends this for another player
   slots: 50,
   label: 'Elena Vasquez',
   maxWeight: 30000,
@@ -188,7 +188,30 @@ const hotbarPlayer: Inventory = {
   ],
 };
 
+// Empty pockets, pockets with something in every place, and a stash too long for the screen.
+const NAMES = Object.keys(ITEMS).filter((name) => name !== 'money');
+const fill = (count: number) =>
+  Array.from({ length: count }, (_, i) => {
+    const name = NAMES[(i * 5) % NAMES.length];
+    return { slot: i + 1, name, count: ITEMS[name].stack ? ((i * 7) % 23) + 1 : 1, weight: 200, ...(i % 6 === 4 ? { metadata: { durability: 15 + ((i * 11) % 80) } } : {}) };
+  });
+const emptyPlayer: Inventory = { ...player, items: [] };
+const fullPlayer: Inventory = { ...player, maxWeight: 10800, items: fill(50) };
+const longStash: Inventory = { ...stash, items: fill(80) };
+// A name and a description longer than their line, and a gap of whole shelves between two items.
+const gaps: Inventory = {
+  ...player,
+  items: [
+    { slot: 2, name: 'water', count: 1240, weight: 500, metadata: { label: 'Kézzel címkézett ásványvíz a Vinewood-dombokról', description: 'Hosszú leírás, ami biztosan nem fér ki egyetlen sorba: a palack oldalán kézírás, a kupakja sértetlen, és a címkéje szerint tavaly palackozták.' } },
+    { slot: 14, name: 'phone', count: 1, weight: 190 },
+  ],
+};
+
 const demos: Record<string, () => void> = {
+  'leltar-ures': withRight(newdrop, emptyPlayer),
+  'leltar-50': withRight(newdrop, fullPlayer),
+  'leltar-hezag': withRight(newdrop, gaps),
+  'raktar-hosszu': withRight(longStash),
   // Item notices over the game, as Lua sends them: [slot item, locale key, count?].
   ertesites: () => {
     send('init', { locale: LOCALE, items: ITEMS, leftInventory: player, imagepath: 'dev/items' });

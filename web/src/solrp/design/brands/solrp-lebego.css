@@ -54,6 +54,20 @@
   --leb-key-dim: rgba(255, 255, 255, 0.25);     /* key cap of a secondary action */
   --leb-key-off: rgba(14, 12, 17, 0.6);         /* key cap of a row that is not selected */
 
+  /* The shelf (DESIGN.md 10.6, design/shelf/shelf.css): items stand on a thin sheet of glass.
+   * --shelf-glass is the ONE switch: 1 = glass (bright edge, thickness, reflection), 0 = a plain line. */
+  --shelf-glass: 1;
+  --shelf-ends: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  --shelf-light: linear-gradient(90deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.95) 50%, rgba(255, 255, 255, 0.45));
+  --shelf-face: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(210, 236, 232, 0.17));
+  --shelf-front: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(200, 234, 228, 0.2) 30%, rgba(185, 225, 218, 0.12) 70%, rgba(255, 255, 255, 0.28));
+  --shelf-under: linear-gradient(180deg, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0) calc(36 * var(--lpx)));
+  --shelf-fade: linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.2) 45%, transparent 90%);
+  --shelf-cap-line: rgba(255, 255, 255, 0.7);
+  --shelf-dim: 0.7;                             /* the items beside the chosen one */
+  /* A hair of light around the drawing (a black phone on a dark street), and its shadow. */
+  --shelf-drop: drop-shadow(0 0 calc(1.2 * var(--lpx)) rgba(255, 255, 255, 0.5)) drop-shadow(0 calc(10 * var(--lpx)) calc(10 * var(--lpx)) rgba(0, 0, 0, 0.5));
+
   /* "Sötét lap a szöveg mögött" (comfort option): off = nothing behind the text. */
   --leb-sheet: transparent;
   --leb-sheet-pad: 0;
