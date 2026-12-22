@@ -35,8 +35,8 @@ const ACTION_TEXT: Record<string, string> = {
   ui_equipped: 'Előveve',
 };
 
-// SolRP item notice (DESIGN.md HUD: the one small notice plate): the item picture over its soft
-// light, the action as a label, then "1× Víz".
+// SolRP item notice (DESIGN.md HUD: the one small notice plate): the item picture,
+// the action as a label, then "1× Víz".
 const ItemNotification = React.forwardRef(
   (props: { item: ItemNotificationProps; style?: React.CSSProperties }, ref: React.ForwardedRef<HTMLDivElement>) => {
     const slotItem = props.item.item;
@@ -44,10 +44,10 @@ const ItemNotification = React.forwardRef(
     const label = slotItem.metadata?.label || Items[slotItem.name]?.label || slotItem.name;
 
     return (
-      <div className="item-notification" style={props.style} ref={ref}>
+      <div className="item-notification game-plate" style={props.style} ref={ref}>
         <div
           className="item-notification-picture"
-          style={{ backgroundImage: itemUrl ? `url(${itemUrl}), var(--glow-item)` : 'var(--glow-item)' }}
+          style={{ backgroundImage: itemUrl ? `url(${itemUrl})` : 'none' }}
         />
         <div className="item-notification-text">
           <span className="item-notification-action">{props.item.text}</span>
@@ -88,7 +88,7 @@ export const ItemNotificationsProvider = ({ children }: { children: React.ReactN
     <ItemNotificationsContext.Provider value={{ add }}>
       {children}
       {createPortal(
-        <TransitionGroup className="item-notification-container shade-spot-leb hud">
+        <TransitionGroup className="item-notification-container">
           {queue.values.map((notification, index) => (
             <Fade key={`item-notification-${index}`}>
               <ItemNotification item={notification.item} ref={notification.ref} />

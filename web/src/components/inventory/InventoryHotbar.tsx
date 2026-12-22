@@ -35,7 +35,7 @@ const InventoryHotbar: React.FC = () => {
   if (lebego) {
     return (
       <SlideUp in={hotbarVisible}>
-        <div className="hotbar-shelf shelf-row shade-spot hud">
+        <div className="hotbar-shelf shelf-row game-plate">
           <div className="shelf-board"><i /></div>
           {items.map((item) => (
             <div className="shelf-slot" key={`hotbar-${item.slot}`}>
@@ -54,8 +54,8 @@ const InventoryHotbar: React.FC = () => {
           <div
             className={`hotbar-item-slot ${isSlotWithItem(item) ? 'filled' : ''}`}
             style={{
-              // SolRP: the picture over a soft light (--glow-item), so dark items stand out from the tile.
-        backgroundImage: item?.name ? `url(${getItemUrl(item as SlotWithItem)}), var(--glow-item)` : 'none',
+              // SolRP: over the running game there is no light behind the picture (DESIGN.md 10.4).
+              backgroundImage: item?.name ? `url(${getItemUrl(item as SlotWithItem)})` : 'none',
             }}
             key={`hotbar-${item.slot}`}
           >

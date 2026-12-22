@@ -283,12 +283,11 @@
     bottom: calc(46 * var(--lpx));
   }
 
-  // The details that come after half a second: no card either.
+  // The details that come after half a second: a small plate, there are items under it.
   .tooltip-wrapper {
-    background: var(--leb-sheet);
-    border-radius: var(--radius-m);
-    box-shadow: none;
-    text-shadow: var(--leb-shadow);
+    border-radius: var(--radius-plate);
+    background: var(--color-plate);
+    box-shadow: var(--shadow-plate);
     .tooltip-sub,
     .tooltip-tag,
     .tooltip-description,
@@ -300,17 +299,12 @@
     }
   }
 
-  // Right-click menu: a floating list, no card.
+  // Right-click menu: a small plate as well.
   .context-menu-list {
-    background: none;
-    box-shadow: none;
-    padding: calc(10 * var(--lpx)) calc(14 * var(--lpx));
-  }
-  .tooltip-wrapper::before,
-  .context-menu-list::before {
-    // Darker and tighter than behind a list on the game: there are items under these.
-    --spot: calc(52 * var(--mpx));
-    background: linear-gradient(var(--shade-alone), var(--shade-alone)), linear-gradient(var(--shade-alone), var(--shade-alone)), var(--shade-alone);
+    border-radius: var(--radius-plate);
+    background: var(--color-plate);
+    box-shadow: var(--shadow-plate);
+    padding: calc(8 * var(--lpx)) calc(6 * var(--lpx));
   }
   .context-menu-item {
     background: none;
@@ -329,17 +323,29 @@
     }
   }
 
-  // The hotbar over the game (TAB): the same first shelf, smaller, on the HUD's soft darkening.
+  // The hotbar over the game (TAB): the same first shelf, smaller, on a plate. Nothing fades or mirrors here.
   .hotbar-shelf {
     position: absolute;
     left: 50%;
     bottom: calc(50 * var(--lpx));
     transform: translateX(-50%);
     width: calc(560 * var(--lpx));
-    height: calc(132 * var(--lpx));
-    padding: 0 calc(20 * var(--lpx));
-    text-shadow: var(--leb-shadow-hud);
+    height: calc(144 * var(--lpx));
+    padding: 0 calc(14 * var(--lpx));
+    .shelf-mirror {
+      display: none;
+    }
+    .shelf-board::before,
+    .shelf-board::after {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .shelf-board::after {
+      height: calc(10 * var(--lpx));
+    }
     .shelf-board {
+      left: calc(6 * var(--lpx));
+      right: calc(6 * var(--lpx));
       top: calc(78 * var(--lpx));
     }
     .shelf-slot {
@@ -362,17 +368,9 @@
     }
   }
 
-  // Item notices (added / removed): no plate, a picture and shadowed text.
-  .item-notification-container:empty::before {
-    display: none;
-  }
-  .item-notification {
-    background: none;
-    text-shadow: var(--leb-shadow-hud);
-  }
+  // Item notices (added / removed): the picture without its tile light.
   .item-notification-picture {
     background-size: 90%, 0 0;
-    filter: var(--leb-drop);
   }
 
   .item-drag-preview {

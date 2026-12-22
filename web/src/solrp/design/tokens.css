@@ -102,12 +102,30 @@ html {
 
   /* Text placed straight on the picture or the game always carries this shadow. */
   --shadow-text: 0 1px 2px rgba(0, 0, 0, 0.7), 0 0.19rem 1.3rem rgba(0, 0, 0, 0.55);
-  /* Meters straight on the game: the EMPTY part is dark and the full part white, so it reads in front
-     of snow how full it is; a light hairline around it shows the empty part at night. */
-  --color-track-dark: rgba(8, 6, 12, 0.62);
-  --color-bar-line: rgba(255, 255, 255, 0.4);
-  --shadow-bar: 0 0 0 0.07rem var(--color-bar-line), 0 0.06rem 0.35rem rgba(0, 0, 0, 0.6);
-  --shadow-icon: drop-shadow(0 0 0.07rem rgba(0, 0, 0, 0.9)) drop-shadow(0 0.06rem 0.2rem rgba(0, 0, 0, 0.6));
+  /* Straight on the running game (DESIGN.md 10.4): never a fog, a soft spot or a partial darkening. What is
+     always there (money, meters, speed, street) has a tight dark contour as thick as the letter asks for;
+     what comes up to be read or chosen sits on a small dark plate that hugs the text. Classes at the end
+     of this file: .game-line and .game-plate. The contour is in em: put it on the element with the text. */
+  --shadow-contour:
+    0 calc(-1 * max(1px, 0.05em)) calc(0.4 * var(--mpx)) rgba(8, 6, 12, 0.78), 0 max(1px, 0.05em) calc(0.4 * var(--mpx)) rgba(8, 6, 12, 0.78),
+    calc(-1 * max(1px, 0.05em)) 0 calc(0.4 * var(--mpx)) rgba(8, 6, 12, 0.78), max(1px, 0.05em) 0 calc(0.4 * var(--mpx)) rgba(8, 6, 12, 0.78),
+    calc(-1 * max(0.8px, 0.036em)) calc(-1 * max(0.8px, 0.036em)) calc(0.4 * var(--mpx)) rgba(8, 6, 12, 0.78),
+    max(0.8px, 0.036em) calc(-1 * max(0.8px, 0.036em)) calc(0.4 * var(--mpx)) rgba(8, 6, 12, 0.78),
+    calc(-1 * max(0.8px, 0.036em)) max(0.8px, 0.036em) calc(0.4 * var(--mpx)) rgba(8, 6, 12, 0.78),
+    max(0.8px, 0.036em) max(0.8px, 0.036em) calc(0.4 * var(--mpx)) rgba(8, 6, 12, 0.78),
+    0 0.06em 0.22em rgba(0, 0, 0, 0.5);
+  /* The same for signs and pictures. */
+  --shadow-icon: drop-shadow(0 0 max(0.6px, calc(0.45 * var(--mpx))) rgba(8, 6, 12, 0.9)) drop-shadow(0 0 max(0.6px, calc(0.45 * var(--mpx))) rgba(8, 6, 12, 0.9)) drop-shadow(0 0 max(0.6px, calc(0.45 * var(--mpx))) rgba(8, 6, 12, 0.5));
+  --color-plate: rgba(12, 11, 16, 0.84);
+  --shadow-plate: 0 calc(1.35 * var(--mpx)) calc(6.7 * var(--mpx)) rgba(0, 0, 0, 0.28);
+  --shadow-plate-on: var(--shadow-plate), 0 0 0 max(1px, calc(0.5 * var(--mpx))) rgba(8, 6, 12, 0.35);   /* the chosen, white one */
+  --color-plate-key: rgba(255, 255, 255, 0.14);     /* the key cap of a row that is not chosen */
+  --color-plate-soft: rgba(255, 255, 255, 0.8);     /* a small title or label on a plate */
+  --radius-plate: calc(8 * var(--mpx));             /* 12 px at 1080p */
+  /* Meters: the EMPTY part is dark and the full part white, so it reads in front of snow how full it is; a
+     light line inside shows the empty part at night, a dark rim outside holds it together. */
+  --color-track-dark: rgba(8, 6, 12, 0.6);
+  --shadow-bar: inset 0 0 0 max(1px, calc(0.67 * var(--mpx))) rgba(255, 255, 255, 0.3), 0 0 0 max(1px, var(--mpx)) rgba(8, 6, 12, 0.78);
   /* Dark contour, like GTA's own on-screen text: for longer text on the game (chat) that must read
      in front of bright sky, palms and white walls. 8 hard 1px offsets + the soft shadow. */
   --shadow-text-strong:
@@ -116,9 +134,6 @@ html {
     0 -0.09rem 0 rgba(0, 0, 0, 0.9), 0 0.09rem 0 rgba(0, 0, 0, 0.9),
     -0.09rem 0 0 rgba(0, 0, 0, 0.9), 0.09rem 0 0 rgba(0, 0, 0, 0.9),
     0 0.12rem 0.6rem rgba(0, 0, 0, 0.6);
-
-  /* Behind the prompt of a place in the world (szn_places): as strong as behind the HUD (--shade-hud), no panel. */
-  --fog-prompt: radial-gradient(closest-side, var(--shade-hud) 62%, rgba(0, 0, 0, calc((0.4 + 1.15 * (var(--shade) - 1)) * 0.933)) 68%, rgba(0, 0, 0, calc((0.4 + 1.15 * (var(--shade) - 1)) * 0.75)) 75%, rgba(0, 0, 0, calc((0.4 + 1.15 * (var(--shade) - 1)) * 0.5)) 81%, rgba(0, 0, 0, calc((0.4 + 1.15 * (var(--shade) - 1)) * 0.25)) 87%, rgba(0, 0, 0, calc((0.4 + 1.15 * (var(--shade) - 1)) * 0.067)) 94%, transparent);
 
   /* Darkening behind an open menu (DESIGN.md 10.). The game goes down to 70% brightness, and a layer
      of 40% lies behind the texts: together 58%, so white text reads even in front of snow.
@@ -134,10 +149,6 @@ html {
   /* Labels and second lines on the darkened game: brighter than --color-text-soft (4.5:1 in front of white). */
   --color-text-on-shade: rgba(255, 255, 255, 0.93);
   --color-cash-on-shade: #dcfee9; /* small money text there; over 24 px the normal green reads */
-  /* Behind the groups of the HUD (money, meters, speed, street, prompt, progress, hotbar, notices): 40%
-     by day, 54% in snow (--shade 1.125: white text just reaches 4.5:1 there), 25% at --shade 0.87; at
-     night set --shade to that or less. Used through the class .shade-spot.hud (end of this file). */
-  --shade-hud: rgba(0, 0, 0, calc(0.4 + 1.15 * (var(--shade) - 1)));
   /* A white hairline straight on the game: a dark pair under it, or it is gone on snow. */
   --shadow-hair: 0 1px 0 rgba(8, 6, 12, 0.55);
 
@@ -257,30 +268,24 @@ html {
 .logo-a1 { stop-color: var(--logo-from); } .logo-a2 { stop-color: var(--logo-to); }
 .logo-b1 { stop-color: var(--logo-fold-1); } .logo-b2 { stop-color: var(--logo-fold-2); } .logo-b3 { stop-color: var(--logo-fold-3); }
 
-/* A soft darkening behind one group of texts straight on the game: full strength under the group, then it
- * fades out over --spot on every side, so there is no plate and no edge to see, not even on snow (two
- * eased masks; no blur). On the group's own positioned element: class="shade-spot" (60%, small lists),
- * "shade-spot hud" (--shade-hud), "shade-spot layer" (40%, over a game that is darker already).
- * shade-spot-leb: only in the Lebegő style, where the card behind the text is gone. */
-.shade-spot::before,
-[data-theme="lebego"] .shade-spot-leb::before {
+/* Straight on the running game (DESIGN.md 10.4). Always on screen: a contour, nothing behind it. */
+.game-line, .game-line * { text-shadow: var(--shadow-contour); }
+.game-line .key { box-shadow: 0 0 0 max(1px, calc(0.6 * var(--mpx))) var(--color-track-dark); text-shadow: none; }
+/* Comes up to be read or chosen: a small dark plate around exactly the text. No glass, no blur, no frame. */
+.game-plate { border-radius: var(--radius-plate); background: var(--color-plate); box-shadow: var(--shadow-plate); }
+.game-plate.game-plate, .game-plate.game-plate * { text-shadow: none; }
+/* "Sötét lap a szöveg mögött" (the player's comfort option): the always visible groups get the same plate. */
+[data-backdrop] .game-line { position: relative; isolation: isolate; }
+[data-backdrop] .game-line, [data-backdrop] .game-line * { text-shadow: none; }
+[data-backdrop] .game-line::before {
   content: "";
   position: absolute;
-  --spot: calc(250 * var(--mpx));
-  inset: calc(var(--spot) * -1);
+  inset: calc(-6 * var(--mpx)) calc(-8 * var(--mpx));
   z-index: -1;
-  background: var(--shade-alone);
-  -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.024) calc(var(--spot) * 0.1), rgba(0, 0, 0, 0.095) calc(var(--spot) * 0.2), rgba(0, 0, 0, 0.206) calc(var(--spot) * 0.3), rgba(0, 0, 0, 0.345) calc(var(--spot) * 0.4), rgba(0, 0, 0, 0.5) calc(var(--spot) * 0.5), rgba(0, 0, 0, 0.655) calc(var(--spot) * 0.6), rgba(0, 0, 0, 0.794) calc(var(--spot) * 0.7), rgba(0, 0, 0, 0.905) calc(var(--spot) * 0.8), rgba(0, 0, 0, 0.976) calc(var(--spot) * 0.9), #000 var(--spot), #000 calc(100% - var(--spot)), rgba(0, 0, 0, 0.976) calc(100% - var(--spot) * 0.9), rgba(0, 0, 0, 0.905) calc(100% - var(--spot) * 0.8), rgba(0, 0, 0, 0.794) calc(100% - var(--spot) * 0.7), rgba(0, 0, 0, 0.655) calc(100% - var(--spot) * 0.6), rgba(0, 0, 0, 0.5) calc(100% - var(--spot) * 0.5), rgba(0, 0, 0, 0.345) calc(100% - var(--spot) * 0.4), rgba(0, 0, 0, 0.206) calc(100% - var(--spot) * 0.3), rgba(0, 0, 0, 0.095) calc(100% - var(--spot) * 0.2), rgba(0, 0, 0, 0.024) calc(100% - var(--spot) * 0.1), transparent), linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.024) calc(var(--spot) * 0.1), rgba(0, 0, 0, 0.095) calc(var(--spot) * 0.2), rgba(0, 0, 0, 0.206) calc(var(--spot) * 0.3), rgba(0, 0, 0, 0.345) calc(var(--spot) * 0.4), rgba(0, 0, 0, 0.5) calc(var(--spot) * 0.5), rgba(0, 0, 0, 0.655) calc(var(--spot) * 0.6), rgba(0, 0, 0, 0.794) calc(var(--spot) * 0.7), rgba(0, 0, 0, 0.905) calc(var(--spot) * 0.8), rgba(0, 0, 0, 0.976) calc(var(--spot) * 0.9), #000 var(--spot), #000 calc(100% - var(--spot)), rgba(0, 0, 0, 0.976) calc(100% - var(--spot) * 0.9), rgba(0, 0, 0, 0.905) calc(100% - var(--spot) * 0.8), rgba(0, 0, 0, 0.794) calc(100% - var(--spot) * 0.7), rgba(0, 0, 0, 0.655) calc(100% - var(--spot) * 0.6), rgba(0, 0, 0, 0.5) calc(100% - var(--spot) * 0.5), rgba(0, 0, 0, 0.345) calc(100% - var(--spot) * 0.4), rgba(0, 0, 0, 0.206) calc(100% - var(--spot) * 0.3), rgba(0, 0, 0, 0.095) calc(100% - var(--spot) * 0.2), rgba(0, 0, 0, 0.024) calc(100% - var(--spot) * 0.1), transparent), radial-gradient(closest-side, #000 60%, rgba(0, 0, 0, 0.962) 65%, rgba(0, 0, 0, 0.854) 70%, rgba(0, 0, 0, 0.691) 75%, rgba(0, 0, 0, 0.5) 80%, rgba(0, 0, 0, 0.309) 85%, rgba(0, 0, 0, 0.146) 90%, rgba(0, 0, 0, 0.038) 95%, transparent);
-  mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.024) calc(var(--spot) * 0.1), rgba(0, 0, 0, 0.095) calc(var(--spot) * 0.2), rgba(0, 0, 0, 0.206) calc(var(--spot) * 0.3), rgba(0, 0, 0, 0.345) calc(var(--spot) * 0.4), rgba(0, 0, 0, 0.5) calc(var(--spot) * 0.5), rgba(0, 0, 0, 0.655) calc(var(--spot) * 0.6), rgba(0, 0, 0, 0.794) calc(var(--spot) * 0.7), rgba(0, 0, 0, 0.905) calc(var(--spot) * 0.8), rgba(0, 0, 0, 0.976) calc(var(--spot) * 0.9), #000 var(--spot), #000 calc(100% - var(--spot)), rgba(0, 0, 0, 0.976) calc(100% - var(--spot) * 0.9), rgba(0, 0, 0, 0.905) calc(100% - var(--spot) * 0.8), rgba(0, 0, 0, 0.794) calc(100% - var(--spot) * 0.7), rgba(0, 0, 0, 0.655) calc(100% - var(--spot) * 0.6), rgba(0, 0, 0, 0.5) calc(100% - var(--spot) * 0.5), rgba(0, 0, 0, 0.345) calc(100% - var(--spot) * 0.4), rgba(0, 0, 0, 0.206) calc(100% - var(--spot) * 0.3), rgba(0, 0, 0, 0.095) calc(100% - var(--spot) * 0.2), rgba(0, 0, 0, 0.024) calc(100% - var(--spot) * 0.1), transparent), linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.024) calc(var(--spot) * 0.1), rgba(0, 0, 0, 0.095) calc(var(--spot) * 0.2), rgba(0, 0, 0, 0.206) calc(var(--spot) * 0.3), rgba(0, 0, 0, 0.345) calc(var(--spot) * 0.4), rgba(0, 0, 0, 0.5) calc(var(--spot) * 0.5), rgba(0, 0, 0, 0.655) calc(var(--spot) * 0.6), rgba(0, 0, 0, 0.794) calc(var(--spot) * 0.7), rgba(0, 0, 0, 0.905) calc(var(--spot) * 0.8), rgba(0, 0, 0, 0.976) calc(var(--spot) * 0.9), #000 var(--spot), #000 calc(100% - var(--spot)), rgba(0, 0, 0, 0.976) calc(100% - var(--spot) * 0.9), rgba(0, 0, 0, 0.905) calc(100% - var(--spot) * 0.8), rgba(0, 0, 0, 0.794) calc(100% - var(--spot) * 0.7), rgba(0, 0, 0, 0.655) calc(100% - var(--spot) * 0.6), rgba(0, 0, 0, 0.5) calc(100% - var(--spot) * 0.5), rgba(0, 0, 0, 0.345) calc(100% - var(--spot) * 0.4), rgba(0, 0, 0, 0.206) calc(100% - var(--spot) * 0.3), rgba(0, 0, 0, 0.095) calc(100% - var(--spot) * 0.2), rgba(0, 0, 0, 0.024) calc(100% - var(--spot) * 0.1), transparent), radial-gradient(closest-side, #000 60%, rgba(0, 0, 0, 0.962) 65%, rgba(0, 0, 0, 0.854) 70%, rgba(0, 0, 0, 0.691) 75%, rgba(0, 0, 0, 0.5) 80%, rgba(0, 0, 0, 0.309) 85%, rgba(0, 0, 0, 0.146) 90%, rgba(0, 0, 0, 0.038) 95%, transparent);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-composite: source-in; /* the game's older browser knows only this name */
-  mask-composite: intersect;
-  pointer-events: none;
+  border-radius: var(--radius-plate);
+  background: var(--color-plate);
+  box-shadow: var(--shadow-plate);
 }
-.shade-spot.hud::before,
-[data-theme="lebego"] .shade-spot-leb.hud::before { --spot: calc(160 * var(--mpx)); background: var(--shade-hud); }
-.shade-spot.layer::before { --spot: calc(180 * var(--mpx)); background: var(--shade-layer); }
 
 /* "Kevesebb mozgás" (the player's comfort option, design/theme/theme.ts): no animations. */
 [data-reduce-motion] *, [data-reduce-motion] *::before, [data-reduce-motion] *::after {

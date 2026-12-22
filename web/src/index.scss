@@ -798,8 +798,6 @@ body.inv-dragging {
   align-items: center;
   gap: calc(10 * var(--mpx));
   padding: calc(6 * var(--mpx)) calc(14 * var(--mpx)) calc(6 * var(--mpx)) calc(6 * var(--mpx));
-  border-radius: var(--radius-s);
-  background: var(--color-notice);
   color: var(--color-text);
   white-space: nowrap;
 }
@@ -824,7 +822,7 @@ body.inv-dragging {
   font-size: var(--text-label);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-text);
+  color: var(--color-plate-soft);
 }
 
 .item-notification-item {

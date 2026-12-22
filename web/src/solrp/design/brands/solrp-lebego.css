@@ -14,8 +14,8 @@
   /* One Lebegő reference pixel (1600x900 canvas) = 0.8 of a 1280x720 mockup pixel. */
   --lpx: calc(var(--mpx) * 0.8);
 
-  /* Behind floating text: the world darker, and a layer that covers every text and the 120-200 px
-   * around it (tokens.css --shade-*; the one knob is --shade). Behind a small list: the class .shade-spot. */
+  /* Behind an open menu: the whole picture darker (tokens.css --shade-*; the one knob is --shade).
+   * On the running game nothing of this: contour or plate (.game-line, .game-plate). */
   --leb-world: linear-gradient(var(--shade-world), var(--shade-world));
   /* The centred menus: the whole picture evenly darker. No band and no edge, whatever is behind. */
   --leb-fog-center: var(--shade-full);
@@ -24,13 +24,11 @@
     linear-gradient(90deg, var(--shade-layer) calc(570 * var(--lpx)), rgba(8, 6, 12, calc(0.388 * var(--shade))) calc(651 * var(--lpx)), rgba(8, 6, 12, calc(0.353 * var(--shade))) calc(732 * var(--lpx)), rgba(8, 6, 12, calc(0.300 * var(--shade))) calc(813 * var(--lpx)), rgba(8, 6, 12, calc(0.235 * var(--shade))) calc(894 * var(--lpx)), rgba(8, 6, 12, calc(0.165 * var(--shade))) calc(976 * var(--lpx)), rgba(8, 6, 12, calc(0.100 * var(--shade))) calc(1057 * var(--lpx)), rgba(8, 6, 12, calc(0.047 * var(--shade))) calc(1138 * var(--lpx)), rgba(8, 6, 12, calc(0.012 * var(--shade))) calc(1219 * var(--lpx)), transparent calc(1300 * var(--lpx))),
     linear-gradient(0deg, var(--shade-layer) calc(80 * var(--lpx)), rgba(8, 6, 12, calc(0.388 * var(--shade))) calc(118 * var(--lpx)), rgba(8, 6, 12, calc(0.353 * var(--shade))) calc(156 * var(--lpx)), rgba(8, 6, 12, calc(0.300 * var(--shade))) calc(193 * var(--lpx)), rgba(8, 6, 12, calc(0.235 * var(--shade))) calc(231 * var(--lpx)), rgba(8, 6, 12, calc(0.165 * var(--shade))) calc(269 * var(--lpx)), rgba(8, 6, 12, calc(0.100 * var(--shade))) calc(307 * var(--lpx)), rgba(8, 6, 12, calc(0.047 * var(--shade))) calc(344 * var(--lpx)), rgba(8, 6, 12, calc(0.012 * var(--shade))) calc(382 * var(--lpx)), transparent calc(420 * var(--lpx))),
     var(--leb-world);
-  --leb-fog-moment: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(8, 6, 12, 0.85) 0%, rgba(8, 6, 12, 0.4) 70%, rgba(8, 6, 12, 0.15) 100%);
+  --leb-fog-moment: var(--shade-full);
 
   /* Every text carries a shadow. */
   --leb-shadow: 0 calc(1 * var(--lpx)) calc(2 * var(--lpx)) rgba(0, 0, 0, 0.65), 0 0 calc(14 * var(--lpx)) rgba(0, 0, 0, 0.45);
   --leb-shadow-strong: 0 calc(1 * var(--lpx)) calc(2 * var(--lpx)) rgba(0, 0, 0, 0.75), 0 0 calc(18 * var(--lpx)) rgba(0, 0, 0, 0.55);
-  /* Straight on the game with nothing behind it (HUD, notices, hints): tighter and darker. */
-  --leb-shadow-hud: 0 0 calc(2 * var(--lpx)) rgba(0, 0, 0, 0.9), 0 calc(1 * var(--lpx)) calc(4 * var(--lpx)) rgba(0, 0, 0, 0.8), 0 0 calc(16 * var(--lpx)) rgba(0, 0, 0, 0.6);
   --leb-icon-shadow: drop-shadow(0 calc(1 * var(--lpx)) calc(2 * var(--lpx)) rgba(0, 0, 0, 0.65));   /* small icons */
   --leb-drop: drop-shadow(0 calc(12 * var(--lpx)) calc(12 * var(--lpx)) rgba(0, 0, 0, 0.7));   /* item pictures */
 
@@ -48,9 +46,7 @@
   /* Lines, switches, sliders: thin and round. */
   --leb-bar: calc(5 * var(--lpx));
   --leb-track: var(--color-track-dark);       /* the empty part is dark, the full part white */
-  /* Around a meter: a light hairline (the empty part shows at night too) + soft shadow. */
-  --leb-bar-shadow: 0 0 0 calc(1 * var(--lpx)) var(--color-bar-line), 0 calc(1 * var(--lpx)) calc(6 * var(--lpx)) rgba(0, 0, 0, 0.6);
-  --leb-bar-icon-shadow: drop-shadow(0 0 calc(1 * var(--lpx)) rgba(0, 0, 0, 0.9)) drop-shadow(0 calc(1 * var(--lpx)) calc(3 * var(--lpx)) rgba(0, 0, 0, 0.6));
+  --leb-bar-shadow: var(--shadow-bar);
   --leb-key-dim: rgba(255, 255, 255, 0.25);     /* key cap of a secondary action */
   --leb-key-off: rgba(14, 12, 17, 0.6);         /* key cap of a row that is not selected */
 
