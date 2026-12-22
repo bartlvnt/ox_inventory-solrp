@@ -110,6 +110,9 @@
 
 /* --- Texts of a shelf screen --- */
 .shelf-screen { position: absolute; inset: 0; text-shadow: var(--leb-shadow); }
+/* Low specificity (:where), so every class wins over this reset. */
+:where(.shelf-screen) button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-shadow: inherit; cursor: pointer; }
+:where(.shelf-screen) button:disabled { cursor: default; }
 
 /* Text tabs over the shelf; a short arc under the active one. */
 .shelf-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(6 * var(--lpx)) calc(42 * var(--lpx)); }
@@ -149,6 +152,7 @@
 
 /* The chosen item: its name big, one line of facts under it. */
 .shelf-name {
+  flex: none;
   margin: 0;
   max-width: 100%;
   overflow: hidden;
