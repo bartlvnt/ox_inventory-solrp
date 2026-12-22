@@ -27,6 +27,9 @@
 .jm h1, .jm h2, .jm h3, .jm p { margin: 0; }
 .jm button { border: 0; padding: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
 .jm button:disabled { cursor: default; }
+/* Where the keyboard or the controller stands. Not after a click. */
+.jm :focus { outline: none; }
+.jm :focus-visible { outline: max(2px, calc(3 * var(--jg))) solid var(--color-text); outline-offset: calc(2 * var(--jg)); }
 .jm svg.jm-ic { flex: none; width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* Titles, names, large numbers, money. The unit stays small: <small>. Room for the marks of Ő and Ű. */
 .jm-title { font-family: var(--font-display); font-weight: 700; line-height: 1.05; letter-spacing: 0.015em; text-transform: uppercase; }
@@ -75,6 +78,7 @@
   text-transform: uppercase; white-space: nowrap; transition: transform var(--jm-press) var(--jm-ease-move), opacity var(--jm-quick) var(--jm-ease-move);
 }
 .jm .jm-btn.main { background: linear-gradient(90deg, var(--jm-brand-a), var(--jm-brand-b)); color: var(--jm-on-brand); }
+.jm .jm-btn.red { background: var(--jm-red); color: var(--jm-on-red); }
 .jm .jm-btn:not(:disabled):hover { opacity: 0.88; }
 .jm .jm-btn:not(:disabled):active { transform: scale(0.97); }
 .jm .jm-btn:disabled { background: var(--color-disabled); color: var(--color-on-disabled); }
@@ -131,10 +135,19 @@
 .jm-bar > * { flex: 1 1 0; min-width: 0; }
 .jm-bar > * + *::before { content: ''; position: absolute; left: 0; top: 18%; bottom: 18%; width: 1px; background: var(--jm-line); }
 
+/* A question over the whole screen: "Kilépek a szerverről". */
+.jm-ask { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; background: var(--jm-veil); animation: jm-fade var(--jm-quick) var(--jm-ease-out); }
+.jm-ask > .jm-window { width: calc(760 * var(--jg)); padding: calc(40 * var(--jg)) calc(44 * var(--jg)); animation: jm-rise var(--jm-in) var(--jm-ease-out); }
+.jm-ask h2 { font-size: calc(38 * var(--ju)); } .jm-ask p { margin: calc(14 * var(--jg)) 0 calc(28 * var(--jg)); line-height: 1.45; }
+.jm-ask-foot { display: flex; justify-content: flex-end; gap: calc(12 * var(--jg)); }
+/* A word from the game: it worked, or it did not. */
+.jm-toast { position: absolute; left: 50%; bottom: calc(34 * var(--jg)); z-index: 9; transform: translateX(-50%); display: flex; align-items: center; gap: calc(12 * var(--ju)); padding: calc(13 * var(--ju)) calc(22 * var(--ju)); border-radius: calc(14 * var(--ju)); background: linear-gradient(180deg, var(--jm-bg-a), var(--jm-bg-b)); box-shadow: var(--jm-edge), var(--jm-shadow); font-weight: 700; white-space: nowrap; animation: jm-fade var(--jm-quick) var(--jm-ease-out); }
+.jm-toast .jm-ic { color: var(--jm-ok); } .jm-toast.bad .jm-ic { color: var(--jm-bad); }
+
 /* --- Settings and lines --- */
 .jm .jm-switch { flex: none; position: relative; width: calc(58 * var(--ju)); height: calc(32 * var(--ju)); border-radius: calc(16 * var(--ju)); background: var(--jm-track); }
 .jm-switch i { position: absolute; left: calc(4 * var(--ju)); top: calc(4 * var(--ju)); width: calc(24 * var(--ju)); height: calc(24 * var(--ju)); border-radius: 50%; background: var(--color-text); transition: transform var(--jm-quick) var(--jm-ease-move); }
-.jm .jm-switch.on { background: var(--jm-ok); } .jm-switch.on i { transform: translateX(calc(26 * var(--ju))); }
+.jm .jm-switch.on { background: var(--jm-switch); } .jm-switch.on i { transform: translateX(calc(26 * var(--ju))); }
 .jm-stepper { display: inline-flex; align-items: center; gap: calc(12 * var(--ju)); }
 .jm .jm-stepper button { width: calc(40 * var(--ju)); height: calc(40 * var(--ju)); border-radius: calc(10 * var(--ju)); background: var(--jm-tile-on); display: grid; place-items: center; transition: transform var(--jm-press) var(--jm-ease-move); }
 .jm .jm-stepper button:active { transform: scale(0.97); } .jm .jm-stepper button:disabled { opacity: 0.4; }
@@ -156,5 +169,5 @@
 /* "Kevesebb mozgás": only a short fade is left. (tokens.css cuts every other animation and transition to nothing.) */
 [data-reduce-motion] .jm-window, [data-reduce-motion] .jm-veil { transition: opacity var(--jm-quick) linear !important; }
 [data-reduce-motion] .jm[data-state] .jm-window { transform: none; }
-[data-reduce-motion] .jm-rise, [data-reduce-motion] .jm-figure, [data-reduce-motion] .jm-turn-next, [data-reduce-motion] .jm-turn-prev { animation: jm-fade var(--jm-quick) linear !important; }
+[data-reduce-motion] .jm-ask > .jm-window, [data-reduce-motion] .jm-rise, [data-reduce-motion] .jm-figure, [data-reduce-motion] .jm-turn-next, [data-reduce-motion] .jm-turn-prev { animation: jm-fade var(--jm-quick) linear !important; }
 [data-reduce-motion] .jm-shake, [data-reduce-motion] .jm-pop { animation: none !important; }

@@ -238,6 +238,14 @@ html {
   --jm-tint-warm: rgba(255, 138, 90, 0.2); --jm-tint-cool: rgba(111, 168, 255, 0.2); --jm-tint-bad: rgba(255, 90, 106, 0.2); --jm-tint-ok: rgba(88, 214, 141, 0.2);
   --jm-hot: linear-gradient(180deg, transparent, rgba(255, 110, 90, 0.2));       /* the chosen part of the bottom bar */
   --jm-done: linear-gradient(180deg, #2f9a5c, #1d6b3f);
+  --jm-back: rgba(30, 27, 38, 0.86);                 /* a tile that stands on the veil itself, with no window (the ESC menu) */
+  --jm-tile-warm: radial-gradient(90% 120% at 74% 40%, rgba(190, 118, 40, 0.85), transparent 70%); --jm-tile-red: radial-gradient(110% 80% at 50% 0%, rgba(178, 54, 66, 0.95), transparent 78%);
+  --jm-tile-blue: radial-gradient(110% 80% at 50% 0%, rgba(96, 76, 190, 0.95), transparent 78%); --jm-tile-pink: radial-gradient(70% 90% at 82% 40%, rgba(150, 48, 84, 0.8), transparent 75%);
+  --jm-red: #ff5a6a; --jm-on-red: #1a0a0e;           /* "Bejelentem", with dark letters */
+  --jm-violet: #6a48ee;
+  --jm-set-on: linear-gradient(180deg, rgba(92, 42, 52, 0.62), rgba(74, 36, 46, 0.72)); --jm-set-at: linear-gradient(180deg, rgba(112, 50, 62, 0.95), rgba(140, 58, 74, 0.95));
+  --jm-switch: #c2643c; --jm-dot: #ff9a66;
+  --jm-field: rgba(10, 8, 14, 0.62); --jm-paper: #f6f4f1;   /* a field to write in; the white search field */
   --jm-avatar: linear-gradient(150deg, #4a4260, #2a2438);
   /* Kinds of items: the color, the same one deep enough for small white text, and the dark it runs into. */
   --jm-cat-health: #e0364e; --jm-cat-health-deep: #ce3248; --jm-cat-health-dark: #231a26;
