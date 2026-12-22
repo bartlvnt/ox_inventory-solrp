@@ -106,9 +106,6 @@
     height: calc(154 * var(--lpx));
     padding: 0 calc(50 * var(--lpx));
     box-sizing: border-box;
-    .shelf-board {
-      top: calc(100 * var(--lpx));
-    }
   }
   .shelf-slot {
     --size: calc(88 * var(--lpx));
@@ -140,10 +137,6 @@
   }
   .shelf-rows .shelf-slot.away .shelf-item {
     opacity: 0.25;
-  }
-  // A full stash: only the chosen item keeps its reflection.
-  .many .shelf-slot:not(.on) .shelf-mirror {
-    display: none;
   }
   // An empty place, only while something is dragged.
   .shelf-free {
@@ -283,22 +276,6 @@
     bottom: calc(46 * var(--lpx));
   }
 
-  // The details that come after half a second: a small plate, there are items under it.
-  .tooltip-wrapper {
-    border-radius: var(--radius-plate);
-    background: var(--color-plate);
-    box-shadow: var(--shadow-plate);
-    .tooltip-sub,
-    .tooltip-tag,
-    .tooltip-description,
-    .tooltip-row-label {
-      color: var(--leb-soft);
-    }
-    .tooltip-section {
-      border-top-color: var(--leb-hair);
-    }
-  }
-
   // Right-click menu: a small plate as well.
   .context-menu-list {
     border-radius: var(--radius-plate);
@@ -323,7 +300,7 @@
     }
   }
 
-  // The hotbar over the game (TAB): the same first shelf, smaller, on a plate. Nothing fades or mirrors here.
+  // The hotbar over the game (TAB): the same first shelf, smaller, on a plate.
   .hotbar-shelf {
     position: absolute;
     left: 50%;
@@ -332,22 +309,6 @@
     width: calc(560 * var(--lpx));
     height: calc(144 * var(--lpx));
     padding: 0 calc(14 * var(--lpx));
-    .shelf-mirror {
-      display: none;
-    }
-    .shelf-board::before,
-    .shelf-board::after {
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-    .shelf-board::after {
-      height: calc(10 * var(--lpx));
-    }
-    .shelf-board {
-      left: calc(6 * var(--lpx));
-      right: calc(6 * var(--lpx));
-      top: calc(78 * var(--lpx));
-    }
     .shelf-slot {
       --size: calc(66 * var(--lpx));
       cursor: default;

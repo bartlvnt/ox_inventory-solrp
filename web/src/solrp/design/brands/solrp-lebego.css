@@ -38,7 +38,7 @@
   --leb-line: calc(2 * var(--lpx));
   --leb-line-glow: 0 0 0 1px rgba(8, 6, 12, 0.4), 0 1px calc(3 * var(--lpx)) rgba(0, 0, 0, 0.6);   /* the dark pair of a white line */
   --leb-mark: calc(24 * var(--lpx));            /* the short line before the selected row */
-  --leb-halo: radial-gradient(circle, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.06) 50%, transparent 70%);
+  --leb-halo: radial-gradient(closest-side, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.07) 50%, rgba(255, 255, 255, 0.02) 78%, transparent);
   --leb-icon-glow: drop-shadow(0 0 calc(8 * var(--lpx)) rgba(255, 255, 255, 0.25));
   --leb-cash-glow: 0 0 calc(50 * var(--lpx)) rgba(141, 240, 182, 0.35), 0 calc(6 * var(--lpx)) calc(20 * var(--lpx)) rgba(0, 0, 0, 0.6);
   --leb-hair: rgba(255, 255, 255, 0.4);         /* hairlines; always with --shadow-hair under them */
@@ -50,15 +50,7 @@
   --leb-key-dim: rgba(255, 255, 255, 0.25);     /* key cap of a secondary action */
   --leb-key-off: rgba(14, 12, 17, 0.6);         /* key cap of a row that is not selected */
 
-  /* The shelf (DESIGN.md 10.6, design/shelf/shelf.css): items stand on a thin sheet of glass.
-   * --shelf-glass is the ONE switch: 1 = glass (bright edge, thickness, reflection), 0 = a plain line. */
-  --shelf-glass: 1;
-  --shelf-ends: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
-  --shelf-light: linear-gradient(90deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.95) 50%, rgba(255, 255, 255, 0.45));
-  --shelf-face: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(210, 236, 232, 0.17));
-  --shelf-front: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(200, 234, 228, 0.2) 30%, rgba(185, 225, 218, 0.12) 70%, rgba(255, 255, 255, 0.28));
-  --shelf-under: linear-gradient(180deg, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0) calc(36 * var(--lpx)));
-  --shelf-fade: linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.2) 45%, transparent 90%);
+  /* Items side by side (DESIGN.md 10.6, design/shelf/shelf.css). */
   --shelf-cap-line: rgba(255, 255, 255, 0.7);
   --shelf-dim: 0.7;                             /* the items beside the chosen one */
   /* A hair of light around the drawing (a black phone on a dark street), and its shadow. */

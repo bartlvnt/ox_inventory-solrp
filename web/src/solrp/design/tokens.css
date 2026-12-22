@@ -67,6 +67,8 @@ html {
   --rarity-epic: 167, 123, 255;
   --rarity-legendary: 255, 176, 32;
   --rarity-festive: 255, 92, 138;
+  /* The same, lighter: for a number straight on the darkened game. */
+  --rarity-common-light: #e2e8f4; --rarity-rare-light: #bfe0ff; --rarity-epic-light: #e3d5ff; --rarity-legendary-light: #ffdf9c; --rarity-festive-light: #ffd0de;
 
   /* One mockup pixel. For a size that has no token, write calc(N * var(--mpx)),
    * where N is the px value in the mockup. Every rem size below is mockup px / 10.67. */

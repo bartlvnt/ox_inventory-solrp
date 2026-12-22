@@ -1,8 +1,7 @@
 import { flip, FloatingPortal, offset, shift, useFloating, useTransitionStyles } from '@floating-ui/react';
-import React, { useEffect, useState, useSyncExternalStore } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useAppSelector } from '../../store';
 import SlotTooltip from '../inventory/SlotTooltip';
-import { ui } from '../../solrp/design/theme/theme';
 
 const Tooltip: React.FC = () => {
   const hoverData = useAppSelector((state) => state.tooltip);
@@ -15,11 +14,8 @@ const Tooltip: React.FC = () => {
   // over the title when the inventory opened under a resting cursor.
   const [hasPointer, setHasPointer] = useState(false);
 
-  // In the "Lebegő" style there is no card to cover what is under it: a little further from the item.
-  const lebego = useSyncExternalStore(ui.subscribe, ui.get).style === 'lebego';
-
   const { refs, context, floatingStyles } = useFloating({
-    middleware: [flip(), shift({ padding: 12 }), offset({ mainAxis: lebego ? 64 : 16, crossAxis: 8 })],
+    middleware: [flip(), shift({ padding: 12 }), offset({ mainAxis: 16, crossAxis: 8 })],
     open: hoverData.open,
     placement: side === 'left' ? 'left-start' : 'right-start',
   });

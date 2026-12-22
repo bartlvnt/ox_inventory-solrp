@@ -55,7 +55,9 @@ const items = path.join(source, "items");
 if (existsSync(items)) {
   mkdirSync(path.join(dev, "items"), { recursive: true });
   for (const file of readdirSync(items)) {
-    if (file.endsWith(".png")) copyFileSync(path.join(items, file), path.join(dev, "items", file));
+    if (!file.endsWith(".png")) continue;
+    copyFileSync(path.join(items, file), path.join(dev, "items", file));
+    copyFileSync(path.join(items, file), path.join(web, "images", file)); // in the game, over the stock picture of the same name
   }
 }
 

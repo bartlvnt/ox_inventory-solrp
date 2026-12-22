@@ -1,6 +1,6 @@
 /**
  * Where an item picture's drawing ends: the empty (transparent) strip under it, so every item can
- * stand on the shelf (design/shelf/shelf.css) and none hangs in the air. Pictures come from everywhere (our
+ * stand on the same line (design/shelf/shelf.css) and none hangs in the air. Pictures come from everywhere (our
  * own, ox_inventory's, a server owner's), so it is measured once for each picture, in a small canvas.
  *
  * stand(element, url) writes two numbers on the element, both as a fraction of the picture box's side:

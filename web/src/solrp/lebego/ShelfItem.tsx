@@ -1,5 +1,5 @@
-// SolRP "Polc" (rp-szerver design/DESIGN.md 10.6): what stands in one place of the shelf. No tile and no
-// frame: the picture on the shelf, its reflection, and under the shelf the hotkey, "×3" or the price.
+// SolRP "Polc" (rp-szerver design/DESIGN.md 10.6): one place of the inventory. No tile and no
+// frame: the picture, and under it the hotkey, "×3" or the price.
 // An empty place shows only its hotkey; while an item is dragged, a faint mark (lebego.scss .shelf-free).
 import React, { useLayoutEffect, useRef } from 'react';
 import WeightBar from '../../components/utils/WeightBar';
@@ -18,9 +18,6 @@ export function ShelfPicture({ url }: { url?: string }) {
   return (
     <div className="shelf-item" ref={ref}>
       <img src={url} alt="" draggable={false} />
-      <div className="shelf-mirror">
-        <img src={url} alt="" draggable={false} />
-      </div>
     </div>
   );
 }

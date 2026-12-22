@@ -1,5 +1,5 @@
 // SolRP "Lebegő" inventory as a "Polc" (rp-szerver design/DESIGN.md 10.6): no slots, no frames. The items
-// stand on thin glass shelves over the evenly darkened game. In your pockets the first shelf is the
+// stand in rows over the evenly darkened game. In your pockets the first shelf is the
 // hotbar (1-5). Under the shelves the chosen item: its name big, one line of facts, what the keys do.
 // The slots keep their numbers and all their behaviour (components/inventory/InventorySlot.tsx); a place
 // with nothing in it is not drawn, only marked while something is being dragged.
@@ -28,7 +28,6 @@ import { itemLabel } from './ShelfItem';
 type Side = 'left' | 'right';
 
 const PER_SHELF = 5; // the hotbar is exactly the first shelf
-const MANY = 30; // over this many items only the chosen one keeps its reflection
 
 // Things are bought or crafted out of these, never put into them.
 const TAKE_ONLY = new Set<string>([InventoryType.SHOP, InventoryType.CRAFTING]);
@@ -104,13 +103,12 @@ function Shelves({ inventory }: { inventory: Inventory }) {
     <div className={`shelf-window ${fade.replace('fade', 'more')}`}>
       <div
         ref={box}
-        className={`shelf-rows ${chosen ? 'chosen' : ''} ${filled.length > MANY ? 'many' : ''}`}
+        className={`shelf-rows ${chosen ? 'chosen' : ''}`}
         // At a bigger interface size fewer shelves fit; the rest scrolls.
         style={{ ['--shelves' as string]: scale <= 1.05 ? 3 : 2, pointerEvents: isBusy ? 'none' : 'auto' }}
       >
         {shelves.map((slots, i) => (
           <div className="shelf-row" key={i}>
-            <div className="shelf-board"><i /></div>
             {slots.map((slot) => (
               <InventorySlot
                 key={`${inventory.type}-${inventory.id}-${slot.slot}`}
@@ -136,6 +134,7 @@ const LebegoInventory: React.FC = () => {
   const itemAmount = useAppSelector(selectItemAmount);
   const dispatch = useAppDispatch();
   const picked = useSelection();
+  const additional = useAppSelector((state) => state.inventory.additionalMetadata) as { metadata: string; value: string }[];
   // ox_inventory always sends a right inventory; an empty "new drop" is only the ground.
   const hasRight = !!right && right.type !== '' && right.id !== '';
   const [side, setSide] = useState<Side>('left');
@@ -188,6 +187,10 @@ const LebegoInventory: React.FC = () => {
     if (text) facts.push(text.replace(/\.$/, ''));
     if (item.durability !== undefined) facts.push(`${Math.round(item.durability)}% állapot`);
     if (item.weight) facts.push(formatWeight(item.weight));
+    // What the details bubble says in the other style (there is no bubble here: it covered the neighbours).
+    if (item.metadata?.serial) facts.push(`Sorozatszám: ${item.metadata.serial}`);
+    if (item.metadata?.ammo !== undefined) facts.push(`${item.metadata.ammo} lőszer benne`);
+    for (const extra of additional) if (item.metadata?.[extra.metadata]) facts.push(`${extra.value}: ${item.metadata[extra.metadata]}`);
   }
   const place = side === 'left'
     ? [left.label, left.id !== '' && `ID ${left.id}`]

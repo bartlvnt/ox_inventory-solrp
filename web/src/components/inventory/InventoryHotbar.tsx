@@ -36,7 +36,6 @@ const InventoryHotbar: React.FC = () => {
     return (
       <SlideUp in={hotbarVisible}>
         <div className="hotbar-shelf shelf-row game-plate">
-          <div className="shelf-board"><i /></div>
           {items.map((item) => (
             <div className="shelf-slot" key={`hotbar-${item.slot}`}>
               <ShelfItem item={item} shop={false} hotkey />
