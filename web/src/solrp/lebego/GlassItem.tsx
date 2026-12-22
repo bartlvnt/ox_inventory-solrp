@@ -1,4 +1,4 @@
-// One place of the glass inventory (rp-szerver design/DESIGN.md 10.7): the picture, the name under it, the
+// One place of the glass inventory (rp-szerver design/DESIGN.md 10.7): the picture, the name under it (one line or two), the
 // count, money or price on a small dark plate in the corner, the hotkey in the other one, and the wear line
 // at the bottom when it is not 100%. An empty place is only its faint tile (and its hotkey).
 import React, { useLayoutEffect, useRef, useState } from 'react';
@@ -9,15 +9,15 @@ import { stand } from '../design/shelf/ground';
 import { formatCount, formatMoney, isMoneyItem } from '../format';
 import { itemLabel } from './ShelfItem';
 
-export function GlassPicture({ url }: { url?: string }) {
+export function GlassPicture({ url, small }: { url?: string; small?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [missing, setMissing] = useState(false);
   useLayoutEffect(() => {
     setMissing(false);
     stand(ref.current, url);
-  }, [url]);
+  }, [url, small]);
   return (
-    <div className="shelf-item" ref={ref}>
+    <div className={small ? 'shelf-item small' : 'shelf-item'} ref={ref}>
       {missing ? (
         // No picture for this item: a plain box, not a broken image.
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -44,8 +44,34 @@ function Price({ item }: { item: Slot & { price?: number; currency?: string } })
   return <span className={`glass-chip num ${item.currency === 'black_money' ? 'dirty' : ''}`}>{formatMoney(item.price)}</span>;
 }
 
+/** One line; a longer name takes two (`onTwo`), and the picture above it gets a little smaller. */
+function Name({ text, onTwo }: { text: string; onTwo: (two: boolean) => void }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = ref.current;
+      if (!el) return;
+      el.classList.remove('two');
+      const two = el.scrollWidth > el.clientWidth;
+      el.classList.toggle('two', two);
+      onTwo(two);
+    };
+    measure();
+    // The font comes from the style sheet: until it is in, every width is a guess.
+    document.fonts.ready.then(measure);
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [text, onTwo]);
+  return (
+    <span className="glass-name" ref={ref}>
+      {text}
+    </span>
+  );
+}
+
 export function GlassItem({ item, shop, hotkey }: { item: Slot; shop: boolean; hotkey: boolean }) {
   const filled = isSlotWithItem(item);
+  const [two, setTwo] = useState(false);
   const wear = !shop && filled && item.durability !== undefined && item.durability < 100 ? item.durability : null;
   return (
     <>
@@ -59,8 +85,8 @@ export function GlassItem({ item, shop, hotkey }: { item: Slot; shop: boolean; h
               <span className="glass-chip num">{isMoneyItem(item.name) ? formatMoney(item.count) : `×${formatCount(item.count)}`}</span>
             )
           )}
-          <GlassPicture url={getItemUrl(item)} />
-          <span className="glass-name">{itemLabel(item)}</span>
+          <GlassPicture url={getItemUrl(item)} small={two} />
+          <Name text={itemLabel(item)} onTwo={setTwo} />
           {wear !== null && <WeightBar percent={wear} durability />}
         </>
       )}

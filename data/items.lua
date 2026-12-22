@@ -43,7 +43,7 @@ return {
 
     -- Stock: qbx_cityhall. The card only shows it: the licence itself is szn_police's register.
     ['weaponlicense'] = {
-        label = 'Fegyvertartási engedély',
+        label = 'Fegyverengedély',
         weight = 10,
         stack = false,
     },

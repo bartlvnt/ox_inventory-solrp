@@ -4,6 +4,7 @@
 // Open http://127.0.0.1:5193/?demo=leltar
 import type { ItemData } from '../typings/item';
 import type { Inventory } from '../typings';
+import { HU } from './labels';
 
 // A fresh copy per message, as Lua sends fresh JSON every time (the store freezes what it gets).
 const send = (action: string, data: unknown) =>
@@ -28,8 +29,8 @@ const ITEMS: Record<string, ItemData> = {
   sandwich: item('sandwich', 'Szendvics', { count: 2 }),
   bandage: item('bandage', 'Kötszer', { count: 5, description: 'Kisebb sebek ellátására. Elállítja a vérzést.' }),
   radio: item('radio', 'Rádió', { count: 1, stack: false, description: 'Kézi adó-vevő a csapatnak.' }),
-  repairkit: item('repairkit', 'Szerszámok', { count: 1, stack: false }),
-  lockpick: item('lockpick', 'Zárfeltörő', { count: 2, description: 'Egyszerű zárakhoz. Használat közben **kopik**.' }),
+  repairkit: item('repairkit', 'Javítókészlet', { count: 1, stack: false }),
+  lockpick: item('lockpick', 'Zárfeszítő', { count: 2, description: 'Egyszerű zárakhoz. Használat közben **kopik**.' }),
   jerry_can: item('jerry_can', 'Benzinkanna', { count: 1, stack: false }),
   invoice: item('invoice', 'Számla', { count: 4 }),
   money: item('money', 'Készpénz', { usable: false, image: 'dev/items/money.png' }),
@@ -43,7 +44,7 @@ const ITEMS: Record<string, ItemData> = {
   lighter: item('lighter', 'Öngyújtó', { stack: false }),
   szn_document: item('szn_document', 'Irat'),
   painkillers: item('painkillers', 'Fájdalomcsillapító', { description: 'Rövid időre csökkenti a fájdalmat.' }),
-  tirekit: item('tirekit', 'Gumijavító készlet'),
+  tirekit: item('tirekit', 'Gumijavító'),
   WEAPON_CROWBAR: item('WEAPON_CROWBAR', 'Feszítővas', { stack: false }),
   szn_crate: item('szn_crate', 'Láda', { description: 'Nyisd meg a jobb gombos menüből.' }),
 };
@@ -252,7 +253,18 @@ const carTrunk: Inventory = {
   ],
 };
 
+// Every item of data/items.lua and our weapons, to see that no name is cut.
+const every: Inventory = {
+  ...stash,
+  label: 'Minden tárgy',
+  items: Object.keys(HU)
+    .filter((name) => name !== 'cash')
+    .map((name, i) => ({ slot: i + 1, name, count: 1, weight: 100 })),
+};
+for (const [name, label] of Object.entries(HU)) ITEMS[name] ??= item(name, label);
+
 const demos: Record<string, () => void> = {
+  'osszes-targy': withRight(every, everyday),
   hetkoznap: withRight(carTrunk, everyday),
   'csak-zsebek': withRight(newdrop, everyday),
   'leltar-ures': withRight(newdrop, emptyPlayer),

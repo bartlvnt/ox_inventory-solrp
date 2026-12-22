@@ -2,27 +2,28 @@
 // in this fork: rp-szerver's tools/items_check.lua fails when the two differ. The page shows them by
 // item name, so an item keeps its Hungarian name even if somebody puts the recipe's English item
 // list back on the server. Display only. Names not listed keep the label the server sent.
-const HU: Record<string, string> = {
+// \u00ad: a word longer than a place may break there (the inventory shows a name in two lines at most).
+export const HU: Record<string, string> = {
   // money and papers
   money: 'Készpénz',
   cash: 'Készpénz',
   black_money: 'Piszkos pénz',
   id_card: 'Személyi',
-  driver_license: 'Jogosítvány',
-  weaponlicense: 'Fegyvertartási engedély',
+  driver_license: 'Jogo\u00adsítvány',
+  weaponlicense: 'Fegyver\u00adengedély',
   lawyerpass: 'Ügyvédi igazolvány',
   // devices
   phone: 'Telefon',
   radio: 'Rádió',
-  jammer: 'Rádiózavaró',
+  jammer: 'Rádió\u00adzavaró',
   radiocell: 'Rádióelem',
   binoculars: 'Távcső',
   // food and drink
   water: 'Víz',
   cola: 'Kóla',
   coffee: 'Kávé',
-  sandwich: 'Szendvics',
-  burger: 'Hamburger',
+  sandwich: 'Szend\u00advics',
+  burger: 'Ham\u00adburger',
   beer: 'Sör',
   wine: 'Bor',
   whiskey: 'Whisky',
@@ -30,19 +31,19 @@ const HU: Record<string, string> = {
   // health
   bandage: 'Kötszer',
   firstaid: 'Elsősegély',
-  painkillers: 'Fájdalomcsillapító',
+  painkillers: 'Fájdalom\u00adcsillapító',
   ifaks: 'Sebkötöző csomag',
   // tools and vehicles
-  lockpick: 'Zárfeszítő',
-  advancedlockpick: 'Profi zárfeszítő',
+  lockpick: 'Zár\u00adfeszítő',
+  advancedlockpick: 'Profi zár\u00adfeszítő',
   drill: 'Fúró',
-  repairkit: 'Javítókészlet',
-  advancedrepairkit: 'Profi javítókészlet',
-  tirekit: 'Gumijavító',
-  cleaningkit: 'Tisztítókészlet',
+  repairkit: 'Javító\u00adkészlet',
+  advancedrepairkit: 'Profi javító\u00adkészlet',
+  tirekit: 'Gumi\u00adjavító',
+  cleaningkit: 'Tisztító\u00adkészlet',
   harness: 'Versenyöv',
   // materials
-  metalscrap: 'Fémhulladék',
+  metalscrap: 'Fém\u00adhulladék',
   steel: 'Acél',
   iron: 'Vas',
   copper: 'Réz',
@@ -52,37 +53,37 @@ const HU: Record<string, string> = {
   rubber: 'Gumi',
   // crates, keys, valuables
   szn_crate: 'Láda',
-  szn_motel_key: 'Motelkulcs',
-  diamond_ring: 'Gyémántgyűrű',
+  szn_motel_key: 'Motel\u00adkulcs',
+  diamond_ring: 'Gyémánt\u00adgyűrű',
   // police
   handcuffs: 'Bilincs',
-  empty_evidence_bag: 'Üres bizonyítéktasak',
-  filled_evidence_bag: 'Bizonyítéktasak',
+  empty_evidence_bag: 'Üres bizo\u00adnyíték\u00adtasak',
+  filled_evidence_bag: 'Bizonyíték\u00adtasak',
   moneybag: 'Lefoglalt pénz',
-  armour: 'Védőmellény',
+  armour: 'Védő\u00admellény',
   // stock consumables nobody can get yet
   joint: 'Sodort cigi',
   cokebaggy: 'Tasak kokain',
   crack_baggy: 'Tasak crack',
   xtcbaggy: 'Tasak ecstasy',
-  meth: 'Metamfetamin',
+  meth: 'Metam\u00adfetamin',
   oxy: 'Oxikodon',
   // weapons and ammunition
   WEAPON_PISTOL: 'Pisztoly',
-  WEAPON_MUSKET: 'Vadászpuska',
-  WEAPON_SNSPISTOL: 'Zsebpisztoly',
+  WEAPON_MUSKET: 'Vadász\u00adpuska',
+  WEAPON_SNSPISTOL: 'Zseb\u00adpisztoly',
   WEAPON_CARBINERIFLE: 'Karabély',
-  WEAPON_CROWBAR: 'Feszítővas',
-  WEAPON_FLASHLIGHT: 'Zseblámpa',
+  WEAPON_CROWBAR: 'Feszítő\u00advas',
+  WEAPON_FLASHLIGHT: 'Zseb\u00adlámpa',
   WEAPON_HAMMER: 'Kalapács',
   WEAPON_WRENCH: 'Csőkulcs',
   WEAPON_STUNGUN: 'Sokkoló',
   WEAPON_NIGHTSTICK: 'Gumibot',
   WEAPON_FIREEXTINGUISHER: 'Tűzoltó készülék',
-  'ammo-9': 'Pisztolylőszer',
+  'ammo-9': 'Pisztoly\u00adlőszer',
   'ammo-45': 'Zsebpisztoly-lőszer',
-  'ammo-musket': 'Vadászlőszer',
-  'ammo-rifle': 'Karabélylőszer',
+  'ammo-musket': 'Vadász\u00adlőszer',
+  'ammo-rifle': 'Karabély\u00adlőszer',
 };
 
 /** The item data with the Hungarian name, when there is one. */
