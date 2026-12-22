@@ -357,6 +357,14 @@
     -webkit-line-clamp: 2;
   }
 }
+// Under a name of two lines the wear line keeps its distance: the name moves up, the picture gets smaller.
+.inv-slot.cell.worn .inv-name.two {
+  margin-bottom: calc(1 * var(--jg));
+}
+.inv-slot.cell.worn .inv-picture.small {
+  width: calc(76 * var(--jg));
+  height: calc(76 * var(--jg));
+}
 .inv-wear {
   position: absolute;
   left: calc(14 * var(--jg));

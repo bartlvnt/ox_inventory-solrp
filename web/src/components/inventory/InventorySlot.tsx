@@ -161,7 +161,7 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
         onMouseEnter={() => filled && !document.body.classList.contains('inv-dragging') && pointing.set(here)}
         onMouseLeave={() => pointing.set(null)}
         data-chosen={selected && filled ? '' : undefined}
-        className={`inv-slot ${look}${filled ? ` filled jm-card jm-kind-${kindOf(item.name)}` : ''}${filled && look === 'wide' ? ' wide' : ''}${locked ? ' locked' : ''}${isOver ? ' over' : ''}${isDragging ? ' away' : ''}${selected && filled ? ' on' : ''}${rise ? ' jm-rise' : ''}`}
+        className={`inv-slot ${look}${filled ? ` filled jm-card jm-kind-${kindOf(item.name)}` : ''}${filled && look === 'wide' ? ' wide' : ''}${locked ? ' locked' : ''}${isOver ? ' over' : ''}${isDragging ? ' away' : ''}${selected && filled ? ' on' : ''}${filled && item.durability !== undefined && item.durability < 100 ? ' worn' : ''}${rise ? ' jm-rise' : ''}`}
       >
         <Place item={item} look={look} from={inventoryType} hotkey={hotkey} landed={landed} onTake={() => filled && onTake?.(item)} />
       </div>
