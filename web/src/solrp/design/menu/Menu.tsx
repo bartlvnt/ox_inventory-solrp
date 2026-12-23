@@ -134,8 +134,15 @@ export function Turn({ at, className, children }: { at: number; className?: stri
 
 // --- Keyboard and controller ----------------------------------------------------------------------------------------------
 
+let byKeys = false; // the browser's own :focus-visible also becomes true for a clicked button as soon as any key is pressed
+window.addEventListener('pointerdown', () => { byKeys = false; }, true);
+window.addEventListener('keydown', (event) => { if (/^(Arrow|Tab)/.test(event.key)) byKeys = true; }, true);
+window.addEventListener('message', (event) => { if (event.data?.action === 'nav') byKeys = true; });
+/** The player went to such a button with the keys: Enter is that button's then, not the main one's. */
+export const standsOn = (css: string) => byKeys && !!document.activeElement?.matches(css);
+
 const TYPED = 'textarea, input:not([type="range"])';
-const STEPS = `button:not(:disabled), input:not(:disabled), textarea:not(:disabled), [data-step]`; // data-step: something to read, with tabIndex 0, so that a long list moves without a mouse
+const STEPS = `button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), [data-step]`; // data-step: something to read, with tabIndex 0, so that a long list moves without a mouse
 
 /**
  * The arrows go from one button to the nearest in that direction, Enter presses it; a controller sends the same steps as
@@ -175,10 +182,12 @@ export function useSteps(root: RefObject<HTMLElement | null>, { onStep, onTurn }
     const onKey = (event: KeyboardEvent) => {
       const field = (event.target as Element | null)?.closest?.(TYPED) as HTMLElement | null;
       if (field) {
-        if (event.key === 'Escape') { event.stopImmediatePropagation(); field.blur(); }
+        // Esc leaves the field first; an empty field that was focused by itself (data-leave) has nothing to keep.
+        if (event.key === 'Escape' && !(field.dataset.leave !== undefined && !(field as HTMLInputElement).value)) { event.stopImmediatePropagation(); field.blur(); }
         return;
       }
       const step = /^Arrow(Up|Down|Left|Right)$/.exec(event.key)?.[1].toLowerCase();
+      if ((step === 'up' || step === 'down') && event.target instanceof HTMLSelectElement) return; // its own list
       if (step && !((step === 'left' || step === 'right') && (event.target as HTMLInputElement).type === 'range')) { event.preventDefault(); go(step); return; }
       const turn = event.key.toLowerCase();
       if (!event.repeat && (turn === 'e' || turn === 'q')) calls.current.onTurn?.(turn === 'e' ? 1 : -1);
