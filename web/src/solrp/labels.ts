@@ -55,6 +55,15 @@ export const HU: Record<string, string> = {
   szn_crate: 'Láda',
   szn_motel_key: 'Motel\u00adkulcs',
   diamond_ring: 'Gyémánt\u00adgyűrű',
+  // szn_drugs
+  weed_seed: 'Kendermag',
+  plant_pot: 'Virág\u00adcserép',
+  weed_wet: 'Nyers kender',
+  weed_dry: 'Szárított kender',
+  weed_bag: 'Tasak kender',
+  empty_bags: 'Üres tasakok',
+  breathalyzer: 'Alkohol\u00adszonda',
+  speed_gun: 'Sebesség\u00admérő',
   // police
   handcuffs: 'Bilincs',
   empty_evidence_bag: 'Üres bizo\u00adnyíték\u00adtasak',

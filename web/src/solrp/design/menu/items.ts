@@ -6,11 +6,11 @@ import type { Kind } from './Menu';
 const CODES: Record<Kind, string> = {
   health: 'bandage firstaid painkillers ifaks medikit defibrillator saline splint tourniquet medical_bag',
   food: 'water cola coffee sandwich burger beer wine whiskey vodka champagne cocktail peanuts chips chocolate donut fries hotdog energy_drink orange_juice sprunk pizza_ham pizza_ham_slice',
-  tool: 'part_engine part_oil part_battery part_brake part_clutch part_panel part_tire phone radio jammer radiocell binoculars lockpick advancedlockpick drill repairkit advancedrepairkit tirekit cleaningkit harness car_jack jerry_can umbrella lighter backpack parachute handcuffs ziptie breathalyzer police_stormram spike_strip tow_rope WEAPON_CROWBAR WEAPON_FLASHLIGHT WEAPON_HAMMER WEAPON_WRENCH WEAPON_FIREEXTINGUISHER WEAPON_PETROLCAN',
+  tool: 'part_engine part_oil part_battery part_brake part_clutch part_panel part_tire phone radio jammer radiocell binoculars lockpick advancedlockpick drill repairkit advancedrepairkit tirekit cleaningkit harness car_jack jerry_can umbrella lighter backpack parachute handcuffs ziptie breathalyzer speed_gun plant_pot empty_bags police_stormram spike_strip tow_rope WEAPON_CROWBAR WEAPON_FLASHLIGHT WEAPON_HAMMER WEAPON_WRENCH WEAPON_FIREEXTINGUISHER WEAPON_PETROLCAN',
   paper: 'id_card driver_license weaponlicense lawyerpass police_badge szn_document invoice stickynote ledger_book license_plate car_key szn_motel_key empty_evidence_bag filled_evidence_bag',
   money: 'money cash black_money moneybag money_envelope card_bank',
   plain: 'metalscrap scrapmetal steel iron copper aluminum plastic glass rubber armour WEAPON_PISTOL WEAPON_MUSKET WEAPON_SNSPISTOL WEAPON_CARBINERIFLE WEAPON_STUNGUN WEAPON_NIGHTSTICK ammo-9 ammo-45 ammo-musket ammo-rifle',
-  other: 'szn_crate diamond_ring bouquet firework1 cigarette_pack cigarette joint cokebaggy crack_baggy xtcbaggy meth oxy weed cocaine',
+  other: 'szn_crate diamond_ring bouquet firework1 cigarette_pack cigarette joint cokebaggy crack_baggy xtcbaggy meth oxy weed cocaine weed_seed weed_wet weed_dry weed_bag',
 };
 
 const kinds = new Map(Object.entries(CODES).flatMap(([kind, codes]) => codes.split(' ').map((code) => [code, kind as Kind] as const)));

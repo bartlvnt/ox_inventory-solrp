@@ -35,10 +35,14 @@ return {
     },
 
     -- Stock: qbx_cityhall
+    -- The card only shows it: whether it is valid is always szn_papers' register.
     ['driver_license'] = {
         label = 'Jogosítvány',
         weight = 10,
         stack = false,
+        server = {
+            export = 'szn_papers.useLicence'
+        }
     },
 
     -- Stock: qbx_cityhall. The card only shows it: the licence itself is szn_police's register.
@@ -289,6 +293,14 @@ return {
         close = true,
     },
 
+    -- szn_drugs (its README). No use of their own here: planting is asked from its server.
+    ['weed_seed'] = { label = 'Kendermag', weight = 5 },
+    ['plant_pot'] = { label = 'Virágcserép', weight = 1500 },
+    ['weed_wet'] = { label = 'Nyers kender', weight = 40 },
+    ['weed_dry'] = { label = 'Szárított kender', weight = 10 },
+    ['weed_bag'] = { label = 'Tasak kender', weight = 5 },
+    ['empty_bags'] = { label = 'Üres tasakok', weight = 2 },
+
     -- szn_crates
     ['diamond_ring'] = {
         label = 'Gyémántgyűrű',
@@ -303,6 +315,20 @@ return {
     ['handcuffs'] = {
         label = 'Bilincs',
         weight = 200,
+    },
+
+    -- szn_police: used on somebody near; only the officer sees the number
+    ['breathalyzer'] = {
+        label = 'Alkoholszonda',
+        weight = 300,
+        stack = false,
+    },
+
+    -- szn_police: speed and plate of the car it is pointed at
+    ['speed_gun'] = {
+        label = 'Sebességmérő',
+        weight = 900,
+        stack = false,
     },
 
     -- Stock: qbx_police
