@@ -1,3 +1,4 @@
+import './solrp/design/net/fetch'; // SolRP: has to stay the very first, see there
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { Provider } from 'react-redux';

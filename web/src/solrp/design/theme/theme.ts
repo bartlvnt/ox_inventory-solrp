@@ -13,6 +13,8 @@
  * The comfort options always go on <html>: --ui-scale, data-backdrop, data-reduce-motion.
  * Branded surfaces (the Lumio phone, Ironleaf...) never take the style.
  */
+import { realFetch } from '../net/fetch';
+
 export type UiTheme = 'solrp' | 'lebego';
 export type MinimapMode = 'always' | 'vehicle' | 'off';
 
@@ -126,7 +128,7 @@ window.addEventListener('message', (event: MessageEvent) => {
 
 if (inGame) {
   const resource = (window as unknown as { GetParentResourceName: () => string }).GetParentResourceName();
-  void fetch(`https://${resource}/szn:ui:get`, { method: 'POST', body: '{}' })
+  void realFetch(`https://${resource}/szn:ui:get`, { method: 'POST', body: '{}' })
     .then((response) => response.json())
     .then((data: unknown) => set(cleanPrefs(data)))
     .catch(() => { /* the bridge is missing: stay on the defaults */ });

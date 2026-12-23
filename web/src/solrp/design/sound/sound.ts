@@ -13,6 +13,8 @@
  * then `sound.play('ui_click')`, `const stop = sound.loop('phone_ring')`. Only the names below exist: no file names
  * from outside.
  */
+import { realFetch } from '../net/fetch';
+
 export type SoundCategory = 'ui' | 'notify' | 'phone' | 'music';
 
 /** Every sound and its volume slider. The pack is made of real recordings and its loudness is already even
@@ -128,7 +130,7 @@ function buffer(name: SoundName): Promise<AudioBuffer | null> {
     const ctx = context!;
     // Whatever goes wrong with a sound, the page goes on without it.
     pending = Promise.resolve()
-      .then(() => fetch(files.get(name)!))
+      .then(() => realFetch(files.get(name)!))
       .then((response) => response.arrayBuffer())
       .then((data) => ctx.decodeAudioData(data))
       .catch(() => null);
@@ -225,7 +227,7 @@ window.addEventListener('message', (event: MessageEvent) => {
 
 // The first settings: from the game through the bridge, or in the browser from localStorage.
 if (inGame) {
-  void fetch(`https://${GetParentResourceName!()}/szn:sound:get`, { method: 'POST', body: '{}' })
+  void realFetch(`https://${GetParentResourceName!()}/szn:sound:get`, { method: 'POST', body: '{}' })
     .then((response) => response.json())
     .then((value) => { if (value) sound.set(cleanSettings(value)); })
     .catch(() => undefined);
