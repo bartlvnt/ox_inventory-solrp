@@ -17,6 +17,7 @@ import { realFetch } from '../net/fetch';
 
 export type UiTheme = 'solrp' | 'lebego';
 export type MinimapMode = 'always' | 'vehicle' | 'off';
+export type AutoActions = 'all' | 'weapon' | 'off';
 
 export interface UiPrefs {
   style: UiTheme;
@@ -26,10 +27,15 @@ export interface UiPrefs {
   hideSpeedo: boolean;
   hideFullBars: boolean;
   minimap: MinimapMode;
+  /** Names over the heads, number plates over the vehicles (szn_tags), the automatic lines in the chat (szn_chat). */
+  nametags: boolean;
+  plates: boolean;
+  autoActions: AutoActions;
 }
 
 export const DEFAULT_PREFS: UiPrefs = {
   style: 'lebego', backdrop: false, scale: 1, reduceMotion: false, hideSpeedo: false, hideFullBars: false, minimap: 'always',
+  nametags: true, plates: true, autoActions: 'all',
 };
 
 const DEV_KEY = 'szn:ui';
@@ -49,6 +55,7 @@ export function cleanPrefs(value: unknown): UiPrefs {
   return {
     style: cleanTheme(v.style), backdrop: bool('backdrop'), scale, reduceMotion: bool('reduceMotion'),
     hideSpeedo: bool('hideSpeedo'), hideFullBars: bool('hideFullBars'), minimap,
+    nametags: bool('nametags'), plates: bool('plates'), autoActions: v.autoActions === 'weapon' || v.autoActions === 'off' ? v.autoActions : 'all',
   };
 }
 
