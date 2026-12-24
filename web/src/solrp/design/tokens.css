@@ -216,15 +216,15 @@ html {
  * cards in the color of their category, one white button (DESIGN.md 11.2). Sizes: design/menu/menu.css (--jx, --jg, --ju). */
 :root {
   --jm-main-a: #ffffff; --jm-main-b: #ffffff;        /* what is to be pressed and where one stands: main button, slider, progress line; an organization has its own (data-org) */
-  --jm-on-main: #0e0c14;
+  --jm-on-main: #0e0e10;
   --jm-mark: #ffffff;                                /* the active menu point or tab, the field one writes in */
   --jm-brand-a: #ff8a3d; --jm-brand-b: #ff3d8b;      /* ONLY celebration and brand: loading screen, crate, big moment. Where: design/tools/brand_check.mjs */
   --jm-on-brand: #0e0c14;
   --jm-logo: #ff6a5a;                                /* the logo in one color */
-  --jm-bg-a: #1b1724; --jm-bg-b: #131019;            /* the window, top to bottom */
-  --jm-light: rgba(150, 80, 170, 0.32);              /* one large, faint light in a corner of it */
-  --jm-veil: linear-gradient(120deg, rgba(18, 14, 26, 0.8), rgba(16, 12, 22, 0.88));   /* over the blurred game */
-  --jm-veil-dark: linear-gradient(120deg, rgba(18, 14, 26, 0.92), rgba(16, 12, 22, 0.95));   /* when the game does not blur */
+  --jm-bg-a: #151517; --jm-bg-b: #101012;            /* the window, top to bottom: a neutral black (DESIGN.md 11.2); an organization has its own ground */
+  --jm-light: transparent;                           /* one large, faint light in a corner of it: only an organization has one */
+  --jm-veil: linear-gradient(120deg, rgba(17, 17, 19, 0.8), rgba(13, 13, 15, 0.88));   /* over the blurred game */
+  --jm-veil-dark: linear-gradient(120deg, rgba(17, 17, 19, 0.92), rgba(13, 13, 15, 0.95));   /* when the game does not blur */
   --jm-edge: 0 0 0 1px rgba(255, 255, 255, 0.09);
   --jm-shadow: 0 calc(33 * var(--mpx)) calc(73 * var(--mpx)) rgba(0, 0, 0, 0.6);
   --jm-soft: rgba(255, 255, 255, 0.74);              /* second lines */
@@ -234,34 +234,34 @@ html {
   --jm-empty: rgba(255, 255, 255, 0.028);
   --jm-empty-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
   --jm-card-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
-  --jm-chip: rgba(12, 10, 17, 0.78);                 /* small dark plate on a card: a count, a price, a key */
-  --jm-tag: rgba(12, 10, 17, 0.5);                   /* the name on a large card */
+  --jm-chip: rgba(12, 12, 14, 0.78);                 /* small dark plate on a card: a count, a price, a key */
+  --jm-tag: rgba(12, 12, 14, 0.5);                   /* the name on a large card */
   --jm-track: rgba(255, 255, 255, 0.14);
   --jm-drop: drop-shadow(0 calc(9 * var(--mpx)) calc(9 * var(--mpx)) rgba(0, 0, 0, 0.5));
   --jm-ok: #58d68d; --jm-warn: #ffb547; --jm-bad: #ff8b96; --jm-info: #8dbbff;   /* always with a word or a sign */
   --jm-tint-warm: rgba(255, 138, 90, 0.2); --jm-tint-cool: rgba(111, 168, 255, 0.2); --jm-tint-bad: rgba(255, 90, 106, 0.2); --jm-tint-ok: rgba(88, 214, 141, 0.2);
   --jm-hot: rgba(255, 255, 255, 0.09);               /* the chosen part of the bottom bar */
   --jm-done: linear-gradient(180deg, #2f9a5c, #1d6b3f);
-  --jm-back: rgba(30, 27, 38, 0.86);                 /* a tile that stands on the veil itself, with no window (the ESC menu) */
+  --jm-back: rgba(29, 29, 32, 0.86);                 /* a tile that stands on the veil itself, with no window (the ESC menu) */
   --jm-tile-warm: radial-gradient(90% 120% at 74% 40%, rgba(190, 118, 40, 0.85), transparent 70%); --jm-tile-red: radial-gradient(110% 80% at 50% 0%, rgba(178, 54, 66, 0.95), transparent 78%);
   --jm-tile-blue: radial-gradient(110% 80% at 50% 0%, rgba(96, 76, 190, 0.95), transparent 78%); --jm-tile-pink: radial-gradient(70% 90% at 82% 40%, rgba(150, 48, 84, 0.8), transparent 75%);
   --jm-red: #ff5a6a; --jm-on-red: #1a0a0e;           /* "Bejelentem", with dark letters */
   --jm-violet: #6a48ee;
   --jm-set-on: rgba(255, 255, 255, 0.1); --jm-set-at: rgba(255, 255, 255, 0.17);   /* a setting that is on; the one that is being looked at */
   --jm-switch: #ffffff; --jm-dot: #ffffff;          /* a switch that is on (its knob is dark then); the full part of a slider */
-  --jm-field: rgba(10, 8, 14, 0.62); --jm-paper: #f6f4f1;   /* a field to write in; the white search field */
+  --jm-field: rgba(9, 9, 11, 0.62); --jm-paper: #f6f4f1;   /* a field to write in; the white search field */
   /* What lies over a picture so that text can stand on it: used as rgba(var(--jm-over-x), strength). */
-  --jm-over-night: 14, 10, 21; --jm-over-vault: 18, 42, 31; --jm-over-vault-lit: 28, 82, 55; --jm-over-rose: 150, 40, 60; --jm-over-plum: 140, 44, 84; --jm-over-amber: 178, 104, 48; --jm-over-violet: 84, 56, 150; --jm-over-rust: 130, 58, 48; --jm-over-police: 11, 15, 26; --jm-over-dusk: 32, 20, 38;
+  --jm-over-night: 12, 12, 14; --jm-over-vault: 18, 42, 31; --jm-over-vault-lit: 28, 82, 55; --jm-over-rose: 150, 40, 60; --jm-over-plum: 140, 44, 84; --jm-over-amber: 178, 104, 48; --jm-over-violet: 84, 56, 150; --jm-over-rust: 130, 58, 48; --jm-over-police: 11, 15, 26; --jm-over-dusk: 32, 20, 38;
   /* What comes up over the running game (DESIGN.md 11.12): a notice, a key prompt, a row. */
-  --jm-plate: rgba(21, 17, 28, 0.92);
+  --jm-plate: rgba(18, 18, 20, 0.92);
   --jm-plate-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 calc(9 * var(--mpx)) calc(20 * var(--mpx)) rgba(0, 0, 0, 0.3);
   --jm-key-line: inset 0 0 0 1px rgba(255, 255, 255, 0.34);   /* a key cap that is not the main one */
-  --jm-map-edge: inset 0 0 0 max(1px, calc(1.35 * var(--mpx))) rgba(255, 255, 255, 0.3), 0 0 0 calc(4 * var(--mpx)) rgba(14, 11, 19, 0.55);
+  --jm-map-edge: inset 0 0 0 max(1px, calc(1.35 * var(--mpx))) rgba(255, 255, 255, 0.3), 0 0 0 calc(4 * var(--mpx)) rgba(12, 12, 14, 0.55);
   --jm-dead: radial-gradient(ellipse 57% 70% at 50% 46%, rgba(70, 10, 22, 0.62), rgba(34, 5, 13, 0.86));   /* lying on the ground */
   --jm-dead-word: #ff8a8a; --jm-dead-line: #ff6a6a;
-  --jm-help: radial-gradient(52% 170% at 0% 0%, rgba(47, 211, 184, 0.42), transparent 80%), #161219;   /* help knows about you */
+  --jm-help: radial-gradient(52% 170% at 0% 0%, rgba(47, 211, 184, 0.42), transparent 80%), #151517;   /* help knows about you */
   --jm-say: #ffc08a; --jm-act: #d8a8ff; --jm-news: #8fd0e8; --jm-law: #8dbbff; --jm-care: #7fe0cd;   /* chat: who speaks or which channel; the word always says it too */
-  --jm-avatar: linear-gradient(150deg, #4a4260, #2a2438);
+  --jm-avatar: linear-gradient(150deg, #47474d, #28282c);
   /* Kinds of items: the color, the same one deep enough for small white text, and the dark it runs into. */
   --jm-cat-health: #e0364e; --jm-cat-health-deep: #ce3248; --jm-cat-health-dark: #231a26;
   --jm-cat-food: #f08a3c; --jm-cat-food-deep: #a35e29; --jm-cat-food-dark: #241c22;
@@ -269,7 +269,16 @@ html {
   --jm-cat-paper: #3fa9c9; --jm-cat-paper-deep: #2d788f; --jm-cat-paper-dark: #1a2028;
   --jm-cat-money: #3fb46e; --jm-cat-money-deep: #2c7e4d; --jm-cat-money-dark: #1a2024;
   --jm-cat-other: #9a55e0; --jm-cat-other-deep: #8f4fd0; --jm-cat-other-dark: #211a2c;
-  --jm-cat-plain: #6d6880; --jm-cat-plain-deep: #6d6880; --jm-cat-plain-dark: #1c1926;
+  --jm-cat-plain: #6c6c74; --jm-cat-plain-deep: #6c6c74; --jm-cat-plain-dark: #1b1b1e;
+  /* Real things on a screen (DESIGN.md 11.29): the rolling counter of a pump, the price board, the tank under the ground. */
+  --jm-count-box: #000000; --jm-count-edge: 0 0 0 max(1px, calc(1.35 * var(--mpx))) rgba(255, 255, 255, 0.2), inset 0 0 calc(20 * var(--mpx)) #000000;
+  --jm-count-paper: #f2efe6; --jm-count-ink: #151515;
+  --jm-count-round: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent 30%, rgba(255, 255, 255, 0.13) 50%, transparent 70%, rgba(0, 0, 0, 0.8));   /* a wheel turns away at its top and bottom */
+  --jm-board: #17171a; --jm-board-rim: #2a2a2e; --jm-board-edge: 0 0 0 max(1px, calc(1.35 * var(--mpx))) rgba(255, 255, 255, 0.13), 0 calc(20 * var(--mpx)) calc(40 * var(--mpx)) rgba(0, 0, 0, 0.66);
+  --jm-ground: #131214; --jm-ground-top: linear-gradient(180deg, #3a3638, #1a181a);
+  --jm-tank: #222226; --jm-tank-rim: #55555c;
+  --jm-fuel-a: #ffc26b; --jm-fuel-b: #c96f1c; --jm-fuel-line: #ffe3b5;          /* the fuel in it, its surface */
+  --jm-fuel-low-a: #ff7d88; --jm-fuel-low-b: #a32233; --jm-fuel-low-line: #ffc4ca;   /* little is left: with a sign and a word too */
   /* Motion: only transform and opacity. The game is never kept waiting by it. */
   --jm-ease-out: cubic-bezier(0.16, 1, 0.3, 1);      /* everything that comes */
   --jm-ease-in: cubic-bezier(0.5, 0, 0.9, 0.4);      /* everything that goes */
@@ -287,7 +296,7 @@ html {
 [data-org="mechanic"] { --jm-main-a: #ffc533; --jm-main-b: #ffdd6b; --jm-mark: #ffc533; --jm-bg-a: #201e1a; --jm-bg-b: #161412; --jm-light: hsla(42, 60%, 50%, 0.2); }
 [data-org="jobs"] { --jm-main-a: #a98bff; --jm-main-b: #d08cff; --jm-mark: #a98bff; --jm-bg-a: #1b1625; --jm-bg-b: #120f19; --jm-light: hsla(262, 60%, 50%, 0.2); }
 [data-org="dealer"] { --jm-main-a: #c98b5a; --jm-main-b: #e8bd8a; --jm-mark: #d9a273; --jm-bg-a: #1f1916; --jm-bg-b: #14100e; --jm-light: hsla(26, 45%, 45%, 0.2); }
-[data-org="shop"] { --jm-light: hsla(276, 55%, 50%, 0.26); }
+[data-org="shop"] { --jm-bg-a: #1b1724; --jm-bg-b: #131019; --jm-light: hsla(276, 55%, 50%, 0.26); }
 
 /* --- Phone (szn_phone) ---
  * A device with its own language: the phone always runs as Lumio OS (brands/lumio.css, DESIGN.md 7.5),

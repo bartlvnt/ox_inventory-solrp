@@ -6,7 +6,8 @@ import './menu.css';
 export type Kind = 'health' | 'food' | 'tool' | 'paper' | 'money' | 'other' | 'plain';
 export type Org = 'police' | 'ems' | 'bank' | 'mechanic' | 'jobs' | 'dealer' | 'shop';
 
-const calm = () => document.documentElement.hasAttribute('data-reduce-motion');
+/** "Kevesebb mozgás". */
+export const calm = () => document.documentElement.hasAttribute('data-reduce-motion');
 /** A time token in ms, so the script and the style sheet cannot differ. */
 const time = (name: string) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) || 0;
 
@@ -90,14 +91,14 @@ export function useFrame(box: RefObject<HTMLElement | null>, key: unknown) {
   return frame;
 }
 
-/** A sum that rolls to its new value, 350 ms at the most, and is exact at the end. */
+/** A sum that rolls to its new value, 350 ms at the most, and is exact at the end. `ms` 0: it moves by itself now, so it is simply shown, and the next roll begins there. */
 export function useRolling(value: number, ms = 350) {
   const [shown, setShown] = useState(value);
   const at = useRef(value);
   useEffect(() => {
     const from = at.current;
     if (from === value) return;
-    if (calm()) { at.current = value; setShown(value); return; }
+    if (calm() || !ms) { at.current = value; setShown(value); return; }
     const start = performance.now();
     let frame = 0;
     const step = (now: number) => {
@@ -109,7 +110,7 @@ export function useRolling(value: number, ms = 350) {
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
   }, [value, ms]);
-  return shown;
+  return ms ? shown : value;
 }
 
 /** An error: `const [box, shake] = useShake()`, the box gets the ref. The reason is written next to it as well. */
@@ -146,9 +147,9 @@ const STEPS = `button:not(:disabled), input:not(:disabled), textarea:not(:disabl
 
 /**
  * The arrows go from one button to the nearest in that direction, Enter presses it; a controller sends the same steps as
- * messages (szn_pause/client/pad.lua). In a field ESC only leaves the field. `onTurn`: the next or the previous page.
+ * messages (szn_pause/client/pad.lua). In a field ESC only leaves the field. `onTurn`: the next or the previous page; `byKey`: with Q or E, not with a controller.
  */
-export function useSteps(root: RefObject<HTMLElement | null>, { onStep, onTurn }: { onStep?: () => void; onTurn?: (by: 1 | -1) => void } = {}) {
+export function useSteps(root: RefObject<HTMLElement | null>, { onStep, onTurn }: { onStep?: () => void; onTurn?: (by: 1 | -1, byKey: boolean) => void } = {}) {
   const calls = useRef({ onStep, onTurn });
   calls.current = { onStep, onTurn };
   useEffect(() => {
@@ -190,14 +191,14 @@ export function useSteps(root: RefObject<HTMLElement | null>, { onStep, onTurn }
       if ((step === 'up' || step === 'down') && event.target instanceof HTMLSelectElement) return; // its own list
       if (step && !((step === 'left' || step === 'right') && (event.target as HTMLInputElement).type === 'range')) { event.preventDefault(); go(step); return; }
       const turn = event.key.toLowerCase();
-      if (!event.repeat && (turn === 'e' || turn === 'q')) calls.current.onTurn?.(turn === 'e' ? 1 : -1);
+      if (!event.repeat && (turn === 'e' || turn === 'q')) calls.current.onTurn?.(turn === 'e' ? 1 : -1, true);
     };
     const onPad = (event: MessageEvent) => {
       if (event.data?.action !== 'nav') return;
       const step = event.data.data as string, el = document.activeElement as HTMLElement | null;
       if (step === 'ok') el?.click();
       else if (step === 'back') window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
-      else if (step === 'next' || step === 'prev') calls.current.onTurn?.(step === 'next' ? 1 : -1);
+      else if (step === 'next' || step === 'prev') calls.current.onTurn?.(step === 'next' ? 1 : -1, false);
       else if ((step === 'left' || step === 'right') && el instanceof HTMLInputElement && el.type === 'range') slide(el, step === 'left' ? -1 : 1);
       else go(step);
     };
