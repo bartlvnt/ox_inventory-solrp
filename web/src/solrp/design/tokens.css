@@ -213,11 +213,14 @@ html {
 
 /* --- Játékmenü (design/menu, DESIGN.md 11.) ---
  * The look of every large screen, step by step in place of the Polc, the Színpad and the glass. One solid dark window,
- * cards in the color of their category, one orange-pink button. Sizes: design/menu/menu.css (--jx, --jg, --ju). */
+ * cards in the color of their category, one white button (DESIGN.md 11.2). Sizes: design/menu/menu.css (--jx, --jg, --ju). */
 :root {
-  --jm-brand-a: #ff8a3d; --jm-brand-b: #ff3d8b;      /* the main button and the progress line; an organization has its own (data-org) */
+  --jm-main-a: #ffffff; --jm-main-b: #ffffff;        /* what is to be pressed and where one stands: main button, slider, progress line; an organization has its own (data-org) */
+  --jm-on-main: #0e0c14;
+  --jm-mark: #ffffff;                                /* the active menu point or tab, the field one writes in */
+  --jm-brand-a: #ff8a3d; --jm-brand-b: #ff3d8b;      /* ONLY celebration and brand: loading screen, crate, big moment. Where: design/tools/brand_check.mjs */
   --jm-on-brand: #0e0c14;
-  --jm-mark: #ff6a5a;                                /* the active menu point or tab */
+  --jm-logo: #ff6a5a;                                /* the logo in one color */
   --jm-bg-a: #1b1724; --jm-bg-b: #131019;            /* the window, top to bottom */
   --jm-light: rgba(150, 80, 170, 0.32);              /* one large, faint light in a corner of it */
   --jm-veil: linear-gradient(120deg, rgba(18, 14, 26, 0.8), rgba(16, 12, 22, 0.88));   /* over the blurred game */
@@ -237,15 +240,15 @@ html {
   --jm-drop: drop-shadow(0 calc(9 * var(--mpx)) calc(9 * var(--mpx)) rgba(0, 0, 0, 0.5));
   --jm-ok: #58d68d; --jm-warn: #ffb547; --jm-bad: #ff8b96; --jm-info: #8dbbff;   /* always with a word or a sign */
   --jm-tint-warm: rgba(255, 138, 90, 0.2); --jm-tint-cool: rgba(111, 168, 255, 0.2); --jm-tint-bad: rgba(255, 90, 106, 0.2); --jm-tint-ok: rgba(88, 214, 141, 0.2);
-  --jm-hot: linear-gradient(180deg, transparent, rgba(255, 110, 90, 0.2));       /* the chosen part of the bottom bar */
+  --jm-hot: rgba(255, 255, 255, 0.09);               /* the chosen part of the bottom bar */
   --jm-done: linear-gradient(180deg, #2f9a5c, #1d6b3f);
   --jm-back: rgba(30, 27, 38, 0.86);                 /* a tile that stands on the veil itself, with no window (the ESC menu) */
   --jm-tile-warm: radial-gradient(90% 120% at 74% 40%, rgba(190, 118, 40, 0.85), transparent 70%); --jm-tile-red: radial-gradient(110% 80% at 50% 0%, rgba(178, 54, 66, 0.95), transparent 78%);
   --jm-tile-blue: radial-gradient(110% 80% at 50% 0%, rgba(96, 76, 190, 0.95), transparent 78%); --jm-tile-pink: radial-gradient(70% 90% at 82% 40%, rgba(150, 48, 84, 0.8), transparent 75%);
   --jm-red: #ff5a6a; --jm-on-red: #1a0a0e;           /* "Bejelentem", with dark letters */
   --jm-violet: #6a48ee;
-  --jm-set-on: linear-gradient(180deg, rgba(92, 42, 52, 0.62), rgba(74, 36, 46, 0.72)); --jm-set-at: linear-gradient(180deg, rgba(112, 50, 62, 0.95), rgba(140, 58, 74, 0.95));
-  --jm-switch: #c2643c; --jm-dot: #ff9a66;
+  --jm-set-on: rgba(255, 255, 255, 0.1); --jm-set-at: rgba(255, 255, 255, 0.17);   /* a setting that is on; the one that is being looked at */
+  --jm-switch: #ffffff; --jm-dot: #ffffff;          /* a switch that is on (its knob is dark then); the full part of a slider */
   --jm-field: rgba(10, 8, 14, 0.62); --jm-paper: #f6f4f1;   /* a field to write in; the white search field */
   /* What lies over a picture so that text can stand on it: used as rgba(var(--jm-over-x), strength). */
   --jm-over-night: 14, 10, 21; --jm-over-vault: 18, 42, 31; --jm-over-vault-lit: 28, 82, 55; --jm-over-rose: 150, 40, 60; --jm-over-plum: 140, 44, 84; --jm-over-amber: 178, 104, 48; --jm-over-violet: 84, 56, 150; --jm-over-rust: 130, 58, 48; --jm-over-police: 11, 15, 26; --jm-over-dusk: 32, 20, 38;
@@ -277,13 +280,13 @@ html {
   --jm-figure: 380ms;
   --jm-tab: 160ms; --jm-fill: 400ms; --jm-check: 300ms; --jm-shake: 160ms;
 }
-/* What belongs to an organization has its color: the button, the marks and the ground of the window. Nothing else. */
-[data-org="police"] { --jm-brand-a: #5c9bff; --jm-brand-b: #43d3ff; --jm-mark: #5c9bff; --jm-bg-a: #161a25; --jm-bg-b: #0f1219; --jm-light: hsla(222, 60%, 50%, 0.2); }
-[data-org="ems"] { --jm-brand-a: #2fd3b8; --jm-brand-b: #5ce6c4; --jm-mark: #2fd3b8; --jm-bg-a: #162425; --jm-bg-b: #0f1819; --jm-light: hsla(184, 60%, 50%, 0.2); }
-[data-org="bank"] { --jm-brand-a: #43c987; --jm-brand-b: #a4de6a; --jm-mark: #43c987; --jm-bg-a: #16251f; --jm-bg-b: #0f1915; --jm-light: hsla(156, 60%, 50%, 0.2); }
-[data-org="mechanic"] { --jm-brand-a: #ffc533; --jm-brand-b: #ffdd6b; --jm-mark: #ffc533; --jm-bg-a: #201e1a; --jm-bg-b: #161412; --jm-light: hsla(42, 60%, 50%, 0.2); }
-[data-org="jobs"] { --jm-brand-a: #a98bff; --jm-brand-b: #d08cff; --jm-mark: #a98bff; --jm-bg-a: #1b1625; --jm-bg-b: #120f19; --jm-light: hsla(262, 60%, 50%, 0.2); }
-[data-org="dealer"] { --jm-brand-a: #c98b5a; --jm-brand-b: #e8bd8a; --jm-mark: #d9a273; --jm-bg-a: #1f1916; --jm-bg-b: #14100e; --jm-light: hsla(26, 45%, 45%, 0.2); }
+/* What belongs to an organization has its color: the main button, the marks and the ground of the window. Nothing else. */
+[data-org="police"] { --jm-main-a: #5c9bff; --jm-main-b: #43d3ff; --jm-mark: #5c9bff; --jm-bg-a: #161a25; --jm-bg-b: #0f1219; --jm-light: hsla(222, 60%, 50%, 0.2); }
+[data-org="ems"] { --jm-main-a: #2fd3b8; --jm-main-b: #5ce6c4; --jm-mark: #2fd3b8; --jm-bg-a: #162425; --jm-bg-b: #0f1819; --jm-light: hsla(184, 60%, 50%, 0.2); }
+[data-org="bank"] { --jm-main-a: #43c987; --jm-main-b: #a4de6a; --jm-mark: #43c987; --jm-bg-a: #16251f; --jm-bg-b: #0f1915; --jm-light: hsla(156, 60%, 50%, 0.2); }
+[data-org="mechanic"] { --jm-main-a: #ffc533; --jm-main-b: #ffdd6b; --jm-mark: #ffc533; --jm-bg-a: #201e1a; --jm-bg-b: #161412; --jm-light: hsla(42, 60%, 50%, 0.2); }
+[data-org="jobs"] { --jm-main-a: #a98bff; --jm-main-b: #d08cff; --jm-mark: #a98bff; --jm-bg-a: #1b1625; --jm-bg-b: #120f19; --jm-light: hsla(262, 60%, 50%, 0.2); }
+[data-org="dealer"] { --jm-main-a: #c98b5a; --jm-main-b: #e8bd8a; --jm-mark: #d9a273; --jm-bg-a: #1f1916; --jm-bg-b: #14100e; --jm-light: hsla(26, 45%, 45%, 0.2); }
 [data-org="shop"] { --jm-light: hsla(276, 55%, 50%, 0.26); }
 
 /* --- Phone (szn_phone) ---

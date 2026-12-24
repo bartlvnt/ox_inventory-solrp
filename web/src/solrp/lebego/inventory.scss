@@ -622,8 +622,8 @@
   font-size: calc(17 * var(--ju));
 }
 .on > .inv-number {
-  background: linear-gradient(90deg, var(--jm-brand-a), var(--jm-brand-b));
-  color: var(--jm-on-brand);
+  background: linear-gradient(90deg, var(--jm-main-a), var(--jm-main-b));
+  color: var(--jm-on-main);
 }
 .inv-bar-name {
   min-width: 0;

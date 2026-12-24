@@ -1,6 +1,7 @@
 /* SolRP design tokens, theme "Lebegő" of the SolRP brand (DESIGN.md 8.). Loaded by ../tokens.css.
- * The player's second interface style (/stilus, the "Hang" page). The COLORS AND FONTS DO NOT
- * CHANGE (the brand's orange-pink gradient, money green, Barlow Condensed + Manrope): only the form.
+ * The player's second interface style (/stilus, the "Hang" page). The fonts and the money green do not
+ * change. The accent does: what is to be pressed is white here, the orange-pink is left for celebration
+ * and the logo (DESIGN.md 11.2).
  * No panels, boxes, cards or tiles: text and item pictures float over the game, readable thanks to
  * the darkened game, a soft dark layer behind them (never a blur) and a shadow on every text.
  * One filled button: the main action.
@@ -13,6 +14,11 @@
 [data-brand="solrp"][data-theme="lebego"] {
   /* One Lebegő reference pixel (1600x900 canvas) = 0.8 of a 1280x720 mockup pixel. */
   --lpx: calc(var(--mpx) * 0.8);
+
+  /* "Press this now" is white. The orange-pink has its own tokens (tokens.css). */
+  --color-accent: var(--jm-main-a);
+  --gradient-accent: linear-gradient(90deg, var(--jm-main-a), var(--jm-main-b));
+  --color-on-accent: var(--jm-on-main);
 
   /* The small plates over the running game: the Játékmenü's (DESIGN.md 11.12). */
   --color-plate: var(--jm-plate);
