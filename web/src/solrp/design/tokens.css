@@ -278,6 +278,7 @@ html {
   --jm-ground: #131214; --jm-ground-top: linear-gradient(180deg, #3a3638, #1a181a);
   --jm-tank: #222226; --jm-tank-rim: #55555c;
   --jm-fuel-a: #ffc26b; --jm-fuel-b: #c96f1c; --jm-fuel-line: #ffe3b5;          /* the fuel in it, its surface */
+  --jm-sheet: linear-gradient(160deg, #f3ead0, #e2d3a8); --jm-sheet-shadow: 0 calc(24 * var(--mpx)) calc(44 * var(--mpx)) rgba(0, 0, 0, 0.55);   /* the paper of the tattoo patterns */
   --jm-fuel-low-a: #ff7d88; --jm-fuel-low-b: #a32233; --jm-fuel-low-line: #ffc4ca;   /* little is left: with a sign and a word too */
   /* Motion: only transform and opacity. The game is never kept waiting by it. */
   --jm-ease-out: cubic-bezier(0.16, 1, 0.3, 1);      /* everything that comes */
