@@ -116,10 +116,10 @@ return {
     -- by itself and szn_consumables is never asked (its README).
     --------------------------------------------------------------------------------------------
 
-    ['water'] = { label = 'Víz', weight = 500 },
-    ['cola'] = { label = 'Kóla', weight = 350 },
-    ['coffee'] = { label = 'Kávé', weight = 200 },
-    ['sandwich'] = { label = 'Szendvics', weight = 200 },
+    ['water'] = { label = 'Northmelt víz', weight = 500 },
+    ['cola'] = { label = 'Sundown Cola', weight = 350 },
+    ['coffee'] = { label = 'Pierhead kávé', weight = 200 },
+    ['sandwich'] = { label = 'Hoot szendvics', weight = 200 },
     ['burger'] = { label = 'Hamburger', weight = 220 },
     ['beer'] = { label = 'Sör', weight = 330 },
     ['wine'] = { label = 'Bor', weight = 750 },

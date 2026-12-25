@@ -29,8 +29,8 @@ const ITEMS: Record<string, ItemData> = {
   phone: item('phone', 'Telefon', { count: 1, stack: false }),
   id_card: item('id_card', 'Személyi', { count: 1, stack: false }),
   car_key: item('car_key', 'Kocsikulcs', { count: 1, stack: false }),
-  water: item('water', 'Víz', { count: 3, description: 'Fél literes ásványvíz.' }),
-  sandwich: item('sandwich', 'Szendvics', { count: 2 }),
+  water: item('water', 'Northmelt víz', { count: 3, description: 'Fél literes ásványvíz.' }),
+  sandwich: item('sandwich', 'Hoot szendvics', { count: 2 }),
   bandage: item('bandage', 'Kötszer', { count: 5, description: 'Kisebb sebek ellátására. Elállítja a vérzést.' }),
   radio: item('radio', 'Rádió', { count: 1, stack: false, description: 'Kézi adó-vevő a csapatnak.' }),
   repairkit: item('repairkit', 'Javítókészlet', { count: 1, stack: false }),
@@ -129,7 +129,7 @@ const stash: Inventory = {
   id: 'mirrorpark_storage',
   type: 'stash',
   slots: 80,
-  label: 'Mirror Park Műhely',
+  label: 'Crankjaw Műhely',
   maxWeight: 400000,
   items: [
     { slot: 1, name: 'part_engine', count: 48, weight: 48000 },
@@ -269,7 +269,7 @@ for (const [name, label] of Object.entries(HU)) ITEMS[name] ??= item(name, label
 
 // The picture the look was made after (design/montazs/jatekmenu/kepek/solrp-01-leltar.jpg).
 ITEMS.burger ??= item('burger', 'Hamburger');
-ITEMS.coffee ??= item('coffee', 'Kávé');
+ITEMS.coffee ??= item('coffee', 'Pierhead kávé');
 ITEMS.umbrella ??= item('umbrella', 'Esernyő', { stack: false });
 const sample: Inventory = {
   ...player,
