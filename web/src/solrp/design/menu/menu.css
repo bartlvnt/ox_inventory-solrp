@@ -84,7 +84,7 @@
 .jm .jm-btn:not(:disabled):hover { opacity: 0.88; }
 .jm .jm-btn:not(:disabled):active { transform: scale(0.97); }
 .jm .jm-btn:disabled { background: var(--color-disabled); color: var(--color-on-disabled); }
-.jm-key { flex: none; display: inline-grid; place-items: center; min-width: calc(27 * var(--ju)); height: calc(27 * var(--ju)); padding: 0 calc(7 * var(--ju)); border-radius: calc(6 * var(--ju)); background: var(--jm-chip); color: var(--color-text); font-family: var(--font-ui); font-weight: 700; font-size: calc(17 * var(--ju)); line-height: 1; letter-spacing: 0; text-transform: none; }
+.jm-key { flex: none; display: inline-grid; place-items: center; min-width: calc(27 * var(--ju)); height: calc(27 * var(--ju)); padding: 0 calc(8 * var(--ju)); border-radius: calc(6 * var(--ju)); background: var(--jm-chip); color: var(--color-text); font-family: var(--font-display); font-weight: 700; font-size: calc(20 * var(--ju)); line-height: 1; letter-spacing: 0; text-transform: none; }
 .jm-btn.main .jm-key { background: var(--jm-on-main); }
 
 /* --- A card: the color of its kind runs into the dark from the top left corner, the picture hangs out a little at the bottom right --- */
