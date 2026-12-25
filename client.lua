@@ -899,6 +899,7 @@ local function registerCommands()
 			defaultKey = tostring(i),
 			onPressed = function()
 				if invOpen or EnableWeaponWheel or not invHotkeys or IsNuiFocused() then return end
+				SendNUIMessage({ action = 'szn:used', data = i }) -- SolRP: this tile of the hotbar is white for a moment
 				useSlot(i)
 			end
 		})

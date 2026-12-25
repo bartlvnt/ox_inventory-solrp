@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="SolRP">
+  <!-- SolRP mark: a folded ribbon "S". Colors: the accent gradient tokens. -->
+  <defs>
+    <linearGradient id="s-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ff3d8b"/></linearGradient>
+    <linearGradient id="s-b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a83d16"/><stop offset=".5" stop-color="#e2553f"/><stop offset="1" stop-color="#a51d55"/></linearGradient>
+  </defs>
+  <path fill="url(#s-b)" d="M36 62.900L164 106.100V137.100L36 93.900Z"/>
+  <path fill="url(#s-a)" d="M36 62.900L100 26L164 62.900V80L100 57L36 93.900Z"/>
+  <path fill="url(#s-a)" d="M36 137.100L100 174L164 137.100V106.100L100 143L36 120Z"/>
+</svg>

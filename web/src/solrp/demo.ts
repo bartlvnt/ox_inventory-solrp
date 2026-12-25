@@ -168,6 +168,27 @@ const crafting: Inventory = {
   ],
 };
 
+const NAMES = Object.keys(ITEMS).filter((name) => name !== 'money');
+
+/** rp-szerver design/targyak/kepernyok/65.jpg */
+const benchPlan: Inventory = {
+  ...crafting,
+  slots: 4,
+  items: [
+    { slot: 1, name: 'firstaid', weight: 1000, duration: 12000, ingredients: { bandage: 3, water: 1 } } as never,
+    { slot: 2, name: 'repairkit', weight: 3000, duration: 20000, count: 2, ingredients: { bandage: 1, lockpick: 0.1 } } as never,
+    { slot: 3, name: 'lockpick', weight: 160, ingredients: { part_engine: 2 } } as never,
+    { slot: 4, name: 'car_jack', weight: 1000, duration: 8000, ingredients: { part_engine: 20, lockpick: 0.5 } } as never,
+  ],
+};
+/** Twelve recipes, one of seven parts and a long name. */
+const benchLong: Inventory = {
+  ...crafting,
+  label: 'Los Santos Nagykereskedelmi Szerelőcsarnok',
+  slots: 12,
+  items: Array.from({ length: 12 }, (_, i) => ({ slot: i + 1, name: i ? NAMES[(i * 5) % NAMES.length] : 'painkillers', weight: 200, duration: 95000, count: i ? undefined : [1, 3], ingredients: i ? { water: i } : { bandage: 1, water: 9, sandwich: 1, lockpick: 0.9, part_engine: 4, radio: 1, invoice: 2 } }) as never),
+};
+
 const otherPlayer: Inventory = {
   id: '31',
   type: 'otherplayer', // server.lua sends this for another player
@@ -206,7 +227,6 @@ const hotbarPlayer: Inventory = {
 };
 
 // Empty pockets, pockets with something in every place, and a stash too long for the screen.
-const NAMES = Object.keys(ITEMS).filter((name) => name !== 'money');
 const fill = (count: number) =>
   Array.from({ length: count }, (_, i) => {
     const name = NAMES[(i * 5) % NAMES.length];
@@ -328,6 +348,7 @@ const demos: Record<string, () => void> = {
   gyorssav: () => {
     send('init', { locale: LOCALE, items: ITEMS, leftInventory: hotbarPlayer, imagepath: 'images', screenblur: BLUR });
     setTimeout(() => send('toggleHotbar', {}), 1200);
+    setTimeout(() => send('szn:used', 2), 1400);
   },
   csomagtarto: withRight(trunk),
   kesztyutarto: withRight(glovebox),
@@ -336,6 +357,9 @@ const demos: Record<string, () => void> = {
   raktar: withRight(stash),
   bolt: withRight(shop, mechanic),
   munkapad: withRight(crafting),
+  'munkapad-terv': withRight(benchPlan),
+  'munkapad-hosszu': () => withRight(benchLong)(),
+  'munkapad-ures': withRight({ ...crafting, items: [] }),
   kutatas: withRight(otherPlayer),
   // Almost full pockets: the weight line turns red at 90%.
   'leltar-tele': () => {

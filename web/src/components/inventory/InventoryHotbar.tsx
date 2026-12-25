@@ -1,4 +1,4 @@
-import React, { useState, useSyncExternalStore } from 'react';
+import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import { getItemUrl, isSlotWithItem } from '../../helpers';
 import useNuiEvent from '../../hooks/useNuiEvent';
 import { Items } from '../../store/items';
@@ -9,7 +9,8 @@ import { SlotWithItem } from '../../typings';
 import SlideUp from '../utils/transitions/SlideUp';
 import { formatCount, formatMoney, isMoneyItem } from '../../solrp/format';
 import { ui } from '../../solrp/design/theme/theme';
-import { ShelfItem } from '../../solrp/lebego/ShelfItem';
+import { itemLabel } from '../../solrp/lebego/ShelfItem';
+import { Picture } from '../../solrp/lebego/Place';
 
 const InventoryHotbar: React.FC = () => {
   const [hotbarVisible, setHotbarVisible] = useState(false);
@@ -30,15 +31,23 @@ const InventoryHotbar: React.FC = () => {
   // SolRP hotbar (design/mockups/leltar.html, bottom centre): five tiles with the key cap in the
   // corner, the item picture, the count and the name. It shows over the game for a few seconds,
   // so the tiles get the dark card glass instead of the light in-card tile.
-  // "Lebegő": the first shelf of the pockets, with no tiles (solrp/lebego).
+  // "Lebegő" (rp-szerver docs/uj-feluletek-8.md 61.): five dark tiles; the one just used (solrp/style_bridge.lua, client.lua), or the weapon in the hand, is white.
+  const [used, setUsed] = useState<number | null>(null);
+  const [hand, setHand] = useState<number | false>(false);
+  useNuiEvent<number>('szn:used', setUsed);
+  useNuiEvent<number | false>('szn:hand', (slot) => { setHand(slot); setUsed(null); });
+  useEffect(() => { if (used === null) return; const timer = setTimeout(() => setUsed(null), 3000); return () => clearTimeout(timer); }, [used]);
   const lebego = useSyncExternalStore(ui.subscribe, ui.get).style === 'lebego';
   if (lebego) {
     return (
       <SlideUp in={hotbarVisible}>
-        <div className="hotbar-shelf game-plate">
+        <div className="hotbar-tiles">
           {items.map((item) => (
-            <div className="shelf-slot" key={`hotbar-${item.slot}`}>
-              <ShelfItem item={item} />
+            <div className={`hotbar-tile${item.slot === (used ?? hand) ? ' on' : ''}`} key={`hotbar-${item.slot}`} title={isSlotWithItem(item) ? itemLabel(item) : undefined}>
+              <b>{item.slot}</b>
+              {isSlotWithItem(item) && <Picture item={item} />}
+              {isSlotWithItem(item) && (item.count > 1 || isMoneyItem(item.name)) && <b className="count">{isMoneyItem(item.name) ? formatMoney(item.count) : formatCount(item.count)}</b>}
+              {isSlotWithItem(item) && item.durability !== undefined && item.durability < 100 && <span className={`wear${item.durability < 25 ? ' low' : ''}`}><i style={{ transform: `scaleX(${item.durability / 100})` }} /></span>}
             </div>
           ))}
         </div>

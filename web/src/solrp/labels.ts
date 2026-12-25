@@ -30,7 +30,7 @@ export const HU: Record<string, string> = {
   vodka: 'Vodka',
   // health
   bandage: 'Kötszer',
-  firstaid: 'Elsősegély',
+  firstaid: 'Első\u00adsegély',
   painkillers: 'Fájdalom\u00adcsillapító',
   ifaks: 'Sebkötöző csomag',
   // tools and vehicles

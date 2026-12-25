@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { useContext, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { TransitionGroup } from 'react-transition-group';
 import useNuiEvent from '../../hooks/useNuiEvent';
@@ -8,6 +8,8 @@ import { getItemUrl } from '../../helpers';
 import { SlotWithItem } from '../../typings';
 import { Items } from '../../store/items';
 import Fade from './transitions/Fade';
+import { ui } from '../../solrp/design/theme/theme';
+import { fetchNui } from '../../utils/fetchNui';
 
 interface ItemNotificationProps {
   item: SlotWithItem;
@@ -80,7 +82,15 @@ export const ItemNotificationsProvider = ({ children }: { children: React.ReactN
     }, 2500);
   };
 
+  const lebego = useSyncExternalStore(ui.subscribe, ui.get).style === 'lebego';
   useNuiEvent<[item: SlotWithItem, text: string, count?: number]>('itemNotify', ([item, text, count]) => {
+    // "Lebegő": a small plate among the other notices, so that they cannot lie over each other (solrp/style_bridge.lua -> ox_lib-solrp Things.tsx).
+    // What is taken into the hand is on the HUD already.
+    if (lebego) {
+      if (text === 'ui_added' || text === 'ui_removed')
+        fetchNui('szn:item', { name: item.name, label: item.metadata?.label || Items[item.name]?.label || item.name, count: count ?? 1, out: text === 'ui_removed', picture: item.metadata?.image });
+      return;
+    }
     add({ item: item, text: ACTION_TEXT[text] || Locale[text] || text, count });
   });
 

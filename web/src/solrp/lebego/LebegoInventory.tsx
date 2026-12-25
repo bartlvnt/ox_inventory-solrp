@@ -2,6 +2,7 @@
 // the character on the left (if there is one), your pockets in the middle, the other inventory on the right or the ground
 // to drop things on, the hotbar along the bottom. On top the chosen thing on a large card, with what it is and what can be
 // done with it: that card is no place, the thing stays in its own at the same time.
+// A workbench is no window but the bench itself: Bench.tsx.
 // The places and their drag and drop are the ones of the plain layout (components/inventory/InventorySlot.tsx).
 import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useDragLayer, useDrop } from 'react-dnd';
@@ -30,6 +31,7 @@ import { play } from '../sounds';
 import { Picture, Price, type Look, type Priced } from './Place';
 import { itemLabel } from './ShelfItem';
 import { whyNot } from './why';
+import { Bench } from './Bench';
 
 const HOTBAR = 5; // the first places of the pockets
 const WIDE = 5;   // so many things at the most stand in wide rows
@@ -382,6 +384,16 @@ function Body({ layout }: { layout: 'full' | 'plain' | 'flat' | 'tabs' }) {
 
 const LebegoInventory: React.FC<{ open: boolean }> = ({ open }) => {
   const layout = useLayout(useCharacter().kind !== 'none');
+  // While it closes, what was open stays: ox_inventory empties it a moment earlier.
+  const kind = useAppSelector(selectRightInventory).type;
+  const last = useRef(kind);
+  if (open) last.current = kind;
+  if (last.current === InventoryType.CRAFTING)
+    return (
+      <Screen open={open} onGone={clearLebegoSelection} size={[1920, 1080]} className="bench-screen">
+        <Bench />
+      </Screen>
+    );
   return (
     <Screen open={open} onGone={clearLebegoSelection} size={[...SIZES[layout]]}>
       <Body layout={layout} />

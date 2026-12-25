@@ -1,4 +1,4 @@
-// SolRP "Lebegő": the small things around the inventory (right-click menu, hotbar over the game, notices). Only with
+// SolRP "Lebegő": the small things around the inventory (right-click menu, hotbar over the game). Only with
 // <html data-brand="solrp" data-theme="lebego"> (solrp/design/theme/theme.ts sets it). The inventory itself: inventory.scss.
 // Sizes are reference pixels of the 1600x900 mockup: calc(N * var(--lpx)).
 
@@ -27,73 +27,26 @@
     }
   }
 
-  // The hotbar over the game (TAB): five places in a row on a plate.
-  .hotbar-shelf {
+  // The hotbar over the game (TAB), five tiles between the meters and the speed of the HUD, 44 px over the bottom. Where the two leave less than it
+  // needs, it goes over the meters: the same sums as szn_hud app.module.css .lStage and .lOver.
+  .hotbar-tiles {
+    --from: calc(50vw - min(50vw, 88.89vh) + 31vh + 366 * var(--jx));
+    --until: calc(388 * var(--jx));
+    --up: clamp(0px, calc((516 * var(--jx) - (100vw - var(--from) - var(--until))) * 999), 204 * var(--jx));
     position: absolute;
-    left: 50%;
-    bottom: calc(50 * var(--lpx));
-    transform: translateX(-50%);
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    width: calc(560 * var(--lpx));
-    height: calc(144 * var(--lpx));
-    padding: 0 calc(14 * var(--lpx));
-    box-sizing: border-box;
-    .shelf-slot {
-      --size: calc(66 * var(--lpx));
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding-top: calc(12 * var(--lpx));
-    }
-    .durability-bar {
-      position: absolute;
-      top: calc(85 * var(--lpx));
-      width: calc(64 * var(--lpx));
-      height: calc(4 * var(--lpx));
-      background: var(--color-track-dark);
-      box-shadow: var(--shadow-bar);
-    }
-    .shelf-under {
-      position: absolute;
-      top: calc(92 * var(--lpx));
-      display: flex;
-      align-items: center;
-      gap: calc(8 * var(--lpx));
-      height: calc(24 * var(--lpx));
-    }
-    .shelf-cap {
-      min-width: calc(22 * var(--lpx));
-      height: calc(22 * var(--lpx));
-      padding: 0 calc(5 * var(--lpx));
-      border-radius: calc(5 * var(--lpx));
-    }
-    .shelf-count {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: calc(19 * var(--lpx));
-      line-height: 1;
-      white-space: nowrap;
-    }
-    .shelf-hover {
-      position: absolute;
-      top: calc(116 * var(--lpx));
-      max-width: calc(100 * var(--lpx));
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      font-size: calc(15.9 * var(--lpx));
-      font-weight: 600;
-      line-height: 1.05;
-    }
+    left: max(50vw - 258 * var(--jx), var(--from) - var(--up) * 1.8);
+    bottom: calc(44 * var(--jx) + var(--up));
+    display: flex;
+    gap: calc(9 * var(--jx));
   }
-
-  // Item notices (added / removed): the picture without its tile light.
-  .item-notification-picture {
-    background-size:
-      90%,
-      0 0;
+  .hotbar-tile {
+    position: relative; display: grid; place-items: center; width: calc(96 * var(--jx)); height: calc(96 * var(--jx)); border-radius: calc(20 * var(--jx));
+    background: var(--jm-plate); box-shadow: var(--jm-plate-shadow); color: var(--color-text); font-family: var(--font-display);
+    > b { position: absolute; z-index: 1; left: calc(11 * var(--jx)); top: calc(9 * var(--jx)); font-weight: 800; font-size: calc(20 * var(--jx)); line-height: 0.9; }
+    .count { left: auto; right: calc(10 * var(--jx)); top: auto; bottom: calc(9 * var(--jx)); padding: calc(2 * var(--jx)) calc(4 * var(--jx)); margin: calc(-2 * var(--jx)) calc(-4 * var(--jx)); border-radius: calc(6 * var(--jx)); background: var(--jm-chip); }
+    .jm-picture { width: calc(62 * var(--jx)); height: calc(62 * var(--jx)); object-fit: contain; }
+    .wear { position: absolute; left: calc(12 * var(--jx)); right: calc(12 * var(--jx)); bottom: calc(5 * var(--jx)); height: calc(4 * var(--jx)); border-radius: calc(2 * var(--jx)); background: var(--jm-track); overflow: hidden; i { display: block; height: 100%; background: var(--color-text); transform-origin: left; } &.low i { background: var(--jm-warn); } }
+    &.on { background: var(--color-text); box-shadow: none; color: var(--color-ink); .count { background: none; } .wear { background: var(--color-on-disabled); i { background: var(--color-ink); } } }
   }
 
   // In the hand a thing is a little larger and leans.

@@ -1,0 +1,43 @@
+// The workbench (Bench.tsx). Units: design/menu/menu.css (--jg spaces and pictures, --ju texts). Plan: rp-szerver design/targyak/kepernyok/65.jpg.
+.bench {
+  position: absolute; inset: 0; z-index: 1;
+  > header { position: absolute; z-index: 2; top: calc(34 * var(--jg)); left: calc(56 * var(--jg)); right: calc(56 * var(--jg)); display: flex; align-items: center; justify-content: space-between;
+    > span { display: flex; align-items: center; gap: calc(14 * var(--jg)); } img { width: calc(52 * var(--jg)); height: calc(52 * var(--jg)); } b { font-size: calc(27 * var(--ju)); }
+    > button { display: inline-flex; align-items: center; gap: calc(12 * var(--ju)); font-weight: 700; font-size: calc(20 * var(--ju)); white-space: nowrap; } .jm-key { min-width: calc(30 * var(--ju)); height: calc(30 * var(--ju)); background: var(--jm-tile-on); box-shadow: var(--jm-key-line); } }
+
+  // The picture is 1700 x 1044; everything on it goes by its size. The things stand at 76.5 % of its height.
+  .bench-table { --b: calc(1323 * var(--jg)); position: absolute; left: calc((100vw - 1920 * var(--jg)) / 5 + 40 * var(--jg)); top: calc((100vh - 1080 * var(--jg)) / 2 + 92 * var(--jg)); width: var(--b); height: calc(var(--b) * 0.6141); > img { display: block; width: 100%; height: 100%; } }
+  .bench-things { position: absolute; left: 21%; right: 27.5%; bottom: 23.2%; height: 54%; display: flex; align-items: flex-end; }
+  .bench-parts { display: flex; align-items: flex-end; justify-content: flex-end; width: 34%; margin-right: calc(-46 * var(--jg)); &.after { justify-content: flex-start; width: auto; flex: 1; margin: 0 0 0 calc(-14 * var(--jg)); }
+    > span { flex: none; width: calc(158 * var(--jg)); margin-left: calc(-34 * var(--jg)); } &.after > span, &.three > span { width: calc(124 * var(--jg)); margin-left: calc(-20 * var(--jg)); }
+    .jm-picture { width: 100%; height: calc(168 * var(--jg)); object-position: 50% 100%; } }
+  .bench-made { flex: 0 0 calc(366 * var(--jg)); height: calc(372 * var(--jg)); animation: jm-rise var(--jm-in) var(--jm-ease-out); .jm-picture { width: 100%; height: 100%; object-position: 50% 100%; } }
+  .none .jm-picture { opacity: 0.66; filter: grayscale(1) brightness(0.62); }
+  .inv-nothing { display: grid; place-items: center; .jm-ic { width: 60%; height: 60%; } }
+  .bench-tags { position: absolute; left: 20%; right: 4%; top: 82.6%; display: flex; flex-wrap: wrap; gap: calc(10 * var(--jg)) calc(22 * var(--jg));
+    b { display: inline-flex; align-items: center; gap: calc(8 * var(--ju)); min-height: calc(44 * var(--ju)); padding: calc(4 * var(--ju)) calc(14 * var(--ju)); border-radius: calc(10 * var(--jg)); background: var(--jm-plate); color: var(--jm-ok); font: 700 calc(26 * var(--ju)) / 1.1 var(--font-display); letter-spacing: 0.01em; }
+    b.none { box-shadow: inset 0 0 0 max(1.5px, calc(2 * var(--jg))) var(--jm-bad); color: var(--jm-bad); } }
+
+  > aside { position: absolute; right: calc(56 * var(--jg)); top: calc(168 * var(--jg)); bottom: calc(48 * var(--jg)); width: calc(400 * var(--jg)); display: flex; flex-direction: column;
+    h1 { font-size: calc(var(--fit, 92) * var(--jg)); line-height: 0.9; hyphens: manual; }
+    > p { margin-top: calc(22 * var(--jg)); font-size: calc(20 * var(--ju)); line-height: 1.4; }
+    dl { margin: calc(28 * var(--jg)) 0 0; } dl > div { display: flex; justify-content: space-between; gap: calc(18 * var(--jg)); padding: calc(11 * var(--jg)) 0; font-size: calc(19 * var(--ju)); line-height: 1.4; } dl > div + div { border-top: 1px solid var(--jm-line-on); } dt { flex: none; } dd { margin: 0; font-weight: 800; text-align: right; }
+    .bench-ask { margin-top: calc(34 * var(--jg)); color: var(--jm-soft); font-size: calc(19 * var(--ju)); }
+    footer { margin-top: auto; } }
+  .bench-many { display: flex; align-items: center; justify-content: space-between; margin-top: calc(6 * var(--jg)); b { font: 800 calc(74 * var(--jg)) / 1.15 var(--font-display); } }
+  .bench-many button { display: grid; place-items: center; width: calc(52 * var(--jg)); height: calc(52 * var(--jg)); margin: 0 calc(-16 * var(--jg)); border-radius: calc(12 * var(--jg)); font-size: calc(22 * var(--jg)); &:hover:enabled { background: var(--jm-tile-on); } &:disabled { opacity: 0.4; } .jm-ic { stroke-width: 3.4; } }
+  .bench-why { display: flex; align-items: center; gap: calc(10 * var(--ju)); margin-bottom: calc(14 * var(--jg)); color: var(--jm-bad); font-weight: 700; font-size: calc(19 * var(--ju)); }
+  footer .jm-btn { justify-content: space-between; width: 100%; min-height: calc(88 * var(--jg)); padding: 0 calc(22 * var(--jg)) 0 calc(32 * var(--jg)); border-radius: calc(16 * var(--jg)); font-weight: 800; font-size: calc(42 * var(--jg)); .jm-key { min-width: calc(34 * var(--jg)); height: calc(34 * var(--jg)); } }
+  .bench-empty { position: absolute; left: calc(1464 * var(--jg)); right: calc(56 * var(--jg)); top: 40%; font-size: calc(22 * var(--ju)); line-height: 1.4; }
+
+  .bench-strip { position: absolute; left: calc(52 * var(--jg)); right: calc(490 * var(--jg)); bottom: calc(40 * var(--jg)); display: flex; gap: calc(12 * var(--jg)); padding: calc(4 * var(--jg)) calc(48 * var(--jg)) calc(4 * var(--jg)) calc(4 * var(--jg)); overflow: auto hidden; scroll-padding-right: calc(60 * var(--jg)); scrollbar-width: none; mask-image: linear-gradient(90deg, black calc(100% - 48 * var(--jg)), transparent); &::-webkit-scrollbar { display: none; }
+    > button { flex: none; display: flex; align-items: center; gap: calc(16 * var(--jg)); width: calc(290 * var(--jg)); min-height: calc(116 * var(--jg)); padding: calc(8 * var(--jg)) calc(16 * var(--jg)); border-radius: calc(20 * var(--jg)); background: var(--jm-back); box-shadow: var(--jm-card-edge); text-align: left; }
+    > button:hover:not(.on) { background: var(--jm-say-back); }
+    .jm-picture { flex: none; width: calc(80 * var(--jg)); height: calc(80 * var(--jg)); } span { min-width: 0; } b { display: block; font-weight: 800; font-size: max(calc(28 * var(--jg)), calc(22 * var(--ju))); letter-spacing: 0; overflow-wrap: anywhere; } b + span { display: block; margin-top: calc(5 * var(--jg)); font-size: calc(17 * var(--ju)); line-height: 1.2; }
+    .lack:not(.on) { .jm-picture { opacity: 0.45; } b { color: var(--jm-word); } b + span { color: var(--jm-soft); } }
+    .on { background: var(--color-text); color: var(--color-ink); box-shadow: none; } }
+}
+// Behind it the game is blurred (client.lua Utils.blurIn); the right side and the floor are darker, for the words.
+.bench-screen > .jm-veil { background: linear-gradient(270deg, rgba(var(--jm-over-night), 0.94) 24%, transparent 52%), linear-gradient(0deg, rgba(var(--jm-over-night), 0.9), transparent 34%), rgba(var(--jm-over-night), 0.7); }
+// 4:3: the bench gets smaller, the words at the right keep their column.
+@media (max-aspect-ratio: 3 / 2) { .bench .bench-table { top: calc(50vh - 440 * var(--jg)); } .bench > aside { top: calc(50vh - 420 * var(--jg)); } }

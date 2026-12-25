@@ -46,6 +46,7 @@ files {
     'web/build/assets/*.js',
     'web/build/assets/*.css',
     'web/build/assets/*.wav',
+    'web/build/assets/*.webp', -- SolRP: the workbench
     'web/images/*.png',
     'web/images/small/*.webp',
     'modules/**/shared.lua',
