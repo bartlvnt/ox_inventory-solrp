@@ -228,6 +228,7 @@ html {
   --jm-edge: 0 0 0 1px rgba(255, 255, 255, 0.09);
   --jm-shadow: 0 calc(33 * var(--mpx)) calc(73 * var(--mpx)) rgba(0, 0, 0, 0.6);
   --jm-soft: rgba(255, 255, 255, 0.74);              /* second lines */
+  --jm-soft-lit: rgba(255, 255, 255, 0.88);          /* the same over a picture */
   --jm-line: rgba(255, 255, 255, 0.1);
   --jm-tile: rgba(255, 255, 255, 0.055);             /* a plate with a number, the bottom bar */
   --jm-tile-on: rgba(255, 255, 255, 0.13);           /* under the mouse, a quiet button */
@@ -251,7 +252,7 @@ html {
   --jm-switch: #ffffff; --jm-dot: #ffffff;          /* a switch that is on (its knob is dark then); the full part of a slider */
   --jm-field: rgba(9, 9, 11, 0.62); --jm-paper: #f6f4f1;   /* a field to write in; the white search field */
   /* What lies over a picture so that text can stand on it: used as rgba(var(--jm-over-x), strength). */
-  --jm-over-night: 12, 12, 14; --jm-over-vault: 18, 42, 31; --jm-over-vault-lit: 28, 82, 55; --jm-over-rose: 150, 40, 60; --jm-over-plum: 140, 44, 84; --jm-over-amber: 178, 104, 48; --jm-over-violet: 84, 56, 150; --jm-over-rust: 130, 58, 48; --jm-over-police: 11, 15, 26; --jm-over-dusk: 32, 20, 38;
+  --jm-over-night: 12, 12, 14; --jm-over-vault: 18, 42, 31; --jm-over-vault-lit: 28, 82, 55; --jm-over-rose: 150, 40, 60; --jm-over-plum: 140, 44, 84; --jm-over-amber: 178, 104, 48; --jm-over-violet: 84, 56, 150; --jm-over-rust: 130, 58, 48; --jm-over-police: 11, 15, 26; --jm-over-dusk: 32, 20, 38; --jm-over-bank: 10, 16, 13;
   /* What comes up over the running game (DESIGN.md 11.12): a notice, a key prompt, a row. */
   --jm-plate: rgba(18, 18, 20, 0.92);
   --jm-plate-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 calc(9 * var(--mpx)) calc(20 * var(--mpx)) rgba(0, 0, 0, 0.3);
@@ -278,6 +279,21 @@ html {
   --jm-ground: #131214; --jm-ground-top: linear-gradient(180deg, #3a3638, #1a181a);
   --jm-tank: #222226; --jm-tank-rim: #55555c;
   --jm-fuel-a: #ffc26b; --jm-fuel-b: #c96f1c; --jm-fuel-line: #ffe3b5;          /* the fuel in it, its surface */
+  --jm-word: rgba(255, 255, 255, 0.62);              /* a large word of the menu that is not chosen (FilmWords) */
+  --jm-line-on: rgba(255, 255, 255, 0.2); --jm-dim: rgba(255, 255, 255, 0.56);   /* a stronger line round a quiet button; the frame of a field to write in */
+  --jm-say-back: #26262b; --jm-ok-deep: #13783f;     /* what the others wrote; "it is all right" on a white row */
+  --jm-word-dim: rgba(255, 255, 255, 0.5); --jm-set-back: radial-gradient(90% 90% at 70% 20%, #1d1d21, #101012 70%); --jm-set-warm: #251d17;   /* the settings: the words at the left, the ground, the warm light round the car radio */
+  --jm-map-land: #4b4856; --jm-map-road: #8a8794;    /* the small map in the sample of the settings */
+  --jm-lcd: #0b1b2e; --jm-lcd-lit: #e8f4fb; --jm-lcd-off: rgba(9, 16, 24, 0.86); --jm-lcd-dim: #a9c4d6;   /* what is written on the display of the radio; the dark row; switched off */
+  --jm-crt: #e9fff5; --jm-crt-ink: #06231b; --jm-crt-cell: rgba(80, 150, 118, 0.34); --jm-crt-line: rgba(130, 220, 178, 0.5); --jm-crt-dim: #12291f; --jm-steel-ink: #17181b;   /* the display of the cash machine: what is written on it, on a chosen cell, a cell, its frame, behind it; the numbers on its buttons */
+  --jm-print: #17181b; --jm-print-soft: #55565c; --jm-print-line: rgba(20, 20, 24, 0.18); --jm-seal: #7a2430; --jm-pen: #23408f;   /* what is printed on the bank's papers */
+  /* The drawn vehicles of the rental and the depots (rides.css): the paints, the light along the top, glass, wheels, lamps, the light behind and under them. */
+  --jm-ride-pearl: #8b929c; --jm-ride-cream: #a2967c; --jm-ride-taxi: #c08a17; --jm-ride-night: #34363c; --jm-ride-wine: #7c2733; --jm-ride-rust: #9a4f24; --jm-ride-moss: #55705c; --jm-ride-ochre: #8f7434; --jm-ride-coal: #3a3f48; --jm-ride-silver: #99a0a8; --jm-ride-steel: #5b6675; --jm-ride-navy: #2c4678; --jm-ride-mint: #5f8f8c;
+  --jm-ride-edge: #ffe3bd; --jm-ride-outbound: #f58a4c; --jm-ride-yellowbelly: #ffcb45; --jm-ride-crankjaw: #7fa4e8;
+  --jm-ride-dark: #101116; --jm-ride-black: #050506; --jm-ride-glass: #0b1017; --jm-ride-sky: #9fc3e6; --jm-ride-tyre: #131316; --jm-ride-tyre-lit: #2f3035; --jm-ride-rim: #1f2126; --jm-ride-rim-steel: #787d86; --jm-ride-rim-lit: #a7adb6;
+  --jm-ride-lamp: #fff1cf; --jm-ride-tail: #ff3b30; --jm-ride-sign: #ffd98a; --jm-ride-warm: rgba(255, 178, 96, 0.3); --jm-ride-cool: rgba(96, 150, 230, 0.28);
+  --jm-face-wine: #6b2034; --jm-face-rust: #a4561f; --jm-face-blue: #33458c; --jm-face-gold: #b07a1c; --jm-face-green: #2f6b46;   /* behind the small portrait of a foreman */
+  --jm-amber: #ffb760; --jm-amber-halo: rgba(255, 183, 96, 0.3);                               /* the display of the car radio, the bars of the volume (settings, "Hang") */
   --jm-sheet: linear-gradient(160deg, #f3ead0, #e2d3a8); --jm-sheet-shadow: 0 calc(24 * var(--mpx)) calc(44 * var(--mpx)) rgba(0, 0, 0, 0.55);   /* the paper of the tattoo patterns */
   --jm-fuel-low-a: #ff7d88; --jm-fuel-low-b: #a32233; --jm-fuel-low-line: #ffc4ca;   /* little is left: with a sign and a word too */
   /* Motion: only transform and opacity. The game is never kept waiting by it. */
