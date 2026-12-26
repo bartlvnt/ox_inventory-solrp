@@ -284,7 +284,7 @@ html {
   --jm-say-back: #26262b; --jm-ok-deep: #13783f;     /* what the others wrote; "it is all right" on a white row */
   --jm-word-dim: rgba(255, 255, 255, 0.5); --jm-set-back: radial-gradient(90% 90% at 70% 20%, #1d1d21, #101012 70%); --jm-set-warm: #251d17;   /* the settings: the words at the left, the ground, the warm light round the car radio */
   /* The maps of our pages (design/map): the sea round the game's own map, which has its own colours; the rest is our own island until that is there. */
-  --map-sea: #46575f; --map-deep: #070c16; --map-land: #2b303a; --map-coast: #cfdcf2; --map-surf: rgba(132, 172, 240, 0.2); --map-shoal: rgba(74, 118, 190, 0.085); --map-net: rgba(210, 224, 255, 0.055); --map-ring: rgba(226, 234, 250, 0.075); --map-cell: rgba(226, 234, 250, 0.1); --map-cell-tone: rgba(222, 230, 250, 0.03); --map-dot: rgba(222, 230, 250, 0.16);
+  --map-sea: #46575f; --map-deep: #070c16; --map-lake: #1d3c5e; --map-land: #2b303a; --map-coast: #cfdcf2; --map-surf: rgba(132, 172, 240, 0.2); --map-shoal: rgba(74, 118, 190, 0.085); --map-net: rgba(210, 224, 255, 0.055); --map-ring: rgba(226, 234, 250, 0.075); --map-cell: rgba(226, 234, 250, 0.1); --map-cell-tone: rgba(222, 230, 250, 0.03); --map-dot: rgba(222, 230, 250, 0.16);
   --map-town: #3f4654; --map-town-lit: #69728a; --map-town-mid: #5a6278; --map-town-dim: #4a5160; --map-hill: #1c211f; --map-hill-lit: #66705f; --map-hill-dim: #0c1013;
   /* The dial of a shop's safe: the steel of its face, the ring round it, the knob, its scale, where it was already tried. */
   --jm-safe-face: conic-gradient(#545659, #212326 45deg, #5f6164 90deg, #222427 135deg, #4a4c4f 180deg, #1f2124 225deg, #5f6164 270deg, #25272a 315deg, #545659); --jm-safe-ring: #131518; --jm-safe-rim: #737578;
@@ -307,6 +307,10 @@ html {
   --jm-ride-lamp: #fff1cf; --jm-ride-tail: #ff3b30; --jm-ride-sign: #ffd98a; --jm-ride-warm: rgba(255, 178, 96, 0.3); --jm-ride-cool: rgba(96, 150, 230, 0.28);
   /* What is printed and written on the drawn papers: the clipboard of the exam, the contract, the cards of a person. */
   --jm-paper-ink: #2a1a12; --jm-ink-soft: rgba(42, 26, 18, 0.72); --jm-ink-line: rgba(42, 26, 18, 0.24); --jm-ink-blue: #1f5fd0; --jm-ink-red: #a81522; --jm-stamp-back: rgba(255, 255, 255, 0.4);
+  /* The drill at the armoured door: cold, too hot, where it stands, what glows at its end. The keyboard of the help: the ground, its case. */
+  --jm-heat-cold: #4a6697; --jm-heat-hot: #e5494e; --jm-heat-mark: #feb749; --jm-ember: radial-gradient(closest-side, rgba(255, 246, 200, 1), rgba(255, 206, 84, 0.95) 14%, rgba(255, 122, 48, 0.8) 34%, rgba(255, 84, 40, 0.36) 62%, transparent);
+  --jm-bore: linear-gradient(180deg, #17181b, #a3a8b2 9%, #565a63 17%, #26282d 34%, #101114 56%, #1d1f23 76%, #70757f 91%, #1b1c20); --jm-bore-glow: rgba(255, 176, 64, 0.5); --jm-spark: #ffc247; --jm-crumb: #b9b4a6;   /* the bored hole, what flies off, the crumbs */
+  --jm-keys-back: radial-gradient(70% 60% at 50% 34%, #26262b, #131315 70%); --jm-keys-case: linear-gradient(180deg, #474c52, #2a2f35 5%, #262b30 50%, #1f2328);
   --jm-rim-hall: #bfe0ff; --jm-rim-city: #7fd4ff;     /* the light of the place along the upper edge of a car */
   --jm-ambulance: #f4f6f5; --jm-ambulance-shade: #a9b6bb; --jm-ambulance-stripe: #0f7f78; --jm-ambulance-lamp: #5aa9ff;
   --jm-face-sea: #22647c; --jm-face-wine: #6b2034; --jm-face-rust: #a4561f; --jm-face-blue: #33458c; --jm-face-gold: #b07a1c; --jm-face-green: #2f6b46;   /* behind the small portrait of a foreman */
