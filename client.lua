@@ -284,9 +284,8 @@ function client.openInventory(inv, data)
     SetNuiFocusKeepInput(true)
     closeTrunk()
 
-    if client.screenblur then Utils.blurIn() end
-
     currentInventory = right or defaultInventory
+    SolrpStage.open(currentInventory, data) -- SolRP: a camera behind the page, or the blur (solrp/stage.lua)
     left.items = PlayerData.inventory
     left.groups = PlayerData.groups
 
@@ -341,9 +340,8 @@ RegisterNetEvent('ox_inventory:forceOpenInventory', function(left, right)
 	SetNuiFocusKeepInput(true)
 	closeTrunk()
 
-	if client.screenblur then Utils.blurIn() end
-
 	currentInventory = right or defaultInventory
+	SolrpStage.open(currentInventory) -- SolRP
 	currentInventory.ignoreSecurityChecks = true
 	left.items = PlayerData.inventory
 	left.groups = PlayerData.groups
@@ -915,6 +913,7 @@ function client.closeInventory()
 		invOpen = nil
 		SetNuiFocus(false, false)
 		SetNuiFocusKeepInput(false)
+		SolrpStage.close() -- SolRP
 		Utils.blurOut()
 		closeTrunk()
 		SendNUIMessage({ action = 'closeInventory' })
@@ -1620,10 +1619,10 @@ RegisterNetEvent('ox_inventory:viewInventory', function(left, right)
 	SetNuiFocusKeepInput(true)
 	closeTrunk()
 
-	if client.screenblur then Utils.blurIn() end
-
 	currentInventory = right or defaultInventory
+	SolrpStage.open(currentInventory) -- SolRP
 	currentInventory.ignoreSecurityChecks = true
+	currentInventory.viewed = currentInventory.type -- SolRP: the page shows it as what it is
     currentInventory.type = 'inspect'
 	left.items = PlayerData.inventory
 	left.groups = PlayerData.groups

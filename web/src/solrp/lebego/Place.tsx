@@ -1,23 +1,25 @@
 // One place of the "Lebegő" inventory (rp-szerver design/DESIGN.md 11.5), drawn inside InventorySlot.tsx:
-//   cell   a card of the grid: the color of the item's kind, the picture, its name in one line or two
-//   wide   a row of the other inventory while it holds five things at the most
-//   bar    a place of the hotbar along the bottom: number, picture, name
-import React, { useLayoutEffect, useRef, useState } from 'react';
+//   cell   a tile of a grid: the picture, its name in one line or two, how many
+//   bar    a quick button: its number, the picture, how many
+//   wide   a row, for the few things somebody has on them: the picture, the name, what it is
+//   rack   it stands on the shelf of a store, with how many there are
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { getItemUrl, isSlotWithItem } from '../../helpers';
 import type { Slot, SlotWithItem } from '../../typings';
-import { Icon } from '../design/menu/Menu';
+import { Icon, Key } from '../design/menu/Menu';
 import { formatCount, formatMoney, formatWeight, isMoneyItem } from '../format';
 import { smallUrl } from '../pictures';
+import { stand } from '../design/shelf/ground';
 import { whyNot } from './why';
 import { itemLabel } from './ShelfItem';
 
-export type Look = 'cell' | 'wide' | 'bar';
+export type Look = 'cell' | 'wide' | 'bar' | 'rack';
 
-export function Picture({ item, large, landed }: { item: string | SlotWithItem; large?: boolean; landed?: number }) {
+export function Picture({ item, large, landed, named }: { item: string | SlotWithItem; large?: boolean; landed?: number; /** Where no name stands beside it: the box says it. */ named?: boolean }) {
   const url = large ? getItemUrl(item) : smallUrl(item);
   const [missing, setMissing] = useState('');
   // No picture for this item: a plain box, not a broken image.
-  if (!url || missing === url) return <span className="jm-picture inv-nothing"><Icon name="box" /></span>;
+  if (!url || missing === url) return <span className={`jm-picture inv-nothing${named ? ' named' : ''}`}><Icon name="box" />{named && typeof item !== 'string' && <span>{itemLabel(item)}</span>}</span>;
   return <img key={landed} className={`jm-picture${landed ? ' jm-pop' : ''}`} src={url} alt="" draggable={false} onError={() => setMissing(url)} />;
 }
 
@@ -52,46 +54,51 @@ function Name({ text, onTwo }: { text: string; onTwo: (two: boolean) => void }) 
 
 const Wear = ({ percent }: { percent: number }) => <span className={`inv-wear${percent < 25 ? ' low' : ''}`}><i style={{ transform: `scaleX(${percent / 100})` }} /></span>;
 
-export function Place({ item, look, from, hotkey, landed, onTake }: { item: Slot; look: Look; from: string; hotkey: boolean; landed: number; onTake: () => void }) {
+/** On a shelf the drawing itself stands on the board, not the empty strip below it. */
+function Standing({ item }: { item: SlotWithItem }) {
+  const box = useRef<HTMLSpanElement>(null), url = smallUrl(item);
+  useEffect(() => stand(box.current, url), [url]);
+  return <span className="inv-stands" ref={box}><Picture item={item} named /></span>;
+}
+
+/** The card of a person says whose it is; anything else says how heavy it is. */
+function noteOf(item: SlotWithItem) {
+  if (isMoneyItem(item.name)) return item.name === 'black_money' ? 'piszkos pénz' : 'készpénz';
+  const { firstname, lastname } = item.metadata ?? {};
+  if (typeof firstname === 'string' && typeof lastname === 'string') return `${firstname} ${lastname}`;
+  return [item.count > 1 && `${formatCount(item.count)} darab`, item.weight && formatWeight(item.weight)].filter(Boolean).join(', ');
+}
+
+export function Place({ item, look, from, hotkey, landed }: { item: Slot; look: Look; from: string; hotkey: boolean; landed: number }) {
   const [two, setTwo] = useState(false);
-  const number = hotkey && <b className="inv-number">{item.slot}</b>;
+  const number = hotkey && <Key>{item.slot}</Key>;
   if (!isSlotWithItem(item)) return <>{number}</>;
-  const takeOnly = from === 'shop' || from === 'crafting';
+  const shop = from === 'shop';
   const why = whyNot(item, from);
-  const wear = !takeOnly && item.durability !== undefined && item.durability < 100 ? item.durability : null;
+  const wear = !shop && item.durability !== undefined && item.durability < 100 ? <Wear percent={item.durability} /> : null;
   const money = isMoneyItem(item.name);
-  const count = takeOnly ? null : money ? formatMoney(item.count) : item.count > 1 ? `×${formatCount(item.count)}` : null;
+  const count = shop ? null : item.count > 1 && !money ? <b className="inv-count">{formatCount(item.count)}</b> : null;
+  const sum = formatMoney(item.count ?? 0);
 
   if (look === 'wide') {
     return (
       <>
         <Picture item={item} landed={landed} />
-        <span className="inv-small">
-          {why ? <><Icon name="lock" />{why}</> : from === 'shop' ? <Price item={item} /> : from === 'crafting' ? 'Elkészíthető' : money ? formatMoney(item.count) : `${formatCount(item.count)} darab${item.weight ? `, ${formatWeight(item.weight)}` : ''}`}
-        </span>
-        <span className="jm-title inv-title">{itemLabel(item)}</span>
-        {!why && <button type="button" className="inv-take" aria-label="Zsebbe" onMouseDown={(event) => event.stopPropagation()} onClick={(event) => { event.stopPropagation(); onTake(); }}><Icon name="left" /></button>}
-        {wear !== null && <Wear percent={wear} />}
+        <span className="inv-what"><b className="jm-title">{money ? sum : itemLabel(item)}</b><span>{noteOf(item)}</span></span>
+        <Key>E</Key>
+        {wear}
       </>
     );
   }
-  if (look === 'bar') {
-    const long = itemLabel(item).length > 24 ? ' long' : '';
-    return (
-      <>
-        {number}
-        <span className={`inv-picture${long}`}><Picture item={item} landed={landed} />{count && <span className="jm-chip">{count}</span>}</span>
-        <span className={`inv-bar-name${long}`}>{itemLabel(item)}</span>
-        {wear !== null && <Wear percent={wear} />}
-      </>
-    );
-  }
+  if (look === 'rack') return <><Standing item={item} />{<b className={`inv-count${money ? ' sum' : ''}`}>{money ? sum : formatCount(item.count)}</b>}{wear}</>;
+  if (look === 'bar') return <>{number}<Picture item={item} landed={landed} named />{money ? <b className="inv-count">{sum}</b> : count}{wear}</>;
   return (
     <>
-      {why ? <span className="jm-chip why"><Icon name="lock" />{why}</span> : from === 'shop' ? <span className="jm-chip"><Price item={item} /></span> : count && <span className="jm-chip">{count}</span>}
-      <span className={`inv-picture${two ? ' small' : ''}${count && money ? ' money' : ''}`}><Picture item={item} landed={landed} /></span>
-      <Name text={itemLabel(item)} onTwo={setTwo} />
-      {wear !== null && <Wear percent={wear} />}
+      {number}
+      {why ? <span className="jm-chip why"><Icon name="lock" />{why}</span> : shop ? <span className="jm-chip"><Price item={item} /></span> : item.name === 'black_money' ? <span className="jm-chip">piszkos</span> : count}
+      <span className={`inv-picture${two ? ' small' : ''}`}><Picture item={item} landed={landed} /></span>
+      <Name text={money && !shop ? sum : itemLabel(item)} onTwo={setTwo} />
+      {wear}
     </>
   );
 }

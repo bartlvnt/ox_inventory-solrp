@@ -1,6 +1,6 @@
 # ox_inventory – SolRP felület
 
-Az [overextended/ox_inventory](https://github.com/overextended/ox_inventory) v2.48.3 kiadása, a SolRP kinézetével. A felület (`web/`) és az adatfájlok (`data/items.lua`, `data/shops.lua`, a fegyvernevek a `data/weapons.lua`-ban) a mieink; a `client.lua`-ban két kis változás van. A leltár logikája (húzás, súly, a szervernek küldött üzenetek) az eredeti. A kinézet a SolRP szerver repójának `design/` mappáját követi (`DESIGN.md`, `tokens.css`, `mockups/leltar.html`).
+Az [overextended/ox_inventory](https://github.com/overextended/ox_inventory) v2.48.3 kiadása, a SolRP kinézetével. A felület (`web/`) és az adatfájlok (`data/items.lua`, `data/shops.lua`, a fegyvernevek a `data/weapons.lua`-ban) a mieink; a `client.lua`-ban néhány kis, „SolRP” megjegyzéssel jelölt változás van. A leltár logikája (húzás, súly, a szervernek küldött üzenetek) az eredeti. A kinézet a SolRP szerver repójának `design/` mappáját követi (`DESIGN.md`, `tokens.css`, `mockups/leltar.html`).
 
 ## Mi változott
 
@@ -23,8 +23,9 @@ Elemenként haladunk. Ami nincs a táblázatban, az még a gyári kinézet.
 A játékos választja a szerveren (`/stilus` vagy a „Hang” oldal, szn_sound); a leltár azonnal követi (`src/solrp/design/theme/theme.ts`, a szerver repójából másolva). Mindkét elrendezés megmarad, a stílus dönt (`components/inventory/index.tsx`).
 
 - **SolRP:** a két kártya és a középső oszlop, ahogy eddig.
-- **Lebegő** (`src/solrp/lebego/`, DESIGN.md 8.): nincs kártya és csempe. Középen, lágy sötét köd előtt: a fül-ikonsor (csak kijelzés), a címke (név · ID), a nagy cím, a szöveges fülek (Zsebek / a másik leltár), a súlycsík, a tárgyképek háttér nélkül, árnyékkal. A kiválasztott (egér alatti vagy kattintott) tárgy mögött kör alakú narancs–pink izzás, alatta rövid vonal; lent a sora (kép, név, adatok) és a műveletek gombjellel: **E** használ, **G** átad, **F** áttesz a másik leltárba, **Esc** bezár. Egy tárgyat a másik fülre húzva is át lehet tenni. A Ctrl+kattintás és a húzás a régi módon működik.
-- Böngészőben: `?demo=csomagtarto&theme=lebego`.
+- **Lebegő** (`src/solrp/lebego/`, rp-szerver `design/DESIGN.md` 11.5, 2026. 12. 26.): nincs ablak. Zsebek (`Pockets.tsx`), csomagtartó és más tárolók (`Pair.tsx`), motozás (`Person.tsx`), raktár a rajzolt polcon (`Rack.tsx`), munkapad (`Bench.tsx`). Ami közös (kijelölés, billentyűk, műveletek, elemek): `board.tsx`; egy rekesz: `Place.tsx`. A húzás, a kattintások és a szervernek küldött üzenetek a gyári rekeszé és a `dnd/*.ts`-é.
+- **Ami a lap mögött áll** (a saját karakter, az autó, a motozott ember): `solrp/stage.lua` megkérdezi a `szn_menus`-t, mielőtt a játék elmosódna; a `client.lua`-ban ezért három helyen az elmosás helyett ez áll, bezáráskor pedig a párja. Ha a `szn_menus` nem fut, minden a régi. Az oldal: `src/solrp/scene.ts`.
+- Böngészőben: `?demo=terv-zsebek&theme=lebego`, `terv-csomagtarto`, `terv-motozas`, `terv-raktar`; `&karakter=0`: kamera nélkül.
 - A stílust a `solrp/style_bridge.lua` adja át (a szn_sound bridge-ének másolata, így az indítási sorrend nem számít); a manifest tölti be.
 
 ## Prémium UI, 1. lépés (`premium-ui` ág, 2026. 12. 22.)

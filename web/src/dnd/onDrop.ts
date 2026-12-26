@@ -52,7 +52,7 @@ export const onDrop = (source: DragSource, target?: DropTarget) => {
     count: count,
   };
 
-  store.dispatch(
+  const answer = store.dispatch(
     validateMove({
       ...data,
       fromSlot: sourceSlot.slot,
@@ -75,4 +75,6 @@ export const onDrop = (source: DragSource, target?: DropTarget) => {
           })
         )
     : store.dispatch(moveSlots(data));
+
+  return answer; // SolRP: whoever moves more things waits for each (solrp/lebego/board.tsx)
 };

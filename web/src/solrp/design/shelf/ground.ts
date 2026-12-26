@@ -3,12 +3,13 @@
  * stand on the same line (design/shelf/shelf.css) and none hangs in the air. Pictures come from everywhere (our
  * own, ox_inventory's, a server owner's), so it is measured once for each picture, in a small canvas.
  *
- * stand(element, url) writes two numbers on the element, both as a fraction of the picture box's side:
+ * stand(element, url) writes three numbers on the element, all as a fraction of the picture box's side:
  *   --ground  the empty strip under the drawing (of a picture fitted into a square box, aligned to its bottom)
  *   --head    the empty strip above it
+ *   --wide    how wide the drawing itself is
  * If a picture cannot be read (another origin without permission), it stays at the CSS default.
  */
-interface Edges { ground: number; head: number }
+interface Edges { ground: number; head: number; wide: number }
 
 const SIDE = 96;       // measured this small: enough for a picture shown at 60-450 px
 const SOLID = 60;      // alpha 0-255: soft shadows inside a picture do not count
@@ -40,7 +41,12 @@ function measure(url: string): Promise<Edges | null> {
         while (top < h && !solid(top)) top++;
         if (top === h) return resolve(null); // nothing drawn
         while (!solid(bottom)) bottom--;
-        resolve({ ground: (h - 1 - bottom) / SIDE, head: (SIDE - h + top) / SIDE });
+        const inked = (x: number) => { for (let y = top; y <= bottom; y++) if (data[(y * w + x) * 4 + 3] > SOLID) return true; return false; };
+        let left = 0;
+        let right = w - 1;
+        while (!inked(left)) left++;
+        while (!inked(right)) right--;
+        resolve({ wide: (right - left + 1) / SIDE, ground: (h - 1 - bottom) / SIDE, head: (SIDE - h + top) / SIDE });
       } catch { resolve(null); /* the canvas may not be read */ }
     };
     image.src = readable(url);
@@ -57,9 +63,11 @@ export function stand(element: HTMLElement | null, url: string | undefined) {
     if (found) {
       element.style.setProperty('--ground', found.ground.toFixed(3));
       element.style.setProperty('--head', found.head.toFixed(3));
+      element.style.setProperty('--wide', found.wide.toFixed(3));
     } else {
       element.style.removeProperty('--ground');
       element.style.removeProperty('--head');
+      element.style.removeProperty('--wide');
     }
   });
 }

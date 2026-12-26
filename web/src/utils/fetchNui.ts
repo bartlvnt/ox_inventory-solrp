@@ -22,7 +22,7 @@ const resourceName = (window as any).GetParentResourceName ? (window as any).Get
 export async function fetchNui<T>(eventName: string, data?: unknown): Promise<T> {
   // SolRP, browser only: what would go to the game, for the checks (rp-szerver design/tools/premium_check.mjs).
   if (import.meta.env.DEV) window.dispatchEvent(new CustomEvent('dev:nui', { detail: { event: eventName, data } }));
-  if (isEnvBrowser()) return undefined as any; // HACK FOR BORING ERRORS IN DEV
+  if (isEnvBrowser()) return import.meta.env.DEV ? (window as any).devAnswer?.(eventName, data) : (undefined as any); // HACK FOR BORING ERRORS IN DEV; SolRP: a check may answer in place of the game
 
   try {
     const resp = await fetch(`https://${resourceName}/${eventName}`, {

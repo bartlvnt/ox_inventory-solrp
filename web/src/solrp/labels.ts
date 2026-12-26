@@ -22,7 +22,7 @@ export const HU: Record<string, string> = {
   water: 'Northmelt víz',
   cola: 'Sundown Cola',
   coffee: 'Pierhead kávé',
-  sandwich: 'Hoot szend\u00advics',
+  sandwich: 'Hoot szendvics',
   burger: 'Ham\u00adburger',
   beer: 'Sör',
   wine: 'Bor',
@@ -35,7 +35,7 @@ export const HU: Record<string, string> = {
   ifaks: 'Sebkötöző csomag',
   // tools and vehicles
   lockpick: 'Zár\u00adfeszítő',
-  advancedlockpick: 'Profi zár\u00adfeszítő',
+  advancedlockpick: 'Profi zárfeszítő',
   drill: 'Fúró',
   repairkit: 'Javító\u00adkészlet',
   advancedrepairkit: 'Profi javító\u00adkészlet',

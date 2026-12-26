@@ -10,6 +10,8 @@ export enum InventoryType {
 export type Inventory = {
   id: string;
   type: string;
+  /** SolRP: what it is, when the type only says that it is looked at ('inspect'). */
+  viewed?: string;
   slots: number;
   items: Slot[];
   maxWeight?: number;

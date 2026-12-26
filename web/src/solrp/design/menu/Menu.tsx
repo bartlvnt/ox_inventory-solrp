@@ -242,9 +242,9 @@ export type Sign = keyof typeof SIGNS;
 export const Icon = ({ name }: { name: Sign }) => <svg className="jm-ic" viewBox="0 0 24 24" aria-hidden="true"><path d={SIGNS[name]} /></svg>;
 export const Key = ({ children }: { children: ReactNode }) => <span className="jm-key">{children}</span>;
 
-/** What the player does, in the first person: HASZNÁLOM. One `main` on a screen. `special`: the main one in the orange-pink, only for a celebration (DESIGN.md 11.2). */
-export function Button({ main, special, red, k, disabled, title, onClick, children }: { main?: boolean; special?: boolean; red?: boolean; k?: string; disabled?: boolean; title?: string; onClick: () => void; children: ReactNode }) {
-  return <button type="button" className={`jm-btn${main ? ` main${special ? ' special' : ''}` : red ? ' red' : ''}`} disabled={disabled} title={title} onClick={onClick}>{children}{k && <Key>{k}</Key>}</button>;
+/** What the player does, in the first person: HASZNÁLOM. One `main` on a screen. */
+export function Button({ main, red, k, disabled, title, onClick, children }: { main?: boolean; red?: boolean; k?: string; disabled?: boolean; title?: string; onClick: () => void; children: ReactNode }) {
+  return <button type="button" className={`jm-btn${main ? ' main' : red ? ' red' : ''}`} disabled={disabled} title={title} onClick={onClick}>{children}{k && <Key>{k}</Key>}</button>;
 }
 
 /** A number on a plate, with its sign and what it is. */

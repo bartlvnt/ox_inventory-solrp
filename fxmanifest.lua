@@ -34,6 +34,8 @@ client_scripts {
     'solrp/style_bridge.lua',
     -- SolRP: the player's sound settings for the page (a copy of szn_sound's bridge).
     'solrp/sound_bridge.lua',
+    -- SolRP: one's own character, the car or the person who is searched behind the open inventory.
+    'solrp/stage.lua',
 }
 
 ui_page 'web/build/index.html'
@@ -46,7 +48,7 @@ files {
     'web/build/assets/*.js',
     'web/build/assets/*.css',
     'web/build/assets/*.wav',
-    'web/build/assets/*.webp', -- SolRP: the workbench
+    'web/build/assets/*.webp', -- SolRP: the workbench, the shelf of a store
     'web/images/*.png',
     'web/images/small/*.webp',
     'modules/**/shared.lua',

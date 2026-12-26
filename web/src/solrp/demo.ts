@@ -5,10 +5,30 @@
 import type { ItemData } from '../typings/item';
 import type { Inventory } from '../typings';
 import { HU } from './labels';
-import { setCharacter } from './character';
 
-// The man who stands in for the player's own character; ?karakter=0: nobody, as in the game today.
-if (new URLSearchParams(location.search).get('karakter') !== '0') setCharacter({ kind: 'picture', url: '/dev/marcus.webp' });
+/** What stands in for the game's camera; ?karakter=0: nothing, as in a car, cuffed, or with no room for a camera. */
+const NOBODY = new URLSearchParams(location.search).get('karakter') === '0';
+const SCENES: Record<string, { on: string; picture: string }> = {
+  newdrop: { on: 'me', picture: '/dev/marcus.webp' }, drop: { on: 'me', picture: '/dev/marcus.webp' }, trunk: { on: 'car', picture: '' }, otherplayer: { on: 'them', picture: '/dev/them.webp' },
+};
+
+/** The car of the preview in a dark coat: the same sum as rp-szerver design/tools/car_paint.mjs (there jm/PaintedCar.tsx). */
+async function paintedCar() {
+  const load = async (src: string) => { const image = new Image(); image.src = src; await image.decode(); return image; };
+  const [car, coat] = await Promise.all([load('/dev/auto-kep.webp'), load('/dev/auto-lak.webp')]);
+  const sheet = Object.assign(document.createElement('canvas'), { width: car.width, height: car.height }), draw = sheet.getContext('2d')!;
+  draw.drawImage(coat, 0, 0);
+  const lak = draw.getImageData(0, 0, car.width, car.height), own = [0.19, 0.2, 0.215];
+  for (let i = 0; i < lak.data.length; i += 4) {
+    const s = lak.data[i] / 128, high = Math.max(0, Math.min(1, (s - 1.12) / 0.6)) * 0.7, deep = Math.min(1.08, s ** 1.25);
+    for (let c = 0; c < 3; c++) { const v = own[c] * deep + 0.02 * s; lak.data[i + c] = 255 * Math.min(1, v + (1 - v) * high); }
+  }
+  draw.putImageData(lak, 0, 0);
+  const out = Object.assign(document.createElement('canvas'), { width: car.width, height: car.height }), paint = out.getContext('2d')!;
+  paint.drawImage(car, 0, 0);
+  paint.drawImage(sheet, 0, 0);
+  return out.toDataURL('image/webp', 0.95);
+}
 
 // A fresh copy per message, as Lua sends fresh JSON every time (the store freezes what it gets).
 const send = (action: string, data: unknown) =>
@@ -207,6 +227,9 @@ const BLUR = new URLSearchParams(location.search).get('blur') !== '0';
 
 const withRight = (right: Inventory, left: Inventory = player) => () => {
   send('init', { locale: LOCALE, items: ITEMS, leftInventory: left, imagepath: 'images', screenblur: BLUR });
+  const stage = () => send('szn:stage', { ...(NOBODY ? { on: '' } : SCENES[right.type]), car: right.type === 'trunk' || right.type === 'glovebox' ? 'Lorent Classic' : undefined });
+  stage();
+  if (right.type === 'trunk' && !NOBODY) void paintedCar().then((picture) => { SCENES.trunk.picture = picture; stage(); });
   send('setupInventory', { leftInventory: left, rightInventory: right });
 };
 
@@ -324,10 +347,35 @@ const sampleTrunk: Inventory = {
     { slot: 5, name: 'WEAPON_CROWBAR', count: 1, weight: 2500 },
   ],
 };
+// The plans of the frames without a window: rp-szerver docs/uj-feluletek-5/22, 23 and design/targyak/kepernyok/203, 204.
+ITEMS.WEAPON_FLASHLIGHT = item('WEAPON_FLASHLIGHT', 'Zseblámpa', { stack: false, description: 'Fény a sötét helyekre.' });
+ITEMS.repairkit = item('repairkit', 'Javítókészlet', { count: 1, stack: false, description: 'Elindítja a lerobbant autót, de a kopást nem javítja ki.' });
+for (const [name, label] of [['part_brake', 'Fékbetét'], ['part_battery', 'Akkumulátor'], ['part_tire', 'Gumi'], ['tow_rope', 'Vontatókötél']]) ITEMS[name] ??= item(name, label);
+const plan = (...list: [string, number, number, object?][]) => list.map(([name, count, weight, metadata], i) => ({ slot: i + 1, name, count, weight, ...(metadata ? { metadata } : {}) }));
+const planPockets: Inventory = { ...player, items: plan(['phone', 1, 190], ['radio', 1, 400, { durability: 82 }], ['bandage', 5, 575], ['water', 3, 1500], ['WEAPON_FLASHLIGHT', 1, 425],
+  ['repairkit', 1, 2500], ['id_card', 1, 10], ['driver_license', 1, 10], ['car_key', 1, 50], ['money', 12450, 0], ['lockpick', 2, 320, { durability: 24 }], ['painkillers', 1, 50], ['sandwich', 2, 400], ['coffee', 1, 200], ['cigarette_pack', 1, 20], ['lighter', 1, 5750]) };
+const planTrunk: Inventory = { ...trunk, maxWeight: 120000, items: plan(['part_battery', 1, 14000], ['part_tire', 4, 32000], ['jerry_can', 1, 8000, { durability: 70 }], ['car_jack', 1, 2000], ['tow_rope', 1, 1500], ['part_oil', 6, 3000], ['firstaid', 2, 1000]) };
+const planSearched: Inventory = { ...otherPlayer, items: plan(['money', 320, 0], ['phone', 1, 190], ['id_card', 1, 10, { firstname: 'Elena', lastname: 'Vasquez' }]) };
+const planStash: Inventory = { ...stash, label: 'Crankjaw műhely, raktár', items: plan(['bandage', 8, 920], ['part_oil', 15, 7500], ['WEAPON_FLASHLIGHT', 1, 125], ['painkillers', 6, 200, { durability: 59 }], ['part_battery', 4, 1000],
+  ['part_brake', 12, 1200], ['car_jack', 1, 1000], ['repairkit', 5, 1500], ['part_tire', 18, 1500], ['jerry_can', 2, 500], ['radio', 3, 400], ['cleaningkit', 7, 155]) };
+
 // Dirty money, a wide name and price in every corner; locked rows of a shop.
 const dirtyPlayer: Inventory = { ...sample, items: [...sample.items, { slot: 19, name: 'black_money', count: 38200, weight: 0 }] };
 
 const demos: Record<string, () => void> = {
+  'terv-zsebek': withRight(newdrop, planPockets),
+  'terv-csomagtarto': withRight(planTrunk, planPockets),
+  'terv-motozas': withRight(planSearched, planPockets),
+  'terv-raktar': withRight(planStash, planPockets),
+  'motozas-nevtelen': withRight({ ...planSearched, label: '' }, planPockets), // what server.lua sends today: it hides the name
+  'motozas-ures': withRight({ ...planSearched, items: [] }, planPockets),
+  'motozas-sok': withRight({ ...otherPlayer, label: 'Maximilian-Alexander Featherstonehaugh', items: fill(17) }, planPockets),
+  'megnezes-raktar': withRight({ ...planStash, type: 'inspect', viewed: 'stash' }, planPockets), // /viewinv
+  'megnezes-ember': withRight({ ...planSearched, type: 'inspect', viewed: 'player' }, planPockets),
+  'megnezes-csomagtarto': withRight({ ...planTrunk, type: 'inspect', viewed: 'trunk' }, planPockets),
+  'raktar-ures': withRight({ ...stash, items: [] }),
+  'csomagtarto-ures': withRight({ ...trunk, items: [] }),
+  taska: withRight({ ...trunk, id: 'c-1', type: 'container', label: 'Papírzacskó', slots: 5, maxWeight: 1000, items: plan(['burger', 2, 500]) }),
   minta: withRight(sampleTrunk, sample),
   'piszkos-penz': withRight(sampleTrunk, dirtyPlayer),
   'osszes-targy': withRight(every, everyday),
@@ -364,13 +412,9 @@ const demos: Record<string, () => void> = {
   // Almost full pockets: the weight line turns red at 90%.
   'leltar-tele': () => {
     const full = { ...player, maxWeight: 13000 };
-    send('init', { locale: LOCALE, items: ITEMS, leftInventory: full, imagepath: 'images', screenblur: BLUR });
-    send('setupInventory', { leftInventory: full, rightInventory: trunk });
+    withRight(trunk, full)();
   },
-  leltar: () => {
-    send('init', { locale: LOCALE, items: ITEMS, leftInventory: player, imagepath: 'images', screenblur: BLUR });
-    send('setupInventory', { leftInventory: player, rightInventory: trunk });
-  },
+  leltar: withRight(trunk),
 };
 
 // StrictMode and hot reload may load this module twice: fire only once per page load.

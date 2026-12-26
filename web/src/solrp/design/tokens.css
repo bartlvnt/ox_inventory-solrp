@@ -219,7 +219,6 @@ html {
   --jm-on-main: #0e0e10;
   --jm-mark: #ffffff;                                /* the active menu point or tab, the field one writes in */
   --jm-brand-a: #ff8a3d; --jm-brand-b: #ff3d8b;      /* ONLY celebration and brand: loading screen, crate, big moment. Where: design/tools/brand_check.mjs */
-  --jm-on-brand: #0e0c14;
   --jm-logo: #ff6a5a;                                /* the logo in one color */
   --jm-bg-a: #151517; --jm-bg-b: #101012;            /* the window, top to bottom: a neutral black (DESIGN.md 11.2); an organization has its own ground */
   --jm-light: transparent;                           /* one large, faint light in a corner of it: only an organization has one */
@@ -286,6 +285,8 @@ html {
   --jm-map-land: #4b4856; --jm-map-road: #8a8794;    /* the small map in the sample of the settings */
   --jm-lcd: #0b1b2e; --jm-lcd-lit: #e8f4fb; --jm-lcd-off: rgba(9, 16, 24, 0.86); --jm-lcd-dim: #a9c4d6;   /* what is written on the display of the radio; the dark row; switched off */
   --jm-crt: #e9fff5; --jm-crt-ink: #06231b; --jm-crt-cell: rgba(80, 150, 118, 0.34); --jm-crt-line: rgba(130, 220, 178, 0.5); --jm-crt-dim: #12291f; --jm-steel-ink: #17181b;   /* the display of the cash machine: what is written on it, on a chosen cell, a cell, its frame, behind it; the numbers on its buttons */
+  --jm-plank: linear-gradient(180deg, #5b5048, #3b332d); --jm-plank-front: linear-gradient(180deg, #241f1c, #191614);   /* the boards of a shop's shelf: their top, and the front the prices hang on */
+  --jm-wall: radial-gradient(56% 60% at 50% 34%, #4a4a50, #222226 46%, #0e0e10 82%); --jm-peg: rgba(0, 0, 0, 0.5); --jm-lamp: rgba(255, 244, 220, 0.24);   /* the wall of the gun store and of the hardware store, its holes, the lamp over it */
   --jm-print: #17181b; --jm-print-soft: #55565c; --jm-print-line: rgba(20, 20, 24, 0.18); --jm-seal: #7a2430; --jm-pen: #23408f;   /* what is printed on the bank's papers */
   /* The drawn vehicles of the rental and the depots (rides.css): the paints, the light along the top, glass, wheels, lamps, the light behind and under them. */
   --jm-ride-pearl: #8b929c; --jm-ride-cream: #a2967c; --jm-ride-taxi: #c08a17; --jm-ride-night: #34363c; --jm-ride-wine: #7c2733; --jm-ride-rust: #9a4f24; --jm-ride-moss: #55705c; --jm-ride-ochre: #8f7434; --jm-ride-coal: #3a3f48; --jm-ride-silver: #99a0a8; --jm-ride-steel: #5b6675; --jm-ride-navy: #2c4678; --jm-ride-mint: #5f8f8c;

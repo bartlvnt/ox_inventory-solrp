@@ -17,7 +17,7 @@ import { useMergeRefs } from '@floating-ui/react';
 import { formatCount, formatMoney, isMoneyItem } from '../../solrp/format';
 import { pointing, selection, useIsSelected } from '../../solrp/selection';
 import { Place, type Look } from '../../solrp/lebego/Place';
-import { kindOf } from '../../solrp/design/menu/items';
+import { itemLabel } from '../../solrp/lebego/ShelfItem';
 import { play } from '../../solrp/sounds';
 
 interface SlotProps {
@@ -28,11 +28,10 @@ interface SlotProps {
   /** SolRP "Lebegő": how the place is drawn (solrp/lebego/Place.tsx); `rise`: it is in view when the window opens. */
   look?: Look;
   rise?: boolean;
-  onTake?: (item: SlotWithItem) => void;
 }
 
 const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> = (
-  { item, inventoryId, inventoryType, inventoryGroups, look, rise, onTake },
+  { item, inventoryId, inventoryType, inventoryGroups, look, rise },
   ref
 ) => {
   const manager = useDragDropManager();
@@ -161,9 +160,11 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
         onMouseEnter={() => filled && !document.body.classList.contains('inv-dragging') && pointing.set(here)}
         onMouseLeave={() => pointing.set(null)}
         data-chosen={selected && filled ? '' : undefined}
-        className={`inv-slot ${look}${filled ? ` filled jm-card jm-kind-${kindOf(item.name)}` : ''}${filled && look === 'wide' ? ' wide' : ''}${locked ? ' locked' : ''}${isOver ? ' over' : ''}${isDragging ? ' away' : ''}${selected && filled ? ' on' : ''}${filled && item.durability !== undefined && item.durability < 100 ? ' worn' : ''}${rise ? ' jm-rise' : ''}`}
+        data-at={filled ? `${inventoryType}:${item.slot}` : undefined}
+        title={filled && (look === 'bar' || look === 'rack') ? itemLabel(item) : undefined}
+        className={`inv-slot ${look}${filled ? ' filled' : ''}${locked ? ' locked' : ''}${isOver ? ' over' : ''}${isDragging ? ' away' : ''}${selected && filled ? ' on' : ''}${filled && item.durability !== undefined && item.durability < 100 ? ' worn' : ''}${rise ? ' jm-rise' : ''}`}
       >
-        <Place item={item} look={look} from={inventoryType} hotkey={hotkey} landed={landed} onTake={() => filled && onTake?.(item)} />
+        <Place item={item} look={look} from={inventoryType} hotkey={hotkey} landed={landed} />
       </div>
     );
   }

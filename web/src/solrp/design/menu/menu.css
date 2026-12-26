@@ -78,8 +78,6 @@
   text-transform: uppercase; white-space: nowrap; transition: transform var(--jm-press) var(--jm-ease-move), opacity var(--jm-quick) var(--jm-ease-move);
 }
 .jm .jm-btn.main { background: linear-gradient(90deg, var(--jm-main-a), var(--jm-main-b)); color: var(--jm-on-main); }
-/* The orange-pink of a celebration: only opening a crate and taking the prize (DESIGN.md 11.2). */
-.jm .jm-btn.main.special:not(:disabled) { background: linear-gradient(90deg, var(--jm-brand-a), var(--jm-brand-b)); color: var(--jm-on-brand); }
 .jm .jm-btn.red { background: var(--jm-red); color: var(--jm-on-red); }
 .jm .jm-btn:not(:disabled):hover { opacity: 0.88; }
 .jm .jm-btn:not(:disabled):active { transform: scale(0.97); }
