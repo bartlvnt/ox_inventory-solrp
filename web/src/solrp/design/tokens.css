@@ -252,6 +252,8 @@ html {
   --jm-field: rgba(9, 9, 11, 0.62); --jm-paper: #f6f4f1;   /* a field to write in; the white search field */
   /* What lies over a picture so that text can stand on it: used as rgba(var(--jm-over-x), strength). */
   --jm-over-night: 12, 12, 14; --jm-over-vault: 18, 42, 31; --jm-over-vault-lit: 28, 82, 55; --jm-over-rose: 150, 40, 60; --jm-over-plum: 140, 44, 84; --jm-over-amber: 178, 104, 48; --jm-over-violet: 84, 56, 150; --jm-over-rust: 130, 58, 48; --jm-over-police: 11, 15, 26; --jm-over-dusk: 32, 20, 38; --jm-over-bank: 10, 16, 13;
+  /* The medics' green (the examination, the calls), the light on what they look at, and the glow round a wound. */
+  --jm-med: #4fe0c6; --jm-med-lit: #a9fff0; --jm-over-med: 79, 224, 198; --jm-over-scan: 23, 49, 47; --jm-over-scan-dark: 16, 20, 21; --jm-over-warn: 255, 181, 71; --jm-over-bad: 255, 90, 106;
   /* What comes up over the running game (DESIGN.md 11.12): a notice, a key prompt, a row. */
   --jm-plate: rgba(18, 18, 20, 0.92);
   --jm-plate-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 calc(9 * var(--mpx)) calc(20 * var(--mpx)) rgba(0, 0, 0, 0.3);
@@ -282,7 +284,7 @@ html {
   --jm-say-back: #26262b; --jm-ok-deep: #13783f;     /* what the others wrote; "it is all right" on a white row */
   --jm-word-dim: rgba(255, 255, 255, 0.5); --jm-set-back: radial-gradient(90% 90% at 70% 20%, #1d1d21, #101012 70%); --jm-set-warm: #251d17;   /* the settings: the words at the left, the ground, the warm light round the car radio */
   /* The maps of our pages (design/map): the sea round the game's own map, which has its own colours; the rest is our own island until that is there. */
-  --map-sea: #46575f; --map-deep: #070c16; --map-land: #2b303a; --map-coast: #cfdcf2; --map-surf: rgba(132, 172, 240, 0.2); --map-shoal: rgba(74, 118, 190, 0.085); --map-net: rgba(210, 224, 255, 0.055); --map-ring: rgba(226, 234, 250, 0.075); --map-dot: rgba(222, 230, 250, 0.16);
+  --map-sea: #46575f; --map-deep: #070c16; --map-land: #2b303a; --map-coast: #cfdcf2; --map-surf: rgba(132, 172, 240, 0.2); --map-shoal: rgba(74, 118, 190, 0.085); --map-net: rgba(210, 224, 255, 0.055); --map-ring: rgba(226, 234, 250, 0.075); --map-cell: rgba(226, 234, 250, 0.1); --map-cell-tone: rgba(222, 230, 250, 0.03); --map-dot: rgba(222, 230, 250, 0.16);
   --map-town: #3f4654; --map-town-lit: #69728a; --map-town-mid: #5a6278; --map-town-dim: #4a5160; --map-hill: #1c211f; --map-hill-lit: #66705f; --map-hill-dim: #0c1013;
   /* The dial of a shop's safe: the steel of its face, the ring round it, the knob, its scale, where it was already tried. */
   --jm-safe-face: conic-gradient(#545659, #212326 45deg, #5f6164 90deg, #222427 135deg, #4a4c4f 180deg, #1f2124 225deg, #5f6164 270deg, #25272a 315deg, #545659); --jm-safe-ring: #131518; --jm-safe-rim: #737578;
@@ -297,7 +299,7 @@ html {
   --jm-crt: #e9fff5; --jm-crt-ink: #06231b; --jm-crt-cell: rgba(80, 150, 118, 0.34); --jm-crt-line: rgba(130, 220, 178, 0.5); --jm-crt-dim: #12291f; --jm-steel-ink: #17181b;   /* the display of the cash machine: what is written on it, on a chosen cell, a cell, its frame, behind it; the numbers on its buttons */
   --jm-plank: linear-gradient(180deg, #5b5048, #3b332d); --jm-plank-front: linear-gradient(180deg, #241f1c, #191614);   /* the boards of a shop's shelf: their top, and the front the prices hang on */
   --jm-wall: radial-gradient(56% 60% at 50% 34%, #4a4a50, #222226 46%, #0e0e10 82%); --jm-peg: rgba(0, 0, 0, 0.5); --jm-lamp: rgba(255, 244, 220, 0.24);   /* the wall of the gun store and of the hardware store, its holes, the lamp over it */
-  --jm-print: #17181b; --jm-print-soft: #55565c; --jm-print-line: rgba(20, 20, 24, 0.18); --jm-seal: #7a2430; --jm-pen: #23408f;   /* what is printed on the bank's papers */
+  --jm-print: #17181b; --jm-print-soft: #55565c; --jm-print-line: rgba(20, 20, 24, 0.18); --jm-seal: #7a2430; --jm-pen: #23408f; --jm-stamp: #b93b4a;   /* what is printed on the bank's papers */
   /* The drawn vehicles of the rental and the depots (rides.css): the paints, the light along the top, glass, wheels, lamps, the light behind and under them. */
   --jm-ride-pearl: #8b929c; --jm-ride-cream: #a2967c; --jm-ride-taxi: #c08a17; --jm-ride-night: #34363c; --jm-ride-wine: #7c2733; --jm-ride-rust: #9a4f24; --jm-ride-moss: #55705c; --jm-ride-ochre: #8f7434; --jm-ride-coal: #3a3f48; --jm-ride-silver: #99a0a8; --jm-ride-steel: #5b6675; --jm-ride-navy: #2c4678; --jm-ride-mint: #5f8f8c; --jm-ride-exam: #2b9a8b;
   --jm-ride-edge: #ffe3bd; --jm-ride-outbound: #f58a4c; --jm-ride-yellowbelly: #ffcb45; --jm-ride-crankjaw: #7fa4e8;

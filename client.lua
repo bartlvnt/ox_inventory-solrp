@@ -280,6 +280,7 @@ function client.openInventory(inv, data)
 	client.player:set('invOpen', true)
 
     SetInterval(client.interval, 100)
+    TriggerEvent('szn_menus:takes') -- SolRP: a page one can walk under gives way first
     SetNuiFocus(true, true)
     SetNuiFocusKeepInput(true)
     closeTrunk()
@@ -336,6 +337,7 @@ RegisterNetEvent('ox_inventory:forceOpenInventory', function(left, right)
 	client.player:set('invOpen', true)
 
 	SetInterval(client.interval, 100)
+	TriggerEvent('szn_menus:takes') -- SolRP: a page one can walk under gives way first
 	SetNuiFocus(true, true)
 	SetNuiFocusKeepInput(true)
 	closeTrunk()
@@ -1615,6 +1617,7 @@ RegisterNetEvent('ox_inventory:viewInventory', function(left, right)
 
 	client.player:set('invOpen', true)
 	SetInterval(client.interval, 100)
+	TriggerEvent('szn_menus:takes') -- SolRP: a page one can walk under gives way first
 	SetNuiFocus(true, true)
 	SetNuiFocusKeepInput(true)
 	closeTrunk()
