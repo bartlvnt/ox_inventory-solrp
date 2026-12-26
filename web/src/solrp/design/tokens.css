@@ -281,6 +281,17 @@ html {
   --jm-line-on: rgba(255, 255, 255, 0.2); --jm-dim: rgba(255, 255, 255, 0.56);   /* a stronger line round a quiet button; the frame of a field to write in */
   --jm-say-back: #26262b; --jm-ok-deep: #13783f;     /* what the others wrote; "it is all right" on a white row */
   --jm-word-dim: rgba(255, 255, 255, 0.5); --jm-set-back: radial-gradient(90% 90% at 70% 20%, #1d1d21, #101012 70%); --jm-set-warm: #251d17;   /* the settings: the words at the left, the ground, the warm light round the car radio */
+  /* The maps of our pages (design/map): the sea round the game's own map, which has its own colours; the rest is our own island until that is there. */
+  --map-sea: #46575f; --map-deep: #070c16; --map-land: #2b303a; --map-coast: #cfdcf2; --map-surf: rgba(132, 172, 240, 0.2); --map-shoal: rgba(74, 118, 190, 0.085); --map-net: rgba(210, 224, 255, 0.055); --map-ring: rgba(226, 234, 250, 0.075); --map-dot: rgba(222, 230, 250, 0.16);
+  --map-town: #3f4654; --map-town-lit: #69728a; --map-town-mid: #5a6278; --map-town-dim: #4a5160; --map-hill: #1c211f; --map-hill-lit: #66705f; --map-hill-dim: #0c1013;
+  /* The dial of a shop's safe: the steel of its face, the ring round it, the knob, its scale, where it was already tried. */
+  --jm-safe-face: conic-gradient(#545659, #212326 45deg, #5f6164 90deg, #222427 135deg, #4a4c4f 180deg, #1f2124 225deg, #5f6164 270deg, #25272a 315deg, #545659); --jm-safe-ring: #131518; --jm-safe-rim: #737578;
+  --jm-safe-knob: radial-gradient(62% 52% at 44% 24%, #757a81, transparent), radial-gradient(96% 92% at 48% 26%, #5f636a, #484c51 48%, #2e3034 78%, #1d1f22); --jm-safe-edge: #c4c6c9; --jm-safe-mark: #e9e6df; --jm-safe-tried: #8f9196;
+  /* The paper somebody shows (IdPaper `secure`): the band on top, the washed colours of the sheet, its fine lines, what is printed on it; blue for the ID card, green for the licence. */
+  --id-band: linear-gradient(100deg, #17334a, #1f4259 55%, #17334a); --id-sheet: linear-gradient(118deg, #dbe2ea, #cfd3e4 27%, #dbe8ea 50%, #b4cfd6 71%, #a9bccb); --id-line: rgba(32, 84, 108, 0.2);
+  --id-band-green: linear-gradient(100deg, #143d2c, #1b533c 55%, #143d2c); --id-sheet-green: linear-gradient(118deg, #dfe9df, #d6e2d2 27%, #e3eee0 50%, #bcd6c4 71%, #abc6b4); --id-line-green: rgba(28, 92, 62, 0.2);
+  --id-ink: #242c34; --id-soft: #4b5660; --id-edge: rgba(255, 255, 255, 0.82); --id-photo: linear-gradient(180deg, #c3d2dc, #93a9b7); --jm-gleam: rgba(255, 255, 255, 0.34);   /* ... its light edge, behind the face, the light that runs over it */
+  --jm-moment-shade: rgba(10, 9, 14, 0.8);          /* the game behind the big moment (end of a shift, a level) */
   --jm-map-land: #4b4856; --jm-map-road: #8a8794;    /* the small map in the sample of the settings */
   --jm-lcd: #0b1b2e; --jm-lcd-lit: #e8f4fb; --jm-lcd-off: rgba(9, 16, 24, 0.86); --jm-lcd-dim: #a9c4d6;   /* what is written on the display of the radio; the dark row; switched off */
   --jm-crt: #e9fff5; --jm-crt-ink: #06231b; --jm-crt-cell: rgba(80, 150, 118, 0.34); --jm-crt-line: rgba(130, 220, 178, 0.5); --jm-crt-dim: #12291f; --jm-steel-ink: #17181b;   /* the display of the cash machine: what is written on it, on a chosen cell, a cell, its frame, behind it; the numbers on its buttons */
