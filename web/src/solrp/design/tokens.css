@@ -258,8 +258,7 @@ html {
   --jm-key-line: inset 0 0 0 1px rgba(255, 255, 255, 0.34);   /* a key cap that is not the main one */
   --jm-map-edge: inset 0 0 0 max(1px, calc(1.35 * var(--mpx))) rgba(255, 255, 255, 0.3), 0 0 0 calc(4 * var(--mpx)) rgba(12, 12, 14, 0.55);
   --jm-dead: radial-gradient(ellipse 57% 70% at 50% 46%, rgba(70, 10, 22, 0.62), rgba(34, 5, 13, 0.86));   /* lying on the ground */
-  --jm-dead-word: #ff8a8a; --jm-dead-line: #ff6a6a;
-  --jm-help: radial-gradient(52% 170% at 0% 0%, rgba(47, 211, 184, 0.42), transparent 80%), #151517;   /* help knows about you */
+  --jm-pulse-old: #6d2a33;                            /* the line of the pulse where it was long ago */
   --jm-say: #ffc08a; --jm-act: #d8a8ff; --jm-news: #8fd0e8; --jm-law: #8dbbff; --jm-care: #7fe0cd;   /* chat: who speaks or which channel; the word always says it too */
   --jm-avatar: linear-gradient(150deg, #47474d, #28282c);
   /* Kinds of items: the color, the same one deep enough for small white text, and the dark it runs into. */
@@ -289,11 +288,15 @@ html {
   --jm-wall: radial-gradient(56% 60% at 50% 34%, #4a4a50, #222226 46%, #0e0e10 82%); --jm-peg: rgba(0, 0, 0, 0.5); --jm-lamp: rgba(255, 244, 220, 0.24);   /* the wall of the gun store and of the hardware store, its holes, the lamp over it */
   --jm-print: #17181b; --jm-print-soft: #55565c; --jm-print-line: rgba(20, 20, 24, 0.18); --jm-seal: #7a2430; --jm-pen: #23408f;   /* what is printed on the bank's papers */
   /* The drawn vehicles of the rental and the depots (rides.css): the paints, the light along the top, glass, wheels, lamps, the light behind and under them. */
-  --jm-ride-pearl: #8b929c; --jm-ride-cream: #a2967c; --jm-ride-taxi: #c08a17; --jm-ride-night: #34363c; --jm-ride-wine: #7c2733; --jm-ride-rust: #9a4f24; --jm-ride-moss: #55705c; --jm-ride-ochre: #8f7434; --jm-ride-coal: #3a3f48; --jm-ride-silver: #99a0a8; --jm-ride-steel: #5b6675; --jm-ride-navy: #2c4678; --jm-ride-mint: #5f8f8c;
+  --jm-ride-pearl: #8b929c; --jm-ride-cream: #a2967c; --jm-ride-taxi: #c08a17; --jm-ride-night: #34363c; --jm-ride-wine: #7c2733; --jm-ride-rust: #9a4f24; --jm-ride-moss: #55705c; --jm-ride-ochre: #8f7434; --jm-ride-coal: #3a3f48; --jm-ride-silver: #99a0a8; --jm-ride-steel: #5b6675; --jm-ride-navy: #2c4678; --jm-ride-mint: #5f8f8c; --jm-ride-exam: #2b9a8b;
   --jm-ride-edge: #ffe3bd; --jm-ride-outbound: #f58a4c; --jm-ride-yellowbelly: #ffcb45; --jm-ride-crankjaw: #7fa4e8;
   --jm-ride-dark: #101116; --jm-ride-black: #050506; --jm-ride-glass: #0b1017; --jm-ride-sky: #9fc3e6; --jm-ride-tyre: #131316; --jm-ride-tyre-lit: #2f3035; --jm-ride-rim: #1f2126; --jm-ride-rim-steel: #787d86; --jm-ride-rim-lit: #a7adb6;
   --jm-ride-lamp: #fff1cf; --jm-ride-tail: #ff3b30; --jm-ride-sign: #ffd98a; --jm-ride-warm: rgba(255, 178, 96, 0.3); --jm-ride-cool: rgba(96, 150, 230, 0.28);
-  --jm-face-wine: #6b2034; --jm-face-rust: #a4561f; --jm-face-blue: #33458c; --jm-face-gold: #b07a1c; --jm-face-green: #2f6b46;   /* behind the small portrait of a foreman */
+  /* What is printed and written on the drawn papers: the clipboard of the exam, the contract, the cards of a person. */
+  --jm-paper-ink: #2a1a12; --jm-ink-soft: rgba(42, 26, 18, 0.72); --jm-ink-line: rgba(42, 26, 18, 0.24); --jm-ink-blue: #1f5fd0; --jm-ink-red: #a81522; --jm-stamp-back: rgba(255, 255, 255, 0.4);
+  --jm-rim-hall: #bfe0ff; --jm-rim-city: #7fd4ff;     /* the light of the place along the upper edge of a car */
+  --jm-ambulance: #f4f6f5; --jm-ambulance-shade: #a9b6bb; --jm-ambulance-stripe: #0f7f78; --jm-ambulance-lamp: #5aa9ff;
+  --jm-face-sea: #22647c; --jm-face-wine: #6b2034; --jm-face-rust: #a4561f; --jm-face-blue: #33458c; --jm-face-gold: #b07a1c; --jm-face-green: #2f6b46;   /* behind the small portrait of a foreman */
   --jm-amber: #ffb760; --jm-amber-halo: rgba(255, 183, 96, 0.3);                               /* the display of the car radio, the bars of the volume (settings, "Hang") */
   --jm-sheet: linear-gradient(160deg, #f3ead0, #e2d3a8); --jm-sheet-shadow: 0 calc(24 * var(--mpx)) calc(44 * var(--mpx)) rgba(0, 0, 0, 0.55);   /* the paper of the tattoo patterns */
   --jm-fuel-low-a: #ff7d88; --jm-fuel-low-b: #a32233; --jm-fuel-low-line: #ffc4ca;   /* little is left: with a sign and a word too */
