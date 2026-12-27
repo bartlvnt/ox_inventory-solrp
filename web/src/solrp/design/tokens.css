@@ -316,6 +316,15 @@ html {
   --jm-face-sea: #22647c; --jm-face-wine: #6b2034; --jm-face-rust: #a4561f; --jm-face-blue: #33458c; --jm-face-gold: #b07a1c; --jm-face-green: #2f6b46;   /* behind the small portrait of a foreman */
   --jm-amber: #ffb760; --jm-amber-halo: rgba(255, 183, 96, 0.3);                               /* the display of the car radio, the bars of the volume (settings, "Hang") */
   --jm-sheet: linear-gradient(160deg, #f3ead0, #e2d3a8); --jm-sheet-shadow: 0 calc(24 * var(--mpx)) calc(44 * var(--mpx)) rgba(0, 0, 0, 0.55);   /* the paper of the tattoo patterns */
+  --jm-paper-dear: rgba(46, 36, 26, 0.44); --jm-paper-lit: #f6ead0;   /* a paper on the job board that one cannot afford now; what is painted on its sign */
+  --jm-drum-a: #55636d; --jm-drum-b: #303a42; --jm-drum-c: #161b20;    /* the empty drum of the washing machine */
+  --jm-lcd-green: #8df5bb; --jm-lcd-glow: rgba(110, 240, 170, 0.5); --jm-led: #ff5a3c; --jm-led-glow: rgba(255, 90, 60, 0.45);   /* the displays: the washing machine, the scales */
+  --jm-floor-shade: linear-gradient(180deg, #ffffff 34%, #a9adb8 62%, #474a54 100%);   /* what a dim place takes from a car that stands in it */
+  --jm-shade-shop: linear-gradient(180deg, #f4f0f6 12%, #9aa0b8 52%, #343848 100%); --jm-tint-shop: linear-gradient(270deg, rgba(232, 60, 128, 0.42), rgba(90, 90, 210, 0.2) 40%, transparent 62%, rgba(255, 176, 104, 0.36));   /* our workshop at night: neon from the gate, lamps from the bench */
+  --jm-shade-park: linear-gradient(180deg, #e6eef0 18%, #8b979c 56%, #2c3236 100%); --jm-tint-park: linear-gradient(200deg, rgba(160, 226, 238, 0.4), transparent 42%);   /* the car park: cold tubes from above */
+  --jm-wash-glow: rgba(255, 186, 104, 0.15);   /* a lamp somewhere behind the laundry */
+  --jm-tray-in: #15171a; --jm-tray-back: #2b2e31; --jm-tray-side: #1e2023; --jm-tray-rim: #7f888c;   /* the inside of the tray on the scales */
+  --jm-tint-warn: rgba(255, 181, 71, 0.24);
   --jm-fuel-low-a: #ff7d88; --jm-fuel-low-b: #a32233; --jm-fuel-low-line: #ffc4ca;   /* little is left: with a sign and a word too */
   /* Motion: only transform and opacity. The game is never kept waiting by it. */
   --jm-ease-out: cubic-bezier(0.16, 1, 0.3, 1);      /* everything that comes */
