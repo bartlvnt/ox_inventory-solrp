@@ -30,12 +30,14 @@ export interface UiPrefs {
   /** Names over the heads, number plates over the vehicles (szn_tags), the automatic lines in the chat (szn_chat). */
   nametags: boolean;
   plates: boolean;
+  /** A word when something happens for the first time, and the look round a page (szn_start). */
+  tips: boolean;
   autoActions: AutoActions;
 }
 
 export const DEFAULT_PREFS: UiPrefs = {
   style: 'lebego', backdrop: false, scale: 1, reduceMotion: false, hideSpeedo: false, hideFullBars: false, minimap: 'always',
-  nametags: true, plates: true, autoActions: 'all',
+  nametags: true, plates: true, tips: true, autoActions: 'all',
 };
 
 const DEV_KEY = 'szn:ui';
@@ -55,7 +57,7 @@ export function cleanPrefs(value: unknown): UiPrefs {
   return {
     style: cleanTheme(v.style), backdrop: bool('backdrop'), scale, reduceMotion: bool('reduceMotion'),
     hideSpeedo: bool('hideSpeedo'), hideFullBars: bool('hideFullBars'), minimap,
-    nametags: bool('nametags'), plates: bool('plates'), autoActions: v.autoActions === 'weapon' || v.autoActions === 'off' ? v.autoActions : 'all',
+    nametags: bool('nametags'), plates: bool('plates'), tips: bool('tips'), autoActions: v.autoActions === 'weapon' || v.autoActions === 'off' ? v.autoActions : 'all',
   };
 }
 
