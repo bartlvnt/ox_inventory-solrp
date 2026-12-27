@@ -126,6 +126,20 @@ local CraftingBenches = require 'modules.crafting.client'
 local Vehicles = lib.load('data.vehicles')
 local Inventory = require 'modules.inventory.client'
 
+-- SolRP: the tutorial of a new character (rp-szerver szn_start) has a word on the bag: which step, and the player's own keys. Nothing when it does not run
+-- or has nothing to say. The page draws it (web/src/solrp/lebego/Lesson.tsx); while the bag is open szn_start tells of every change.
+---@param data table | false
+local function sendLesson(data) SendNUIMessage({ action = 'szn:lesson', data = type(data) == 'table' and data or false }) end
+
+local function solrpLesson()
+    if GetResourceState('szn_start') ~= 'started' then return sendLesson(false) end
+    local ok, data = pcall(function() return exports.szn_start:Lesson('bag') end)
+    sendLesson(ok and data or false)
+end
+
+AddEventHandler('szn_inventory:lesson', sendLesson)
+AddEventHandler('onClientResourceStop', function(name) if name == 'szn_start' then sendLesson(false) end end)
+
 ---@param inv string?
 ---@param data any?
 ---@return boolean?
@@ -297,6 +311,7 @@ function client.openInventory(inv, data)
             rightInventory = currentInventory
         }
     })
+    solrpLesson() -- SolRP: is the bag what the first day teaches now?
 
     if inv and not currentInventory.coords and inv ~= 'container' and inv ~= 'glovebox' then
         currentInventory.coords = GetEntityCoords(playerPed)

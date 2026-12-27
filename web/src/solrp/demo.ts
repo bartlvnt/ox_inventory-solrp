@@ -362,7 +362,20 @@ const planStash: Inventory = { ...stash, label: 'Crankjaw műhely, raktár', ite
 // Dirty money, a wide name and price in every corner; locked rows of a shop.
 const dirtyPlayer: Inventory = { ...sample, items: [...sample.items, { slot: 19, name: 'black_money', count: 38200, weight: 0 }] };
 
+// The first day of a new character (szn_start, rp-szerver design/targyak/kepernyok/273.jpg): the number of the queue among the pockets, or on a quick button.
+ITEMS.sorszam = item('sorszam', 'Sorszám', { stack: false, count: 1 });
+const ticket = { label: 'Sorszám: 47', number: 47, description: 'Ezzel hívnak a 2. ablakhoz. A te számod: 47.' };
+const firstDay = (slot: number, more: object = {}) => () => {
+  withRight(newdrop, { ...player, items: [{ slot: 1, name: 'phone', count: 1, weight: 190 }, { slot: slot === 6 ? 7 : 6, name: 'id_card', count: 1, weight: 10 }, { slot: 8, name: 'money', count: 500, weight: 0 }, { slot: 9, name: 'water', count: 2, weight: 1000 },
+    { slot, name: 'sorszam', count: 1, weight: 0, metadata: ticket }].sort((one, other) => one.slot - other.slot) })();
+  send('szn:lesson', { at: 2, main: 'TAB', skip: 'DELETE', ...more });
+};
+
 const demos: Record<string, () => void> = {
+  'zsebek-elsonap': firstDay(6),
+  'zsebek-elsonap-gyors': firstDay(2, { main: 'JOBB CTRL' }),
+  'zsebek-elsonap-biztos': firstDay(6, { sure: true }),
+  'zsebek-elsonap-nincsgomb': firstDay(6, { main: undefined, skip: undefined }),
   'terv-zsebek': withRight(newdrop, planPockets),
   'terv-csomagtarto': withRight(planTrunk, planPockets),
   'terv-motozas': withRight(planSearched, planPockets),

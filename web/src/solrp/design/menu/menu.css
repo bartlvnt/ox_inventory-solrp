@@ -137,9 +137,6 @@
 
 /* A question over the whole screen: "Kilépek a szerverről". */
 .jm-ask { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; background: var(--jm-veil); animation: jm-fade var(--jm-quick) var(--jm-ease-out); }
-.jm-ask > .jm-window { width: calc(760 * var(--jg)); padding: calc(40 * var(--jg)) calc(44 * var(--jg)); animation: jm-rise var(--jm-in) var(--jm-ease-out); }
-.jm-ask h2 { font-size: calc(38 * var(--ju)); } .jm-ask p { margin: calc(14 * var(--jg)) 0 calc(28 * var(--jg)); line-height: 1.45; }
-.jm-ask-foot { display: flex; justify-content: flex-end; gap: calc(12 * var(--jg)); }
 /* A word from the game: it worked, or it did not. */
 .jm-toast { position: absolute; left: 50%; bottom: calc(34 * var(--jg)); z-index: 9; transform: translateX(-50%); display: flex; align-items: center; gap: calc(12 * var(--ju)); padding: calc(13 * var(--ju)) calc(22 * var(--ju)); border-radius: calc(14 * var(--ju)); background: linear-gradient(180deg, var(--jm-bg-a), var(--jm-bg-b)); box-shadow: var(--jm-edge), var(--jm-shadow); font-weight: 700; white-space: nowrap; animation: jm-fade var(--jm-quick) var(--jm-ease-out); }
 .jm-toast .jm-ic { color: var(--jm-ok); } .jm-toast.bad .jm-ic { color: var(--jm-bad); }
@@ -169,5 +166,5 @@
 /* "Kevesebb mozgás": only a short fade is left. (tokens.css cuts every other animation and transition to nothing.) */
 [data-reduce-motion] .jm-window, [data-reduce-motion] .jm-veil { transition: opacity var(--jm-quick) linear !important; }
 [data-reduce-motion] .jm[data-state] .jm-window { transform: none; }
-[data-reduce-motion] .jm-ask > .jm-window, [data-reduce-motion] .jm-rise, [data-reduce-motion] .jm-figure, [data-reduce-motion] .jm-turn-next, [data-reduce-motion] .jm-turn-prev { animation: jm-fade var(--jm-quick) linear !important; }
+[data-reduce-motion] .jm-rise, [data-reduce-motion] .jm-figure, [data-reduce-motion] .jm-turn-next, [data-reduce-motion] .jm-turn-prev { animation: jm-fade var(--jm-quick) linear !important; }
 [data-reduce-motion] .jm-shake, [data-reduce-motion] .jm-pop { animation: none !important; }

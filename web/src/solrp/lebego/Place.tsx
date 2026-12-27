@@ -20,7 +20,19 @@ export function Picture({ item, large, landed, named }: { item: string | SlotWit
   const [missing, setMissing] = useState('');
   // No picture for this item: a plain box, not a broken image.
   if (!url || missing === url) return <span className={`jm-picture inv-nothing${named ? ' named' : ''}`}><Icon name="box" />{named && typeof item !== 'string' && <span>{itemLabel(item)}</span>}</span>;
+  const number = typeof item !== 'string' && item.name === 'sorszam' ? Number(item.metadata?.number) : NaN;
+  if (Number.isFinite(number)) return <Ticket url={url} number={number} onError={() => setMissing(url)} />;
   return <img key={landed} className={`jm-picture${landed ? ' jm-pop' : ''}`} src={url} alt="" draggable={false} onError={() => setMissing(url)} />;
+}
+
+/** The number of the queue (szn_start): the drawing is empty, whose it is stands on it. */
+function Ticket({ url, number, onError }: { url: string; number: number; onError: () => void }) {
+  return (
+    <svg className="jm-picture inv-ticket" viewBox="76 25 359 462" aria-hidden="true">
+      <image href={url} width="512" height="512" onError={onError} />
+      <g transform="translate(76 25) rotate(-6.500 180 231)"><text className="on-band" x="172" y="122">Sorszám</text><text className="number" x="186" y="330">{number}</text><text className="window" x="180" y="398">2. ablak</text></g>
+    </svg>
+  );
 }
 
 export type Priced = SlotWithItem & { price?: number; currency?: string };

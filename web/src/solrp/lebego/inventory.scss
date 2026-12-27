@@ -137,7 +137,7 @@
 }
 .inv-strip { flex: none; width: calc(1002 * var(--jg)); display: flex; gap: calc(14 * var(--jg)); margin: calc(-4 * var(--jg)); padding: calc(4 * var(--jg)); overflow: auto hidden; scroll-snap-type: x mandatory; scroll-padding: calc(4 * var(--jg)); scrollbar-width: none; &::-webkit-scrollbar { display: none; }
   .inv-slot { flex: none; width: calc(112 * var(--jg)); height: calc(112 * var(--jg)); } .inv-slot.on { box-shadow: 0 0 0 max(2px, calc(3 * var(--jg))) var(--color-text); } }
-.inv-slot.rack { background: none; border-radius: calc(14 * var(--jg)); &.filled:hover { background: none; filter: brightness(1.08); } &.on { background: none; } &.over { background: var(--jm-track); }
+.inv-slot.rack { background: none; box-shadow: none; border-radius: calc(14 * var(--jg)); &.filled:hover { background: none; filter: brightness(1.08); } &.on { background: none; } &.over { background: var(--jm-track); }
   .inv-stands { position: absolute; left: 50%; bottom: calc(14 * var(--jg)); width: calc(172 * var(--jg)); height: calc(172 * var(--jg)); margin-left: calc(-84 * var(--jg)); .jm-picture { width: 100%; height: 100%; object-position: 50% 100%; transform: translateY(calc(var(--ground, 0.05) * 100%)); } }
   // Chosen: a sharp white line round the drawing (design/targyak/README.md).
   &.on .jm-picture { --w: calc(4 * var(--jg)); filter: drop-shadow(var(--w) 0 0 var(--color-text)) drop-shadow(calc(-1 * var(--w)) 0 0 var(--color-text)) drop-shadow(0 var(--w) 0 var(--color-text)) drop-shadow(0 calc(-1 * var(--w)) 0 var(--color-text)); }

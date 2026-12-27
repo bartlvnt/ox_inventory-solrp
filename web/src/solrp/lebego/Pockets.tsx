@@ -9,6 +9,7 @@ import { onDrop } from '../../dnd/onDrop';
 import { Button, Icon, useOrder } from '../design/menu/Menu';
 import { useScene } from '../scene';
 import { aboutOf, Amount, Fit, Head, HOTBAR, Load, Places, Shelf, useBoard, useFacts, useKeys } from './board';
+import { PocketLesson, useTaught } from './Lesson';
 import { Side } from './Pair';
 import { Picture } from './Place';
 import { itemLabel } from './ShelfItem';
@@ -41,8 +42,9 @@ export function Pockets() {
   const there = right.items.some((slot) => isSlotWithItem(slot));
   const taken = left.items.filter((slot) => isSlotWithItem(slot)).length;
   const about = item ? aboutOf(item) : '';
+  const taught = useTaught(left);
   return (
-    <div ref={root} className={`inv film pockets${there ? ' there' : ''}${scene.on === 'me' ? ' seen' : ''}`}>
+    <div ref={root} className={`inv film pockets${there ? ' there' : ''}${scene.on === 'me' ? ' seen' : ''}${taught ? ' taught' : ''}`}>
       {scene.on === 'me' && scene.picture && <img className="inv-me" src={scene.picture} alt="" />}
       <i className="inv-shade" />
       <Head exit="Bezárom" />
@@ -75,6 +77,7 @@ export function Pockets() {
           </>
         ) : <p className="inv-none">Üresek a zsebeid. Amit felveszel vagy veszel, ide kerül.</p>}
       </aside>
+      <PocketLesson left={left} chosen={mine ? item?.name : undefined} />
     </div>
   );
 }

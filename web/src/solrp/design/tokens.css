@@ -185,32 +185,6 @@ html {
 .card  { background: var(--sheen-card), var(--color-card); border-radius: var(--radius-l); box-shadow: var(--shadow-card); }
 .tile  { background: var(--color-tile); border-radius: var(--radius-m); box-shadow: inset 0 0 0 1px var(--color-tile-line); }
 
-/* --- Glass devices (design/device, DESIGN.md 10.10): the station manager, the police tablet ---
- * A device draws its own picture, so glass may lie on it. The blur is not done live: a panel shows a small, already
- * blurred copy of the same picture, then the tint (dark enough for 4.5:1 on the brightest spot of the picture)
- * and the sheen. "deep": the darker glass, where there is a lot of small text. */
-:root {
-  --device-tint: linear-gradient(rgba(20, 17, 28, 0.56), rgba(20, 17, 28, 0.56));
-  --device-sheen: linear-gradient(160deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0.05));
-  --device-tint-deep: linear-gradient(rgba(12, 12, 18, 0.72), rgba(12, 12, 18, 0.72));
-  --device-sheen-deep: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0.05));
-  --device-edge: linear-gradient(155deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.14) 28%, rgba(255, 255, 255, 0.05) 62%, rgba(255, 255, 255, 0.36));
-  --device-shadow: 0 calc(16 * var(--mpx)) calc(40 * var(--mpx)) rgba(0, 0, 0, 0.35);
-  /* Over the picture itself, under the title and along the bottom. */
-  --device-veil: linear-gradient(180deg, rgba(14, 12, 20, 0.66), rgba(14, 12, 20, 0.06) 30%, rgba(14, 12, 20, 0.1) 52%, rgba(14, 12, 20, 0.6)), linear-gradient(90deg, rgba(14, 12, 20, 0.5), rgba(14, 12, 20, 0) 46%);
-  --device-veil-deep: linear-gradient(180deg, rgba(10, 12, 18, 0.7), rgba(10, 12, 18, 0.25) 30%, rgba(10, 12, 18, 0.5));
-  --device-line: rgba(255, 255, 255, 0.17);          /* the hairline between two rows */
-  --device-soft: rgba(255, 255, 255, 0.84);          /* labels and second lines */
-  --device-tile: rgba(255, 255, 255, 0.13);          /* a round or flat button on the glass, a field */
-  --device-tile-edge: inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
-  --device-well: rgba(14, 12, 20, 0.36);             /* sunk into the glass: the tank */
-  --device-well-edge: inset 0 calc(1.4 * var(--mpx)) calc(7 * var(--mpx)) rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
-  --device-bad: #ffa3a3;                             /* red words on the glass, always with the warning sign */
-  --device-bad-fill: #ff6b6b;                        /* a plate with dark text: "Körözött" */
-  --device-bad-tint: rgba(255, 107, 107, 0.16);
-  --device-bad-line: rgba(255, 148, 148, 0.4);
-}
-
 /* --- Játékmenü (design/menu, DESIGN.md 11.) ---
  * The look of every large screen, step by step in place of the Polc, the Színpad and the glass. One solid dark window,
  * cards in the color of their category, one white button (DESIGN.md 11.2). Sizes: design/menu/menu.css (--jx, --jg, --ju). */
@@ -278,7 +252,7 @@ html {
   --jm-board: #17171a; --jm-board-rim: #2a2a2e; --jm-board-edge: 0 0 0 max(1px, calc(1.35 * var(--mpx))) rgba(255, 255, 255, 0.13), 0 calc(20 * var(--mpx)) calc(40 * var(--mpx)) rgba(0, 0, 0, 0.66);
   --jm-ground: #131214; --jm-ground-top: linear-gradient(180deg, #3a3638, #1a181a);
   --jm-tank: #222226; --jm-tank-rim: #55555c;
-  --jm-fuel-a: #ffc26b; --jm-fuel-b: #c96f1c; --jm-fuel-line: #ffe3b5;          /* the fuel in it, its surface */
+  --jm-fuel-a: #ffc26b;                             /* the yellow of the round hologram on a paper */
   --jm-word: rgba(255, 255, 255, 0.62);              /* a large word of the menu that is not chosen (FilmWords) */
   --jm-line-on: rgba(255, 255, 255, 0.2); --jm-dim: rgba(255, 255, 255, 0.56);   /* a stronger line round a quiet button; the frame of a field to write in */
   --jm-say-back: #26262b; --jm-ok-deep: #13783f;     /* what the others wrote; "it is all right" on a white row */
@@ -289,10 +263,6 @@ html {
   /* The dial of a shop's safe: the steel of its face, the ring round it, the knob, its scale, where it was already tried. */
   --jm-safe-face: conic-gradient(#545659, #212326 45deg, #5f6164 90deg, #222427 135deg, #4a4c4f 180deg, #1f2124 225deg, #5f6164 270deg, #25272a 315deg, #545659); --jm-safe-ring: #131518; --jm-safe-rim: #737578;
   --jm-safe-knob: radial-gradient(62% 52% at 44% 24%, #757a81, transparent), radial-gradient(96% 92% at 48% 26%, #5f636a, #484c51 48%, #2e3034 78%, #1d1f22); --jm-safe-edge: #c4c6c9; --jm-safe-mark: #e9e6df; --jm-safe-tried: #8f9196;
-  /* The paper somebody shows (IdPaper `secure`): the band on top, the washed colours of the sheet, its fine lines, what is printed on it; blue for the ID card, green for the licence. */
-  --id-band: linear-gradient(100deg, #17334a, #1f4259 55%, #17334a); --id-sheet: linear-gradient(118deg, #dbe2ea, #cfd3e4 27%, #dbe8ea 50%, #b4cfd6 71%, #a9bccb); --id-line: rgba(32, 84, 108, 0.2);
-  --id-band-green: linear-gradient(100deg, #143d2c, #1b533c 55%, #143d2c); --id-sheet-green: linear-gradient(118deg, #dfe9df, #d6e2d2 27%, #e3eee0 50%, #bcd6c4 71%, #abc6b4); --id-line-green: rgba(28, 92, 62, 0.2);
-  --id-ink: #242c34; --id-soft: #4b5660; --id-edge: rgba(255, 255, 255, 0.82); --id-photo: linear-gradient(180deg, #c3d2dc, #93a9b7); --jm-gleam: rgba(255, 255, 255, 0.34);   /* ... its light edge, behind the face, the light that runs over it */
   --jm-moment-shade: rgba(10, 9, 14, 0.8);          /* the game behind the big moment (end of a shift, a level) */
   --jm-restart-shade: rgba(9, 9, 11, 0.83);         /* the game behind the countdown before a restart */
   --jm-probe-lcd: #0f331c; --jm-too-much: #ff6c61; --jm-caution: #feb548; --jm-good: #7de0a3; --jm-dirt: #b98f5b;   /* the ink of the breathalyzer's display; a number that is too much, a warning, all right (the large words and bars of the small pages); the dirt on a car */
@@ -330,7 +300,24 @@ html {
   --jm-wash-glow: rgba(255, 186, 104, 0.15);   /* a lamp somewhere behind the laundry */
   --jm-tray-in: #15171a; --jm-tray-back: #2b2e31; --jm-tray-side: #1e2023; --jm-tray-rim: #7f888c;   /* the inside of the tray on the scales */
   --jm-tint-warn: rgba(255, 181, 71, 0.24);
-  --jm-fuel-low-a: #ff7d88; --jm-fuel-low-b: #a32233; --jm-fuel-low-line: #ffc4ca;   /* little is left: with a sign and a word too */
+  /* The services by their own colour: a sign in a head, a dot in a list. */
+  --jm-police: #5c9bff; --jm-medic: #2fd3b8; --jm-mechanic: #ffc533;
+  /* What is written on the papers of the police: ink, a red pen, the words on a photo; the cork wall with its photos and tags, the drawn face on a poster, the one nobody has a photo of. */
+  --jm-ink-brown: #2c1c12; --jm-ink-crimson: #b3262f; --jm-ink-photo: #4a3a1e; --jm-card-ink: #13161a; --jm-sepia: #d9bd85; --jm-tag-red: #d3283d; --jm-cork: radial-gradient(72% 74% at 46% 42%, #54382a, #2d1f18 58%, #100d0c); --jm-poster-back: radial-gradient(circle at 42% 34%, #e6cf9c, #c39f5f 70%, #8f6c37); --jm-poster-skin-lit: #e2ca96; --jm-poster-skin: #c6a468; --jm-poster-skin-dark: #8c6a36; --jm-poster-coat-lit: #7d5a34; --jm-poster-coat: #553820; --jm-poster-coat-dark: #2f1d11; --jm-poster-gleam: #a67c49; --jm-poster-hair: #20130b; --jm-poster-shade: #1d110a; --jm-poster-line: #1f130b; --jm-nobody-lit: #3a4150; --jm-nobody: #1b1f28; --jm-nobody-dark: #10131a;
+  /* The number plate of a file, and the marks on the map of the calls (by night the town is lighter, so that the medics find the way). */
+  --jm-plate-face: linear-gradient(180deg, #ffffff, #dfe3e8); --jm-plate-ink: #14213d; --jm-plate-red: #b3283c; --jm-plate-bolt: #8c93a3; --jm-map-place: #48505f; --jm-map-glow: #dfe8fb; --jm-map-way: #8fbcff; --jm-map-name: #d6dce8; --map-night-town: #465065; --map-night-town-lit: #7a85a0;
+  /* The cell: its wall and bars. */
+  --jm-cell-wall: linear-gradient(180deg, #8b8b7c, #56594a 46%, #23261f 74%); --jm-cell-bar: #41639a; --jm-cell-bar-lit: #6d92c9; --jm-cell-bar-dark: #1e3155;
+  /* The station and the hospital: the paper on what was seized, the reader of fingerprints, the print on a wristband. */
+  --jm-seized: #d2281f; --jm-seized-deep: #b31c17; --jm-reader-word: #6ff0a4; --jm-reader-beam: #5cff96; --jm-band-ink: #0a605b;
+  /* The people of an organisation: the card, its plate (off, in town, at work), the stamp of who has gone, somebody from behind in five dull colours, each with a coat. */
+  --jm-idcard-ink: #22150b; --jm-idcard-soft: #4a3a29; --jm-nametag: #f0e6cc; --jm-nametag-off: #655c4c; --jm-nametag-ok: #1f8a4c; --jm-nametag-warn: #d99316; --jm-stamp-red: #cf2431; --jm-red-go: #e0434f; --jm-figure-skin: #c9a884; --jm-figure-hair: #54402e; --jm-figure-plain: #a9927a; --jm-coat-plain: #6b5a48; --jm-figure-wine: #b08b80; --jm-coat-wine: #6e4440; --jm-figure-ochre: #c2a469; --jm-coat-ochre: #6f5a35; --jm-figure-moss: #9aa180; --jm-coat-moss: #535c43; --jm-figure-slate: #93a2a6; --jm-coat-slate: #47565e; --jm-figure-rust: #be9470; --jm-coat-rust: #734b32;
+  /* Its till and its book: the ring of the red pen, the coins at the lines (in, out, a thing, a rank, work), the ink on an envelope. */
+  --jm-ink-ring: #b0202c; --jm-coin: #d9b36a; --jm-coin-in: #7fae6b; --jm-coin-out: #c8685c; --jm-coin-thing: #8fa3a8; --jm-coin-rank: #c99a45; --jm-coin-duty: #7f97bd; --jm-coin-sign: #fff8e4; --jm-envelope-ink: #1d130a;
+  /* The gangs, each its own (gold is --jm-warn), and the haze over their people. The staff: the light on the wall, the stand of a car, a hard deed. */
+  --jm-gang-red: #e8384f; --jm-gang-green: #7fe3a4; --jm-gang-purple: #b58cff; --jm-gang-blue: #5b9dff; --jm-gang-white: #d6dae2; --jm-gang-haze: #c56aa8; --jm-staff-light: #1e1e22; --jm-stand: radial-gradient(70% 34% at 50% 84%, #303036, transparent), radial-gradient(60% 84% at 50% 34%, #3a3a41, #17171a 80%); --jm-red-deed: #d93d4c;
+  /* A crate by its look: the light behind it; and how rare a thing is. */
+  --jm-look-common: #26272b; --jm-look-rare: #1d2a42; --jm-look-epic: #2d2144; --jm-look-legendary: #3b2d16; --jm-look-festive: #3a1d22; --jm-rarity-common: #b9bec7; --jm-rarity-rare: #5b9dff; --jm-rarity-epic: #b36bff; --jm-rarity-legendary: #ffb547;
   /* Motion: only transform and opacity. The game is never kept waiting by it. */
   --jm-ease-out: cubic-bezier(0.16, 1, 0.3, 1);      /* everything that comes */
   --jm-ease-in: cubic-bezier(0.5, 0, 0.9, 0.4);      /* everything that goes */
@@ -344,11 +331,7 @@ html {
 /* What belongs to an organization has its color: the main button, the marks and the ground of the window. Nothing else. */
 [data-org="police"] { --jm-main-a: #5c9bff; --jm-main-b: #43d3ff; --jm-mark: #5c9bff; --jm-bg-a: #161a25; --jm-bg-b: #0f1219; --jm-light: hsla(222, 60%, 50%, 0.2); }
 [data-org="ems"] { --jm-main-a: #2fd3b8; --jm-main-b: #5ce6c4; --jm-mark: #2fd3b8; --jm-bg-a: #162425; --jm-bg-b: #0f1819; --jm-light: hsla(184, 60%, 50%, 0.2); }
-[data-org="bank"] { --jm-main-a: #43c987; --jm-main-b: #a4de6a; --jm-mark: #43c987; --jm-bg-a: #16251f; --jm-bg-b: #0f1915; --jm-light: hsla(156, 60%, 50%, 0.2); }
 [data-org="mechanic"] { --jm-main-a: #ffc533; --jm-main-b: #ffdd6b; --jm-mark: #ffc533; --jm-bg-a: #201e1a; --jm-bg-b: #161412; --jm-light: hsla(42, 60%, 50%, 0.2); }
-[data-org="jobs"] { --jm-main-a: #a98bff; --jm-main-b: #d08cff; --jm-mark: #a98bff; --jm-bg-a: #1b1625; --jm-bg-b: #120f19; --jm-light: hsla(262, 60%, 50%, 0.2); }
-[data-org="dealer"] { --jm-main-a: #c98b5a; --jm-main-b: #e8bd8a; --jm-mark: #d9a273; --jm-bg-a: #1f1916; --jm-bg-b: #14100e; --jm-light: hsla(26, 45%, 45%, 0.2); }
-[data-org="shop"] { --jm-bg-a: #1b1724; --jm-bg-b: #131019; --jm-light: hsla(276, 55%, 50%, 0.26); }
 
 /* --- Phone (szn_phone) ---
  * A device with its own language: the phone always runs as Lumio OS (brands/lumio.css, DESIGN.md 7.5),

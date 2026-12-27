@@ -34,6 +34,13 @@ return {
         }
     },
 
+    -- szn_start: the number of the queue in the city hall, for the first day of a new character. The server gives it and takes it, and lets it go nowhere else.
+    ['sorszam'] = {
+        label = 'Sorszám',
+        weight = 0,
+        stack = false,
+    },
+
     -- Stock: qbx_cityhall
     -- The card only shows it: whether it is valid is always szn_papers' register.
     ['driver_license'] = {

@@ -9,6 +9,7 @@ export const HU: Record<string, string> = {
   cash: 'Készpénz',
   black_money: 'Piszkos pénz',
   id_card: 'Személyi',
+  sorszam: 'Sorszám',
   driver_license: 'Jogo\u00adsítvány',
   weaponlicense: 'Fegyver\u00adengedély',
   lawyerpass: 'Ügyvédi igazolvány',

@@ -189,6 +189,7 @@ export function useSteps(root: RefObject<HTMLElement | null>, { onStep, onTurn }
       }
       const step = /^Arrow(Up|Down|Left|Right)$/.exec(event.key)?.[1].toLowerCase();
       if ((step === 'up' || step === 'down') && event.target instanceof HTMLSelectElement) return; // its own list
+      if ((step === 'left' || step === 'right') && document.querySelector('.jm-ask [data-sideways]')) return; // a question that sets something with them
       if (step && !((step === 'left' || step === 'right') && (event.target as HTMLInputElement).type === 'range')) { event.preventDefault(); go(step); return; }
       const turn = event.key.toLowerCase();
       if (!event.repeat && (turn === 'e' || turn === 'q')) calls.current.onTurn?.(turn === 'e' ? 1 : -1, true);
