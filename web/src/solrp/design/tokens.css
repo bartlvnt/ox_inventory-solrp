@@ -294,6 +294,11 @@ html {
   --id-band-green: linear-gradient(100deg, #143d2c, #1b533c 55%, #143d2c); --id-sheet-green: linear-gradient(118deg, #dfe9df, #d6e2d2 27%, #e3eee0 50%, #bcd6c4 71%, #abc6b4); --id-line-green: rgba(28, 92, 62, 0.2);
   --id-ink: #242c34; --id-soft: #4b5660; --id-edge: rgba(255, 255, 255, 0.82); --id-photo: linear-gradient(180deg, #c3d2dc, #93a9b7); --jm-gleam: rgba(255, 255, 255, 0.34);   /* ... its light edge, behind the face, the light that runs over it */
   --jm-moment-shade: rgba(10, 9, 14, 0.8);          /* the game behind the big moment (end of a shift, a level) */
+  --jm-restart-shade: rgba(9, 9, 11, 0.83);         /* the game behind the countdown before a restart */
+  --jm-probe-lcd: #0f331c; --jm-too-much: #ff6c61; --jm-caution: #feb548; --jm-good: #7de0a3; --jm-dirt: #b98f5b;   /* the ink of the breathalyzer's display; a number that is too much, a warning, all right (the large words and bars of the small pages); the dirt on a car */
+  --jm-grow-rose: rgba(88, 22, 46, 0.5); --jm-grow-lamp: rgba(118, 92, 108, 0.6); --jm-grow-violet: rgba(82, 52, 78, 0.62); --jm-grow-ember: rgba(74, 42, 32, 0.42);   /* the light behind a plant in its pot */
+  --jm-mud: #94744c; --jm-mud-deep: #6a4f33;       /* what sticks to a car that has not been washed */
+  --jm-lens: #050506;                               /* round the two glasses of the binoculars */
   --jm-map-land: #4b4856; --jm-map-road: #8a8794;    /* the small map in the sample of the settings */
   --jm-lcd: #0b1b2e; --jm-lcd-lit: #e8f4fb; --jm-lcd-off: rgba(9, 16, 24, 0.86); --jm-lcd-dim: #a9c4d6;   /* what is written on the display of the radio; the dark row; switched off */
   --jm-crt: #e9fff5; --jm-crt-ink: #06231b; --jm-crt-cell: rgba(80, 150, 118, 0.34); --jm-crt-line: rgba(130, 220, 178, 0.5); --jm-crt-dim: #12291f; --jm-steel-ink: #17181b;   /* the display of the cash machine: what is written on it, on a chosen cell, a cell, its frame, behind it; the numbers on its buttons */
