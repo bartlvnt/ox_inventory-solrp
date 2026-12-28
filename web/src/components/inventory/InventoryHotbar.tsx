@@ -8,6 +8,7 @@ import { selectLeftInventory } from '../../store/inventory';
 import { SlotWithItem } from '../../typings';
 import SlideUp from '../utils/transitions/SlideUp';
 import { formatCount, formatMoney, isMoneyItem } from '../../solrp/format';
+import { kindOf } from '../../solrp/design/menu/items';
 import { ui } from '../../solrp/design/theme/theme';
 import { itemLabel } from '../../solrp/lebego/ShelfItem';
 import { Picture } from '../../solrp/lebego/Place';
@@ -43,7 +44,7 @@ const InventoryHotbar: React.FC = () => {
       <SlideUp in={hotbarVisible}>
         <div className="hotbar-tiles">
           {items.map((item) => (
-            <div className={`hotbar-tile${item.slot === (used ?? hand) ? ' on' : ''}`} key={`hotbar-${item.slot}`} title={isSlotWithItem(item) ? itemLabel(item) : undefined}>
+            <div className={`hotbar-tile${isSlotWithItem(item) ? ` filled jm-kind-${kindOf(item.name)}` : ''}${item.slot === (used ?? hand) ? ' on' : ''}`} key={`hotbar-${item.slot}`} title={isSlotWithItem(item) ? itemLabel(item) : undefined}>
               <b>{item.slot}</b>
               {isSlotWithItem(item) && <Picture item={item} />}
               {isSlotWithItem(item) && (item.count > 1 || isMoneyItem(item.name)) && <b className="count">{isMoneyItem(item.name) ? formatMoney(item.count) : formatCount(item.count)}</b>}

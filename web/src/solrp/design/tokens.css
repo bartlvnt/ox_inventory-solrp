@@ -237,14 +237,18 @@ html {
   --jm-pulse-old: #6d2a33;                            /* the line of the pulse where it was long ago */
   --jm-say: #ffc08a; --jm-act: #d8a8ff; --jm-news: #8fd0e8; --jm-law: #8dbbff; --jm-care: #7fe0cd;   /* chat: who speaks or which channel; the word always says it too */
   --jm-avatar: linear-gradient(150deg, #47474d, #28282c);
-  /* Kinds of items: the color, the same one deep enough for small white text, and the dark it runs into. */
-  --jm-cat-health: #e0364e; --jm-cat-health-deep: #ce3248; --jm-cat-health-dark: #231a26;
-  --jm-cat-food: #f08a3c; --jm-cat-food-deep: #a35e29; --jm-cat-food-dark: #241c22;
-  --jm-cat-tool: #5573f0; --jm-cat-tool-deep: #4c66d6; --jm-cat-tool-dark: #1c1b2a;
-  --jm-cat-paper: #3fa9c9; --jm-cat-paper-deep: #2d788f; --jm-cat-paper-dark: #1a2028;
-  --jm-cat-money: #3fb46e; --jm-cat-money-deep: #2c7e4d; --jm-cat-money-dark: #1a2024;
-  --jm-cat-other: #9a55e0; --jm-cat-other-deep: #8f4fd0; --jm-cat-other-dark: #211a2c;
-  --jm-cat-plain: #6c6c74; --jm-cat-plain-deep: #6c6c74; --jm-cat-plain-dark: #1b1b1e;
+  /* Kinds of items (docs/targy-szinek.md): the light behind the thing on its card, as r, g, b; the color itself; for some, one deep enough for small
+     white text and the dark it runs into (the grounds of portraits and boxes). The card stays dark: design/menu/menu.css .jm-kind-*. */
+  --jm-lit-health: 229, 64, 90; --jm-cat-health: rgb(var(--jm-lit-health)); --jm-cat-health-deep: #ce3248; --jm-cat-health-dark: #231a26;
+  --jm-lit-food: 240, 138, 60; --jm-cat-food: rgb(var(--jm-lit-food)); --jm-cat-food-deep: #a35e29; --jm-cat-food-dark: #241c22;
+  --jm-lit-tool: 79, 116, 245; --jm-cat-tool: rgb(var(--jm-lit-tool)); --jm-cat-tool-deep: #4c66d6; --jm-cat-tool-dark: #1c1b2a;
+  --jm-lit-paper: 47, 179, 207; --jm-cat-paper: rgb(var(--jm-lit-paper)); --jm-cat-paper-deep: #2d788f; --jm-cat-paper-dark: #1a2028;
+  --jm-lit-money: 54, 181, 104; --jm-cat-money: rgb(var(--jm-lit-money)); --jm-cat-money-deep: #2c7e4d; --jm-cat-money-dark: #1a2024;
+  --jm-lit-drug: 162, 77, 240; --jm-cat-drug: rgb(var(--jm-lit-drug)); --jm-cat-drug-deep: #8f4fd0; --jm-cat-drug-dark: #211a2c;
+  --jm-lit-value: 224, 187, 53; --jm-cat-value: rgb(var(--jm-lit-value));
+  --jm-lit-plain: 141, 153, 172; --jm-cat-plain: rgb(var(--jm-lit-plain)); --jm-cat-plain-deep: #6c6c74; --jm-cat-plain-dark: #1b1b1e;
+  --jm-lit-other: 165, 143, 120; --jm-cat-other: rgb(var(--jm-lit-other));
+  --jm-thing: #1b1b1e; --jm-thing-on: #2b2b30;      /* the card of a thing; the one that is chosen or under the mouse */
   /* Real things on a screen (DESIGN.md 11.29): the rolling counter of a pump, the price board, the tank under the ground. */
   --jm-count-box: #000000; --jm-count-edge: 0 0 0 max(1px, calc(1.35 * var(--mpx))) rgba(255, 255, 255, 0.2), inset 0 0 calc(20 * var(--mpx)) #000000;
   --jm-count-paper: #f2efe6; --jm-count-ink: #151515;

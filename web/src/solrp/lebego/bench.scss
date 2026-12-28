@@ -31,11 +31,11 @@
   .bench-empty { position: absolute; left: calc(1464 * var(--jg)); right: calc(56 * var(--jg)); top: 40%; font-size: calc(22 * var(--ju)); line-height: 1.4; }
 
   .bench-strip { position: absolute; left: calc(52 * var(--jg)); right: calc(490 * var(--jg)); bottom: calc(40 * var(--jg)); display: flex; gap: calc(12 * var(--jg)); padding: calc(4 * var(--jg)) calc(48 * var(--jg)) calc(4 * var(--jg)) calc(4 * var(--jg)); overflow: auto hidden; scroll-padding-right: calc(60 * var(--jg)); scrollbar-width: none; mask-image: linear-gradient(90deg, black calc(100% - 48 * var(--jg)), transparent); &::-webkit-scrollbar { display: none; }
-    > button { flex: none; display: flex; align-items: center; gap: calc(16 * var(--jg)); width: calc(290 * var(--jg)); min-height: calc(116 * var(--jg)); padding: calc(8 * var(--jg)) calc(16 * var(--jg)); border-radius: calc(20 * var(--jg)); background: var(--jm-back); box-shadow: var(--jm-card-edge); text-align: left; }
-    > button:hover:not(.on) { background: var(--jm-say-back); }
+    > button { flex: none; display: flex; align-items: center; gap: calc(16 * var(--jg)); width: calc(290 * var(--jg)); min-height: calc(116 * var(--jg)); padding: calc(8 * var(--jg)) calc(16 * var(--jg)); border-radius: calc(20 * var(--jg)); --lit-at: calc(56 * var(--jg)) 50%; --lit-size: calc(110 * var(--jg)) 84%; background: var(--glow), var(--jm-thing); box-shadow: var(--jm-card-edge); text-align: left; }
+    > button:hover:not(.on) { background: var(--glow), var(--jm-thing-on); }
     .jm-picture { flex: none; width: calc(80 * var(--jg)); height: calc(80 * var(--jg)); } span { min-width: 0; } b { display: block; font-weight: 800; font-size: max(calc(28 * var(--jg)), calc(22 * var(--ju))); letter-spacing: 0; overflow-wrap: anywhere; } b + span { display: block; margin-top: calc(5 * var(--jg)); font-size: calc(17 * var(--ju)); line-height: 1.2; }
     .lack:not(.on) { .jm-picture { opacity: 0.45; } b { color: var(--jm-word); } b + span { color: var(--jm-soft); } }
-    .on { background: var(--color-text); color: var(--color-ink); box-shadow: none; } }
+    .on { background: var(--glow), var(--jm-thing-on); box-shadow: 0 0 0 max(2px, calc(3 * var(--jg))) var(--color-text); } }
 }
 // Behind it the game is blurred (client.lua Utils.blurIn); the right side and the floor are darker, for the words.
 .bench-screen > .jm-veil { background: linear-gradient(270deg, rgba(var(--jm-over-night), 0.94) 24%, transparent 52%), linear-gradient(0deg, rgba(var(--jm-over-night), 0.9), transparent 34%), rgba(var(--jm-over-night), 0.7); }

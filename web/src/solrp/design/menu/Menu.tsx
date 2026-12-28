@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import './menu.css';
 
-export type Kind = 'health' | 'food' | 'tool' | 'paper' | 'money' | 'other' | 'plain';
+export type Kind = 'health' | 'food' | 'tool' | 'paper' | 'money' | 'drug' | 'value' | 'plain' | 'other';
 export type Org = 'police' | 'ems' | 'bank' | 'mechanic' | 'jobs' | 'dealer' | 'shop';
 
 /** "Kevesebb mozgás". */
@@ -253,9 +253,9 @@ export function Stat({ sign, tone, value, label }: { sign: Sign; tone?: 'warm' |
   return <div className={`jm-stat${label ? '' : ' slim'}`}><span className={`jm-stat-sign${tone ? ` ${tone}` : ''}`}><Icon name={sign} /></span><span><b className="jm-title">{value}</b>{label && <span className="jm-soft">{label}</span>}</span></div>;
 }
 
-/** Large: small text may lie on it. Wide: a row with a title. Otherwise the small one of a grid. */
-export function Card({ kind = 'plain', look, className, children }: { kind?: Kind; look?: 'large' | 'wide'; className?: string; children?: ReactNode }) {
-  return <div className={`jm-card jm-kind-${kind}${look ? ` ${look}` : ''}${className ? ` ${className}` : ''}`}>{children}</div>;
+/** The dark card of a thing, with the light of its kind behind it. */
+export function Card({ kind = 'plain', className, children }: { kind?: Kind; className?: string; children?: ReactNode }) {
+  return <div className={`jm-card jm-kind-${kind}${className ? ` ${className}` : ''}`}>{children}</div>;
 }
 
 /** 0..1. `nodes`: places on the line (0..1), full once it got there. */

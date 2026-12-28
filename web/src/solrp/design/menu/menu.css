@@ -85,18 +85,20 @@
 .jm-key { flex: none; display: inline-grid; place-items: center; min-width: calc(27 * var(--ju)); height: calc(27 * var(--ju)); padding: 0 calc(8 * var(--ju)); border-radius: calc(6 * var(--ju)); background: var(--jm-chip); color: var(--color-text); font-family: var(--font-display); font-weight: 700; font-size: calc(20 * var(--ju)); line-height: 1; letter-spacing: 0; text-transform: none; }
 .jm-btn.main .jm-key { background: var(--jm-on-main); }
 
-/* --- A card: the color of its kind runs into the dark from the top left corner, the picture hangs out a little at the bottom right --- */
-.jm-kind-health { --k: var(--jm-cat-health); --kd: var(--jm-cat-health-deep); --kb: var(--jm-cat-health-dark); }
-.jm-kind-food { --k: var(--jm-cat-food); --kd: var(--jm-cat-food-deep); --kb: var(--jm-cat-food-dark); }
-.jm-kind-tool { --k: var(--jm-cat-tool); --kd: var(--jm-cat-tool-deep); --kb: var(--jm-cat-tool-dark); }
-.jm-kind-paper { --k: var(--jm-cat-paper); --kd: var(--jm-cat-paper-deep); --kb: var(--jm-cat-paper-dark); }
-.jm-kind-money { --k: var(--jm-cat-money); --kd: var(--jm-cat-money-deep); --kb: var(--jm-cat-money-dark); }
-.jm-kind-other { --k: var(--jm-cat-other); --kd: var(--jm-cat-other-deep); --kb: var(--jm-cat-other-dark); }
-.jm-kind-plain { --k: var(--jm-cat-plain); --kd: var(--jm-cat-plain-deep); --kb: var(--jm-cat-plain-dark); }
-.jm-card { position: relative; border-radius: calc(14 * var(--jg)); background: radial-gradient(100% 95% at 0% 0%, var(--k), transparent 82%), var(--kb); box-shadow: var(--jm-card-edge); }
-/* With small text right on the color: the deeper one. */
-.jm-card.large { background: radial-gradient(100% 95% at 0% 0%, var(--kd), transparent 82%), var(--kb); }
-.jm-card.wide { background: linear-gradient(100deg, var(--kd), var(--kb) 92%); }
+/* --- A card. The kind of a thing is a faint light behind it on a card that stays dark: `background: var(--glow), var(--jm-thing)`. It stands where the thing does (--lit-at)
+   and is gone before the edge; a chosen card has a white frame, --jm-thing-on and a little more light (docs/targy-szinek.md). The name says it too. --- */
+.jm-kind-health { --lit: var(--jm-lit-health); }
+.jm-kind-food { --lit: var(--jm-lit-food); }
+.jm-kind-tool { --lit: var(--jm-lit-tool); }
+.jm-kind-paper { --lit: var(--jm-lit-paper); }
+.jm-kind-money { --lit: var(--jm-lit-money); }
+.jm-kind-drug { --lit: var(--jm-lit-drug); }
+.jm-kind-value { --lit: var(--jm-lit-value); }
+.jm-kind-plain { --lit: var(--jm-lit-plain); }
+.jm-kind-other { --lit: var(--jm-lit-other); }
+[class*='jm-kind-'] { --glow: radial-gradient(var(--lit-size, 64% 60%) at var(--lit-at, 50% 42%), rgba(var(--lit), var(--lit-a, 0.533)), rgba(var(--lit), var(--lit-b, 0.267)) 50%, rgba(var(--lit), 0)); }
+[class*='jm-kind-'].on { --lit-a: 0.627; --lit-b: 0.345; }
+.jm-card { position: relative; border-radius: calc(14 * var(--jg)); background: var(--glow), var(--jm-thing); box-shadow: var(--jm-card-edge); }
 .jm-card > .jm-picture { position: absolute; right: calc(-6 * var(--jg)); bottom: calc(-6 * var(--jg)); pointer-events: none; }
 .jm-picture { display: block; object-fit: contain; filter: var(--jm-drop); }
 .jm-tag { display: inline-block; max-width: 100%; padding: calc(7 * var(--ju)) calc(13 * var(--ju)); border-radius: calc(9 * var(--ju)); background: var(--jm-tag); font-weight: 800; font-size: calc(18 * var(--ju)); line-height: 1.2; overflow-wrap: anywhere; }

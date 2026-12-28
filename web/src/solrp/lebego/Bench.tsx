@@ -9,6 +9,7 @@ import { findAvailableSlot, isSlotWithItem } from '../../helpers';
 import { Items } from '../../store/items';
 import { onCraft } from '../../dnd/onCraft';
 import { fetchNui } from '../../utils/fetchNui';
+import { kindOf } from '../design/menu/items';
 import { Button, Icon, Key, useSteps } from '../design/menu/Menu';
 import { ingredientStatus, type IngredientStatus } from '../craft';
 import { formatCount, formatWeight } from '../format';
@@ -170,7 +171,7 @@ export function Bench() {
         {recipes.map((one) => {
           const lack = missing(partsOf(one));
           return (
-            <button type="button" key={one.slot} data-first={one === item ? '' : undefined} className={`${one === item ? 'on' : ''}${lack ? ' lack' : ''}`} aria-pressed={one === item} onClick={() => pick(one)}>
+            <button type="button" key={one.slot} data-first={one === item ? '' : undefined} className={`jm-kind-${kindOf(one.name)}${one === item ? ' on' : ''}${lack ? ' lack' : ''}`} aria-pressed={one === item} onClick={() => pick(one)}>
               <Picture item={one} large />
               <span><b className="jm-title">{itemLabel(one)}</b><span>{lack || 'kész hozzá'}</span></span>
             </button>

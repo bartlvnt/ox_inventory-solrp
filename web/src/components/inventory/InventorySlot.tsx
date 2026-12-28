@@ -17,6 +17,7 @@ import { useMergeRefs } from '@floating-ui/react';
 import { formatCount, formatMoney, isMoneyItem } from '../../solrp/format';
 import { pointing, selection, useIsSelected } from '../../solrp/selection';
 import { Place, type Look } from '../../solrp/lebego/Place';
+import { kindOf } from '../../solrp/design/menu/items';
 import { itemLabel } from '../../solrp/lebego/ShelfItem';
 import { play } from '../../solrp/sounds';
 
@@ -162,7 +163,7 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
         data-chosen={selected && filled ? '' : undefined}
         data-at={filled ? `${inventoryType}:${item.slot}` : undefined}
         title={filled && (look === 'bar' || look === 'rack') ? itemLabel(item) : undefined}
-        className={`inv-slot ${look}${filled ? ' filled' : ''}${locked ? ' locked' : ''}${isOver ? ' over' : ''}${isDragging ? ' away' : ''}${selected && filled ? ' on' : ''}${filled && item.durability !== undefined && item.durability < 100 ? ' worn' : ''}${rise ? ' jm-rise' : ''}`}
+        className={`inv-slot ${look}${filled ? ` filled jm-kind-${kindOf(item.name)}` : ''}${locked ? ' locked' : ''}${isOver ? ' over' : ''}${isDragging ? ' away' : ''}${selected && filled ? ' on' : ''}${filled && item.durability !== undefined && item.durability < 100 ? ' worn' : ''}${rise ? ' jm-rise' : ''}`}
       >
         <Place item={item} look={look} from={inventoryType} hotkey={hotkey} landed={landed} />
       </div>

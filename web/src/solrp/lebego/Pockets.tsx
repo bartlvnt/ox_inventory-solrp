@@ -6,6 +6,7 @@ import { useDragLayer, useDrop } from 'react-dnd';
 import type { DragSource } from '../../typings';
 import { isSlotWithItem } from '../../helpers';
 import { onDrop } from '../../dnd/onDrop';
+import { kindOf } from '../design/menu/items';
 import { Button, Icon, useOrder } from '../design/menu/Menu';
 import { useScene } from '../scene';
 import { aboutOf, Amount, Fit, Head, HOTBAR, Load, Places, Shelf, useBoard, useFacts, useKeys } from './board';
@@ -64,7 +65,7 @@ export function Pockets() {
         )}
         {item ? (
           <>
-            {!there && <div className="inv-large" key={`${mine}${item.slot}${item.name}`}><Picture item={item} large /></div>}
+            {!there && <div className={`inv-large jm-kind-${kindOf(item.name)}`} key={`${mine}${item.slot}${item.name}`}><Picture item={item} large /></div>}
             <Fit text={itemLabel(item)} sizes={there ? [38, 32] : [56, 48, 40, 34]} lines={there ? 2 : 3} />
             {about && !there && <p>{about}</p>}
             <dl>{(there ? facts.slice(0, 2) : facts).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}{item.count > 1 && <div className="inv-many"><dt>Mennyit</dt><dd><Amount board={board} /></dd></div>}</dl>

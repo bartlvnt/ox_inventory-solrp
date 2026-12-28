@@ -46,7 +46,9 @@
     .count { left: auto; right: calc(10 * var(--jx)); top: auto; bottom: calc(9 * var(--jx)); padding: calc(2 * var(--jx)) calc(4 * var(--jx)); margin: calc(-2 * var(--jx)) calc(-4 * var(--jx)); border-radius: calc(6 * var(--jx)); background: var(--jm-chip); }
     .jm-picture { width: calc(62 * var(--jx)); height: calc(62 * var(--jx)); object-fit: contain; }
     .wear { position: absolute; left: calc(12 * var(--jx)); right: calc(12 * var(--jx)); bottom: calc(5 * var(--jx)); height: calc(4 * var(--jx)); border-radius: calc(2 * var(--jx)); background: var(--jm-track); overflow: hidden; i { display: block; height: 100%; background: var(--color-text); transform-origin: left; } &.low i { background: var(--jm-warn); } }
-    &.on { background: var(--color-text); box-shadow: none; color: var(--color-ink); .count { background: none; } .wear { background: var(--color-on-disabled); i { background: var(--color-ink); } } }
+    &.filled { background: var(--glow), var(--jm-thing); }
+    // The frame is inside: over snow or a white wall one outside would not be seen.
+    &.on { box-shadow: inset 0 0 0 max(2px, calc(3 * var(--jx))) var(--color-text); &.filled { background: var(--glow), var(--jm-thing-on); } }
   }
 
   // In the hand a thing is a little larger and leans.
